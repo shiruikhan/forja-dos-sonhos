@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+/* Gera data/itens.js e data/criaturas.js a partir das fontes da verdade:
+     data/itens.json      catálogo de itens fabricáveis (PHB 2024)
+     data/partes.json     partes de criatura por id do bestiário (autoria da mesa)
+     data/liberadas.json  criaturas que o grupo já enfrentou (evita spoiler no app dos jogadores)
+     <aventura>.json      bestiário do Escudo do Mestre (nome, tipo, ND)
+   Uso:  node tools/gerar-dados.js [--aventura "caminho/para/aventura.json"] [--conferir]
+   --conferir só valida e mostra o que mudaria, sem gravar. */
+"use strict";
+const fs = require("fs"), path = require("path");
+const F = require("../js/forja.js");
+const raiz = path.join(__dirname, "..");
+const arg = (n)=>{ const i=process.argv.indexOf(n); return i>=0 ? process.argv[i+1] : null; };
+const soConferir = process.argv.includes("--conferir");
+const ler = (p)=>JSON.parse(fs.readFileSync(p,"utf8"));
+
+const itensSrc = ler(path.join(raiz,"data/itens.json"));
+const partes = ler(path.join(raiz,"data/partes.json"));
+const lib = ler(path.join(raiz,"data/liberadas.json"));
+const aventuraPath = arg("--aventura") ||
+  path.join(raiz,"..","..","Escudo do Mestre","data","aventuras",`${lib.aventura}.json`);
+const aventura = ler(aventuraPath);
+const bestiario = aventura.bestiario;
+
+const erros = [];
+/* itens */
+const ids = new Set();
+for(const it of itensSrc.itens){
+  if(ids.has(it.id)) erros.push("item repetido: "+it.id); ids.add(it.id);
+  if(!itensSrc.ferramentas[it.ferramenta]) erros.push(`item ${it.id}: ferramenta inválida`);
+  if(!(it.custo>0)) erros.push(`item ${it.id}: custo inválido`);
+}
+/* criaturas */
+const criaturas = [];
+for(const id of lib.liberadas){
+  const b = bestiario[id];
+  if(!b){ erros.push("liberada não existe no bestiário: "+id); continue; }
+  const p = partes[id];
+  if(!p){ erros.push("sem partes definidas: "+id); continue; }
+  if(p.colhivel===false){ erros.push("liberada mas marcada como não colhível: "+id); continue; }
+  const nd = F.parseND(b.nd);
+  const reg = F.regraColeta(b.tipo_alinhamento);
+  const tipo = b.tipo_alinhamento.replace(/\s+—.*$/,"").replace(/,\s[^,]*$/,"");
+  if(!p.c && !p.e) erros.push("criatura sem nenhum material: "+id);
+  criaturas.push({
+    id, nome: b.nome.replace(/\s+—.*$/,""), nd, ndRotulo: F.rotuloND(nd), tipo,
+    tamanho: F.tamanhoDe(b.tipo_alinhamento), pericia: reg.pericia, ferramentas: reg.ferramentas,
+    comum: p.c || [], rara: p.r || [], essencia: p.e || null
+  });
+}
+criaturas.sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+
+if(erros.length){ console.error("ERROS:\n - "+erros.join("\n - ")); process.exit(1); }
+const cab = "/* GERADO por tools/gerar-dados.js — não edite à mão. Fonte: data/*.json */\n";
+const outItens = cab+"window.FERRAMENTAS = "+JSON.stringify(itensSrc.ferramentas)+";\nwindow.ITENS = "+JSON.stringify(itensSrc.itens)+";\n";
+const outCri = cab+"window.AVENTURA = "+JSON.stringify({id:aventura.id,titulo:aventura.titulo})+";\nwindow.CRIATURAS = "+JSON.stringify(criaturas)+";\n";
+if(soConferir){
+  console.log(`OK (sem gravar): ${itensSrc.itens.length} itens, ${criaturas.length} criaturas liberadas de ${Object.keys(bestiario).length} no bestiário.`);
+} else {
+  fs.writeFileSync(path.join(raiz,"data/itens.js"), outItens);
+  fs.writeFileSync(path.join(raiz,"data/criaturas.js"), outCri);
+  console.log(`Gerado: ${itensSrc.itens.length} itens, ${criaturas.length} criaturas liberadas (${aventura.titulo}).`);
+}
+/* aviso: criaturas do bestiário sem entrada em partes.json */
+const sem = Object.keys(bestiario).filter(k=>!partes[k]);
+if(sem.length) console.warn("Aviso: sem partes definidas para:", sem.join(", "));

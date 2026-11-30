@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forja dos Sonhos · Crafting D&D 2024</title>
+<meta name="description" content="Calculadora de crafting para a mesa: materiais de monstros, abates de custo e tempo, coleta e registro de fabricação (D&D 2024, em português).">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a1d26">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Forja">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div class="app">
+<aside class="rail" id="rail">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M5 11h17.5c2.2 0 4.2-1 5.5-2.6V13c0 2.6-2 4.6-4.6 4.6h-3.1l1.6 4.4H20l-1.4-4.4h-4.2l-1.4 4.4H9.6l1.6-4.4C8 17.6 5.6 15 5 11z" fill="#e2bb5c"/><path d="M10.5 22h11" stroke="#e2bb5c" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M24.5 3.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z" fill="#7cc4b0"/></svg>
+    <div>
+      <h1>Forja dos Sonhos</h1>
+      <span class="sub">Crafting · D&amp;D 2024</span>
+    </div>
+  </div>
+
+  <nav class="rail-group nav" id="nav" aria-label="Seções"></nav>
+
+  <div class="rail-group" id="gFerr">
+    <h2 class="rail-h" id="hFerr">Minhas ferramentas</h2>
+    <div class="ferr-list" id="ferrList" role="group" aria-labelledby="hFerr"></div>
+    <p class="rail-nota" id="ferrNota">Toque para alternar: sem kit, tenho o kit, proficiente.</p>
+  </div>
+
+  <div class="rail-group" id="gFiltro">
+    <h2 class="rail-h" id="hFiltro">Filtrar itens</h2>
+    <label class="chk"><input type="checkbox" id="fProf"> Só o que posso fabricar</label>
+    <label class="chk"><input type="checkbox" id="fMat"> Só com meus materiais</label>
+  </div>
+
+  <div class="grimactions">
+    <span class="count" id="contagem">0 materiais</span>
+    <div class="grim-more" id="mais">
+      <button id="btnBackup" title="Salvar materiais, ferramentas e registro (.json)">Backup</button>
+      <button id="btnRestaurar" title="Restaurar de um backup (.json)">Restaurar</button>
+      <button id="btnLimpar" class="danger" title="Apagar materiais e registro deste aparelho">Limpar tudo</button>
+    </div>
+    <button id="btnFerr" class="only-mobile" aria-expanded="false" aria-controls="gFerr">Ferramentas</button>
+    <button id="btnMais" class="more-toggle" aria-expanded="false" aria-controls="mais" aria-label="Mais ações">⋯</button>
+    <input type="file" id="arquivo" accept="application/json" hidden>
+  </div>
+</aside>
+
+<main class="layout">
+  <section class="list-col" aria-label="Lista">
+    <div class="search-wrap">
+      <input type="search" id="busca" placeholder="Buscar" autocomplete="off" aria-label="Buscar">
+      <button type="button" id="buscaLimpa" class="search-clear" hidden aria-label="Limpar busca">✕</button>
+    </div>
+    <div class="list-pane" id="lista"></div>
+  </section>
+  <section class="detail-pane" id="detalhe" aria-label="Detalhes">
+    <div class="empty"><p>Escolha um item para calcular a fabricação.</p></div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="data/itens.js"></script>
+<script src="data/criaturas.js"></script>
+<script src="js/forja.js"></script>
+<script src="js/app.js?v=1"></script>
+<script>
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>

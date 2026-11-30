@@ -1,0 +1,5 @@
+{
+  "_ajuda": "Ids de criaturas que o grupo já enfrentou. Só estas vão para o app dos jogadores (evita spoiler). Edite esta lista e rode: node tools/gerar-dados.js",
+  "aventura": "dragao-espiral-gelo",
+  "liberadas": ["orc","gnomo-rochas-recluso","mimico","gosma-ocre","manticora","ankheg","javali","homem-rato","rato-gigante","verme-carnica","plebeu","fogo-fatuo","espreitador-invisivel","cavalo-montaria","caranguejo-gigante"]
+}

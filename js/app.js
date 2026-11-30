@@ -1,0 +1,441 @@
+(function(){
+"use strict";
+const F = window.FORJA;
+const ITENS = window.ITENS || [], CRIATURAS = window.CRIATURAS || [], FERR = window.FERRAMENTAS || {};
+const $ = (s,r)=>(r||document).querySelector(s);
+const esc = s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const FERR_IDS = ["ferreiro","herbalismo","cozinheiro"];
+const FERR_LETRA = { ferreiro:"f", herbalismo:"h", cozinheiro:"c" };
+const LETRA_NOME = { f:"Ferreiro", h:"Herbalismo", c:"Cozinha", x:"Outras ferramentas" };
+const CAT_NOME = { comum:"Parte comum", rara:"Parte rara", regiao:"Material de região", essencia:"Essência Mágica", concentrada:"Essência Concentrada" };
+const CAT_ORDEM = ["rara","comum","regiao","concentrada","essencia"];
+const CAT_GRUPO = { rara:"Partes raras", comum:"Partes comuns", regiao:"Materiais de região", concentrada:"Essências Concentradas", essencia:"Essências Mágicas" };
+const ABAS = [["forja","Forja"],["materiais","Materiais"],["coleta","Coleta"],["oficina","Oficina"]];
+const TIPOS_CUSTOM = ["Fera","Monstruosidade","Gigante","Planta","Gosma","Dragão","Elemental","Ínfero","Aberração","Constructo","Humanoide","Morto-vivo"];
+const ND_OPCOES = [0,0.125,0.25,0.5,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30];
+const MQ = window.matchMedia("(max-width:820px)");
+
+/* ---------- persistência ---------- */
+const LS = { perfil:"forja_perfil", inv:"forja_inv", reg:"forja_reg", aba:"forja_aba" };
+function ler(k,def){ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?def:v; }catch(e){ return def; } }
+function gravar(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+const S = {
+  aba: ler(LS.aba,"forja"), busca:"", soProf:false, soMat:false,
+  sel:{ forja:null, materiais:null, coleta:null, oficina:null },
+  perfil: Object.assign({ferreiro:0,herbalismo:0,cozinheiro:0}, ler(LS.perfil,{})),
+  inv: ler(LS.inv,[]), reg: ler(LS.reg,[]),
+  uso:{}, ajud:0,
+  col:{ res:"", c:0, r:0, aut:false, custom:{ nome:"", tipo:"Fera", nd:"1", tam:"0", comum:"", rara:"" } },
+  novo:{ cat:"regiao", nome:"", nd:"1", qtd:"1" }
+};
+if(!ABAS.some(a=>a[0]===S.aba)) S.aba="forja";
+const salvarInv = ()=>gravar(LS.inv,S.inv), salvarReg=()=>gravar(LS.reg,S.reg), salvarPerfil=()=>gravar(LS.perfil,S.perfil);
+
+/* ---------- inventário ---------- */
+const chave = m=>`${m.cat}|${m.nome}|${m.nd==null?"":m.nd}`;
+function invAdd(m,qtd){
+  const k = chave(m); const ex = S.inv.find(x=>x.k===k);
+  if(ex) ex.qtd += qtd; else S.inv.push({ k, cat:m.cat, nome:m.nome, nd:m.nd==null?null:m.nd, qtd, u:m.u||"" });
+  salvarInv();
+}
+function invTirar(k,qtd){
+  const m = S.inv.find(x=>x.k===k); if(!m) return;
+  m.qtd -= qtd; if(m.qtd<=0) S.inv = S.inv.filter(x=>x.k!==k);
+  salvarInv();
+}
+const invTotal = ()=>S.inv.reduce((s,m)=>s+m.qtd,0);
+const elegivel = m=>m.cat==="comum"||m.cat==="rara"||m.cat==="regiao";
+const abatePct = m=>F.abateDoMaterial(m)/100;
+function valorVenda(m){            // NPC compra por metade: comum 5 PO × ND, rara 25 PO × ND
+  if(m.cat==="comum") return Math.floor(500*(m.nd||0));
+  if(m.cat==="rara") return Math.floor(2500*(m.nd||0));
+  return null;
+}
+const ndTxt = nd=>nd==null?"—":F.rotuloND(nd);
+const ndFaixaTxt = nd=>F.faixaND(nd||0).rotulo;
+function descMaterial(m){
+  if(m.cat==="regiao") return "Material de região · abate 5% do custo";
+  if(m.cat==="essencia"||m.cat==="concentrada") return `${CAT_NOME[m.cat]}${m.nd!=null?" · ND "+ndTxt(m.nd):""} · usos situacionais`;
+  return `${CAT_NOME[m.cat]} · ND ${ndTxt(m.nd)} · abate ${abatePct(m)}% do custo`;
+}
+const letras = u=>(u||"").split("").map(l=>LETRA_NOME[l]).filter(Boolean);
+const combina = (m,ferr)=>!m.u || m.u.includes(FERR_LETRA[ferr]);
+const tags = u=>letras(u).map(t=>`<span class="mini">${esc(t)}</span>`).join(" ");
+
+/* ---------- utilitários de UI ---------- */
+let toastT;
+function aviso(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>{t.hidden=true;},3200); }
+function dataCurta(ts){ const d=new Date(ts); return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }
+const diasTxt = n=>`${n} dia${n===1?"":"s"}`;
+const norm = s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const pctTxt = bp=>`${(bp/100).toLocaleString("pt-BR",{maximumFractionDigits:2})}%`;
+const nivelFerr = id=>S.perfil[id]|0;
+const ESTADOS = [["○","Sem kit"],["◐","Tenho o kit"],["●","Proficiente"]];
+
+/* ---------- trilho ---------- */
+function renderNav(){
+  $("#nav").innerHTML = ABAS.map(([id,nm])=>{
+    const n = id==="materiais"?invTotal(): id==="oficina"?S.reg.length : id==="coleta"?CRIATURAS.length : ITENS.length;
+    return `<button type="button" data-act="aba" data-id="${id}" class="${S.aba===id?"active":""}" ${S.aba===id?'aria-current="page"':""}><span>${nm}</span><span class="n">${n}</span></button>`;
+  }).join("");
+  $("#ferrList").innerHTML = FERR_IDS.map(id=>{
+    const n = nivelFerr(id), est=ESTADOS[n];
+    return `<button type="button" class="ferr ${n===2?"prof":n===1?"tem":""}" data-act="ferr" data-id="${id}" title="${esc(FERR[id])}: ${est[1]}"><span class="ic">${est[0]}</span><span>${esc(FERR[id])}</span><span class="est">${est[1]}</span></button>`;
+  }).join("");
+  $("#contagem").textContent = `${invTotal()} ${invTotal()===1?"material":"materiais"}`;
+  $("#gFiltro").style.display = S.aba==="forja" ? "" : "none";
+  $("#busca").placeholder = S.aba==="forja"?"Buscar item": S.aba==="coleta"?"Buscar criatura": S.aba==="materiais"?"Buscar material":"Buscar no registro";
+  $("#fProf").checked = S.soProf; $("#fMat").checked = S.soMat;
+}
+
+/* ---------- lista ---------- */
+function itensVisiveis(){
+  const q = norm(S.busca);
+  return ITENS.filter(it=>{
+    if(q && !norm(it.nome).includes(q)) return false;
+    if(S.soProf && nivelFerr(it.ferramenta)<2) return false;
+    if(S.soMat && !S.inv.some(m=>elegivel(m)&&combina(m,it.ferramenta))) return false;
+    return true;
+  });
+}
+function listaForja(){
+  const vis = itensVisiveis(); if(!vis.length) return `<div class="empty-list">Nenhum item encontrado.</div>`;
+  const cats = []; vis.forEach(it=>{ if(!cats.includes(it.cat)) cats.push(it.cat); });
+  return cats.map(cat=>{
+    const arr = vis.filter(i=>i.cat===cat);
+    return `<div class="grp"><div class="grp-head"><span>${esc(cat)}</span><span class="n">${arr.length}</span></div>`+
+      arr.map(it=>{
+        const n = nivelFerr(it.ferramenta);
+        return `<div class="row ${S.sel.forja===it.id?"sel":""} ${n<2?"bloq":""}" data-act="sel" data-id="${it.id}"><div class="main"><span class="nm">${esc(it.nome)}</span><span class="meta">${esc(FERR[it.ferramenta])}${n<2?" · sem proficiência":""}</span></div><span class="dir">${F.formatarMoeda(it.custo)}</span></div>`;
+      }).join("")+`</div>`;
+  }).join("");
+}
+function listaMateriais(){
+  const q = norm(S.busca);
+  let h = `<div class="row ${S.sel.materiais==="novo"?"sel":""}" data-act="sel" data-id="novo"><div class="main"><span class="nm" style="color:var(--verdete)">+ Adicionar material</span><span class="meta">Partes, materiais de região ou essência</span></div></div>`;
+  const vis = S.inv.filter(m=>!q||norm(m.nome).includes(q));
+  if(!vis.length) return h+`<div class="empty-list">${S.inv.length?"Nada encontrado.":"Sua bolsa está vazia. Registre uma coleta ou adicione um material."}</div>`;
+  CAT_ORDEM.forEach(cat=>{
+    const arr = vis.filter(m=>m.cat===cat); if(!arr.length) return;
+    h += `<div class="grp"><div class="grp-head"><span>${CAT_GRUPO[cat]}</span><span class="n">${arr.reduce((s,m)=>s+m.qtd,0)}</span></div>`+
+      arr.map(m=>`<div class="row ${S.sel.materiais===m.k?"sel":""}" data-act="sel" data-id="${esc(m.k)}"><span class="dot ${m.cat}"></span><div class="main"><span class="nm">${esc(m.nome)}</span><span class="meta">${esc(descMaterial(m))}</span></div><span class="qtd">${m.qtd}</span></div>`).join("")+`</div>`;
+  });
+  return h;
+}
+function listaColeta(){
+  const q = norm(S.busca);
+  const vis = CRIATURAS.filter(c=>!q||norm(c.nome).includes(q));
+  let h = `<div class="grp-head"><span>${esc((window.AVENTURA&&window.AVENTURA.titulo)||"Criaturas")}</span><span class="n">${vis.length}</span></div>`;
+  h += vis.map(c=>`<div class="row ${S.sel.coleta===c.id?"sel":""}" data-act="sel" data-id="${c.id}"><div class="main"><span class="nm">${esc(c.nome)}</span><span class="meta">${esc(c.tipo)} · ND ${c.ndRotulo}</span></div><span class="dir">CD ${F.cdColeta(c.nd)}</span></div>`).join("");
+  h += `<div class="row ${S.sel.coleta==="outra"?"sel":""}" data-act="sel" data-id="outra"><div class="main"><span class="nm" style="color:var(--verdete)">Outra criatura…</span><span class="meta">Informe tipo e ND combinados com o Mestre</span></div></div>`;
+  return h;
+}
+function listaOficina(){
+  const q = norm(S.busca);
+  const vis = S.reg.filter(r=>!q||norm(r.titulo).includes(q));
+  if(!vis.length) return `<div class="empty-list">${S.reg.length?"Nada encontrado.":"Nenhuma fabricação registrada ainda."}</div>`;
+  return vis.map(r=>`<div class="row ${S.sel.oficina===r.id?"sel":""}" data-act="sel" data-id="${r.id}"><div class="main"><span class="nm">${esc(r.titulo)}</span><span class="meta">${r.t==="fab"?"Fabricação":r.t==="venda"?"Venda":"Coleta"} · ${dataCurta(r.quando)}</span></div><span class="dir">${esc(r.resumo||"")}</span></div>`).join("");
+}
+function renderLista(){
+  $("#lista").innerHTML = ({forja:listaForja,materiais:listaMateriais,coleta:listaColeta,oficina:listaOficina})[S.aba]();
+  $("#buscaLimpa").hidden = !S.busca;
+}
+
+/* ---------- detalhe: Forja (calculadora) ---------- */
+function usosDaForja(){
+  const usos = [];
+  S.inv.filter(elegivel).forEach(m=>{
+    const q = Math.min(m.qtd, S.uso[m.k]|0); if(q>0) usos.push({k:m.k,cat:m.cat,nd:m.nd,qtd:q,nome:m.nome});
+  });
+  return usos;
+}
+function detalheForja(){
+  const it = ITENS.find(i=>i.id===S.sel.forja);
+  if(!it) return `<div class="empty"><p>Escolha um item para calcular a fabricação.</p></div>`;
+  const nivel = nivelFerr(it.ferramenta);
+  const usos = usosDaForja(), r = F.calcular(it, usos, S.ajud);
+  const mats = S.inv.filter(elegivel);
+  const economiaC = r.custoBase - r.custoFinal, economiaT = r.tempoBase - r.tempoFinal;
+  let aviso = "";
+  if(nivel===0) aviso = `<div class="aviso">Você marcou que não tem ${esc(FERR[it.ferramenta])}. Pelo PHB 2024, fabricar exige a ferramenta <b>e</b> proficiência nela. Os números abaixo servem para planejar.</div>`;
+  else if(nivel===1) aviso = `<div class="aviso">Você tem o kit, mas não marcou proficiência. Pelo PHB 2024, só quem tem proficiência na ferramenta pode fabricar. Os números abaixo servem para planejar.</div>`;
+  return `<article class="detail">
+    <div class="detail-bar"><button type="button" data-act="voltar">← Voltar</button></div>
+    <div class="eyebrow">${esc(it.cat)} · ${esc(FERR[it.ferramenta])}</div>
+    <h2>${esc(it.nome)}</h2>
+    ${it.info?`<p class="info">${esc(it.info)}</p>`:`<p class="info"></p>`}
+    <dl class="props">
+      <dt>Preço de compra</dt><dd>${F.formatarMoeda(it.custo)}</dd>
+      <dt>Matéria-prima</dt><dd>${F.formatarMoeda(r.custoBase)}</dd>
+      <dt>Tempo</dt><dd>${diasTxt(r.tempoBase)}</dd>
+      <dt>Proficiência</dt><dd>${["Sem kit","Só o kit","Sim"][nivel]}</dd>
+    </dl>
+    ${aviso}
+    <h3>Materiais da bolsa</h3>
+    ${mats.length? mats.map(m=>{
+        const q = Math.min(m.qtd,S.uso[m.k]|0), ok = combina(m,it.ferramenta);
+        return `<div class="mat-row"><span class="dot ${m.cat}"></span><div class="nome"><b>${esc(m.nome)}</b><span class="sub">${esc(descMaterial(m))} ${m.u?(ok?`<span class="mini ok">combina</span>`:`<span class="mini no">confira com o Mestre</span>`):""}</span></div>
+          <span class="passo"><button type="button" data-act="uso" data-k="${esc(m.k)}" data-d="-1" ${q<=0?"disabled":""} aria-label="Menos">−</button><span class="v">${q}</span><span class="de">/ ${m.qtd}</span><button type="button" data-act="uso" data-k="${esc(m.k)}" data-d="1" ${q>=m.qtd?"disabled":""} aria-label="Mais">+</button></span></div>`;
+      }).join("") : `<p class="nota">Você ainda não tem partes nem materiais. Registre uma coleta ou adicione um material.</p>`}
+    <div class="mat-row"><div class="nome"><b>Ajudantes</b><span class="sub">O tempo é dividido pelo número de trabalhadores. Normalmente só 1 ajudante; mais, só se o Mestre permitir.</span></div>
+      <span class="passo"><button type="button" data-act="ajud" data-d="-1" ${S.ajud<=0?"disabled":""} aria-label="Menos">−</button><span class="v">${S.ajud}</span><button type="button" data-act="ajud" data-d="1" ${S.ajud>=3?"disabled":""} aria-label="Mais">+</button></span></div>
+    <h3>Resultado</h3>
+    <div class="resultado">
+      <div class="res-b"><h4>Matéria-prima a pagar</h4><div class="gr">${F.formatarMoeda(r.custoFinal)}</div>
+        <div class="rf">${r.abateBp>0?`<s>${F.formatarMoeda(r.custoBase)}</s> · abate de <b>${pctTxt(r.abateBp)}</b>`:`sem abate`}</div></div>
+      <div class="res-b"><h4>Tempo de trabalho (8 h por dia)</h4><div class="gr">${diasTxt(r.tempoFinal)}</div>
+        <div class="rf">${r.tempoFinal!==r.tempoBase?`<s>${diasTxt(r.tempoBase)}</s> · `:""}qualidade <b>${r.qualidade.nome}</b>${r.abateTempoBp?` (−${pctTxt(r.abateTempoBp)})`:""}${S.ajud?` · ${S.ajud} ajudante${S.ajud>1?"s":""}`:""}</div></div>
+    </div>
+    ${(economiaC>0||economiaT>0)?`<p class="nota">Você economiza ${F.formatarMoeda(economiaC)} de matéria-prima e ${diasTxt(economiaT)} de trabalho.</p>`:""}
+    <p class="nota">Os dias não precisam ser seguidos. Fabricar não exige teste: cumpridos os requisitos, o item sai pronto.</p>
+    <div class="acoes">
+      <button type="button" class="detailbtn pri" data-act="fabricar" ${nivel<2?"disabled":""}>Registrar fabricação</button>
+      <button type="button" class="detailbtn" data-act="zerar-uso" ${usos.length||S.ajud?"":"disabled"}>Limpar seleção</button>
+    </div>
+  </article>`;
+}
+
+/* ---------- detalhe: Materiais ---------- */
+function detalheMateriais(){
+  if(S.sel.materiais==="novo"){
+    const n=S.novo, comNd = n.cat==="comum"||n.cat==="rara"||n.cat==="essencia"||n.cat==="concentrada";
+    const sugestoes = [...new Set(CRIATURAS.flatMap(c=>[...c.comum,...c.rara].map(p=>p[0])))];
+    return `<article class="detail"><div class="detail-bar"><button type="button" data-act="voltar">← Voltar</button></div>
+      <div class="eyebrow">Bolsa de materiais</div><h2>Adicionar material</h2>
+      <p class="info">Use para o que o Mestre entregou ou o que você encontrou fora de uma coleta.</p>
+      <div class="campos">
+        <label>Tipo<select data-in="novo.cat">${CAT_ORDEM.map(c=>`<option value="${c}" ${n.cat===c?"selected":""}>${CAT_NOME[c]}</option>`).join("")}</select></label>
+        <label>Quantidade<input type="number" min="1" max="99" value="${esc(n.qtd)}" data-in="novo.qtd" id="in-novo-qtd"></label>
+        <label class="larga">Nome<input type="text" list="sug" value="${esc(n.nome)}" data-in="novo.nome" id="in-novo-nome" placeholder="Ex.: Couro de Mantícora, Minério de ferro"><datalist id="sug">${sugestoes.map(s=>`<option value="${esc(s)}">`).join("")}</datalist></label>
+        ${comNd?`<label>ND da criatura de origem<select data-in="novo.nd">${ND_OPCOES.map(v=>`<option value="${v}" ${String(v)===String(n.nd)?"selected":""}>${F.rotuloND(v)}</option>`).join("")}</select></label>`:""}
+      </div>
+      <div class="acoes"><button type="button" class="detailbtn pri" data-act="add-material" ${n.nome.trim()?"":"disabled"}>Adicionar à bolsa</button></div></article>`;
+  }
+  const m = S.inv.find(x=>x.k===S.sel.materiais);
+  if(!m) return `<div class="empty"><p>Escolha um material ou adicione um novo.</p></div>`;
+  const v = valorVenda(m);
+  return `<article class="detail"><div class="detail-bar"><button type="button" data-act="voltar">← Voltar</button></div>
+    <div class="eyebrow">${CAT_NOME[m.cat]}</div><h2>${esc(m.nome)}</h2>
+    <div class="badges">${m.nd!=null?`<span class="badge">ND ${ndTxt(m.nd)}</span>`:""}${tags(m.u)}</div>
+    <dl class="props">
+      <dt>Quantidade</dt><dd>${m.qtd}</dd>
+      <dt>Abate no custo</dt><dd>${elegivel(m)?pctTxt(F.abateDoMaterial(m)):"Não abate"}</dd>
+      <dt>Abate no tempo</dt><dd>${m.cat==="rara"?"50% (qualidade Excelente)":m.cat==="comum"?"25% (qualidade Boa)":"Não abate"}</dd>
+      <dt>Venda a NPC</dt><dd>${v!=null?F.formatarMoeda(v)+" cada":"Mestre define"}</dd>
+    </dl>
+    ${m.cat==="essencia"||m.cat==="concentrada"?`<div class="aviso neutro">A Essência Mágica não abate custo nem tempo. Ela tem usos situacionais específicos em alguns itens; o Mestre informa quais.</div>`:""}
+    <div class="acoes">
+      <button type="button" class="detailbtn" data-act="mat-mais">+1</button>
+      <button type="button" class="detailbtn" data-act="mat-menos">−1</button>
+      <button type="button" class="detailbtn" data-act="vender" data-q="1" ${v==null?"disabled":""}>Vender 1</button>
+      <button type="button" class="detailbtn" data-act="vender" data-q="${m.qtd}" ${v==null||m.qtd<2?"disabled":""}>Vender todas (${m.qtd})</button>
+      <button type="button" class="detailbtn perigo" data-act="descartar">Descartar</button>
+    </div></article>`;
+}
+
+/* ---------- detalhe: Coleta ---------- */
+function criaturaAtual(){
+  if(S.sel.coleta==="outra"){
+    const c=S.col.custom, reg=F.regraColeta(c.tipo), nd=+c.nd;
+    return { id:"outra", nome:c.nome.trim()||"Criatura", tipo:c.tipo, nd, ndRotulo:F.rotuloND(nd), tamanho:+c.tam,
+      pericia:reg.pericia, ferramentas:reg.ferramentas,
+      comum:c.comum.trim()?[[c.comum.trim(),""]]:[], rara:c.rara.trim()?[[c.rara.trim(),""]]:[],
+      essencia: reg.essencia?"autorizar":null, custom:true };
+  }
+  return CRIATURAS.find(c=>c.id===S.sel.coleta);
+}
+function rendimentoColeta(c, ver){
+  const out = [];
+  if(ver==="falha"||!ver) return out;
+  if(c.comum.length) { const p=c.comum[Math.min(S.col.c,c.comum.length-1)]; out.push({cat:"comum",nome:p[0],nd:c.nd,u:p[1]}); }
+  if(ver==="excelente" && c.rara.length){ const p=c.rara[Math.min(S.col.r,c.rara.length-1)]; out.push({cat:"rara",nome:p[0],nd:c.nd,u:p[1]}); }
+  const temEss = c.essencia==="sempre" || (c.essencia==="autorizar" && S.col.aut);
+  if(temEss){ out.push({cat:"essencia",nome:"Essência Mágica",nd:c.nd,u:""}); if(ver==="excelente") out.push({cat:"concentrada",nome:"Essência Concentrada",nd:c.nd,u:""}); }
+  return out;
+}
+function detalheColeta(){
+  const c = criaturaAtual();
+  if(!c) return `<div class="empty"><p>Escolha uma criatura para registrar a coleta.</p></div>`;
+  const cd = F.cdColeta(c.nd), res = S.col.res===""?null:+S.col.res;
+  const ver = res==null||isNaN(res) ? "" : F.resultadoColeta(res,c.nd);
+  const faltaFerr = c.ferramentas.length && !c.ferramentas.some(f=>nivelFerr(f)>=1);
+  const rend = rendimentoColeta(c,ver);
+  const custom = c.custom ? `<div class="campos" style="margin:0 0 16px">
+      <label class="larga">Nome da criatura<input type="text" value="${esc(S.col.custom.nome)}" data-in="custom.nome" id="in-cnome" placeholder="Ex.: Lobo Atroz"></label>
+      <label>Tipo<select data-in="custom.tipo">${TIPOS_CUSTOM.map(t=>`<option ${S.col.custom.tipo===t?"selected":""}>${t}</option>`).join("")}</select></label>
+      <label>ND<select data-in="custom.nd">${ND_OPCOES.map(v=>`<option value="${v}" ${String(v)===String(S.col.custom.nd)?"selected":""}>${F.rotuloND(v)}</option>`).join("")}</select></label>
+      <label>Tamanho<select data-in="custom.tam"><option value="0" ${S.col.custom.tam==="0"?"selected":""}>Médio ou menor</option><option value="1" ${S.col.custom.tam==="1"?"selected":""}>Grande</option><option value="2" ${S.col.custom.tam==="2"?"selected":""}>Enorme ou maior</option></select></label>
+      <label>Parte comum (nome)<input type="text" value="${esc(S.col.custom.comum)}" data-in="custom.comum" id="in-ccomum" placeholder="Ex.: Couro de Lobo"></label>
+      <label>Parte rara (nome, opcional)<input type="text" value="${esc(S.col.custom.rara)}" data-in="custom.rara" id="in-crara"></label></div>` : "";
+  const opcoesC = c.comum.length>1 ? `<h3>Parte comum</h3><div class="opcoes">${c.comum.map((p,i)=>`<label class="opcao"><input type="radio" name="pc" data-in="col.c" value="${i}" ${S.col.c===i?"checked":""}><span>${esc(p[0])}</span><span class="u">${tags(p[1])}</span></label>`).join("")}</div>` : "";
+  const opcoesR = (ver==="excelente" && c.rara.length>1) ? `<h3>Parte rara</h3><div class="opcoes">${c.rara.map((p,i)=>`<label class="opcao"><input type="radio" name="pr" data-in="col.r" value="${i}" ${S.col.r===i?"checked":""}><span>${esc(p[0])}</span><span class="u">${tags(p[1])}</span></label>`).join("")}</div>` : "";
+  const aut = c.essencia==="autorizar" ? `<label class="opcao"><input type="checkbox" data-in="col.aut" ${S.col.aut?"checked":""}><span>O Mestre autorizou a Essência Mágica desta criatura</span></label>` : "";
+  const semRara = !c.rara.length && c.comum.length ? `<p class="nota">Esta criatura não rende parte rara.</p>` : "";
+  const veredTxt = {falha:"Falha: o material se estragou e rende só restos sem valor. Não há nova tentativa nesta criatura.",sucesso:"Sucesso: você obtém uma parte comum.",excelente:"Sucesso por 5 ou mais: você obtém também uma parte rara."}[ver];
+  return `<article class="detail"><div class="detail-bar"><button type="button" data-act="voltar">← Voltar</button></div>
+    <div class="eyebrow">${esc(c.tipo)} · ND ${c.ndRotulo}</div><h2>${esc(c.nome)}</h2>
+    ${custom}
+    <dl class="props">
+      <dt>Teste</dt><dd>${esc(c.pericia)}</dd>
+      <dt>CD</dt><dd>${cd}</dd>
+      <dt>Ferramenta</dt><dd>${c.ferramentas.length?c.ferramentas.map(f=>esc(FERR[f])).join(" ou "):"Nenhuma"}</dd>
+      <dt>Tempo</dt><dd>${F.TEMPO_COLETA[c.tamanho]}</dd>
+    </dl>
+    ${faltaFerr?`<div class="aviso">Para coletar desta criatura você precisa de ${c.ferramentas.map(f=>esc(FERR[f])).join(" ou ")}. Marque o kit em "Minhas ferramentas".</div>`:""}
+    ${c.essencia&&!c.comum.length?`<div class="aviso neutro">Criaturas deste tipo não deixam partes. Podem deixar Essência Mágica.</div>`:""}
+    <h3>Resultado do teste</h3>
+    <div class="campos"><label>d20 + seu bônus (total)<input type="number" inputmode="numeric" id="in-res" value="${esc(S.col.res)}" data-in="col.res" placeholder="Ex.: 17"></label></div>
+    ${ver?`<div class="veredito ${ver}">${ver==="falha"?"Falha":ver==="sucesso"?"Sucesso":"Sucesso por 5 ou mais"}</div><p class="nota">${veredTxt}</p>`:`<p class="nota">CD ${cd}. Sucesso por 5 ou mais (${cd+5}+) rende também uma parte rara.</p>`}
+    ${opcoesC}${opcoesR}${aut}${ver==="excelente"?semRara:""}
+    ${rend.length?`<h3>Você obtém</h3>${rend.map(m=>`<div class="mat-row"><span class="dot ${m.cat}"></span><div class="nome"><b>${esc(m.nome)}</b><span class="sub">${esc(descMaterial(m))}</span></div></div>`).join("")}`:""}
+    <div class="acoes"><button type="button" class="detailbtn pri" data-act="registrar-coleta" ${(!ver||ver==="falha"||faltaFerr||!rend.length)?"disabled":""}>Guardar na bolsa</button></div>
+  </article>`;
+}
+
+/* ---------- detalhe: Oficina ---------- */
+function detalheOficina(){
+  const r = S.reg.find(x=>x.id===S.sel.oficina);
+  if(!r) return `<div class="empty"><p>As fabricações, coletas e vendas que você registrar aparecem aqui.</p></div>`;
+  const linhas = (r.mats||[]).map(m=>`<tr><td>${esc(m.nome)}</td><td>${esc(CAT_NOME[m.cat]||"")}${m.nd!=null?" · ND "+ndTxt(m.nd):""}</td><td>${m.qtd}</td></tr>`).join("");
+  return `<article class="detail"><div class="detail-bar"><button type="button" data-act="voltar">← Voltar</button></div>
+    <div class="eyebrow">${r.t==="fab"?"Fabricação":r.t==="venda"?"Venda a NPC":"Coleta"} · ${dataCurta(r.quando)}</div><h2>${esc(r.titulo)}</h2>
+    <p class="info">${esc(r.detalhe||"")}</p>
+    ${linhas?`<h3>Materiais</h3><table class="tabela"><thead><tr><th>Material</th><th>Tipo</th><th>Qtd.</th></tr></thead><tbody>${linhas}</tbody></table>`:""}
+    <div class="acoes"><button type="button" class="detailbtn perigo" data-act="excluir-reg">Excluir registro</button></div></article>`;
+}
+
+/* ---------- render ---------- */
+function renderDetalhe(){
+  const ativo = document.activeElement, id = ativo && ativo.id, pos = ativo && ativo.selectionStart;
+  const pane = $("#detalhe"), topo = pane.scrollTop;
+  pane.innerHTML = ({forja:detalheForja,materiais:detalheMateriais,coleta:detalheColeta,oficina:detalheOficina})[S.aba]();
+  pane.scrollTop = topo;
+  if(id){ const el = document.getElementById(id); if(el){ el.focus(); try{ if(pos!=null) el.setSelectionRange(pos,pos); }catch(e){} } }
+}
+function render(){ renderNav(); renderLista(); renderDetalhe(); }
+function abrirDetalhe(){ if(MQ.matches) document.body.classList.add("detalhe-aberto"); }
+function fecharDetalhe(){ document.body.classList.remove("detalhe-aberto"); }
+
+/* ---------- ações ---------- */
+function fabricar(){
+  const it = ITENS.find(i=>i.id===S.sel.forja); if(!it) return;
+  if(nivelFerr(it.ferramenta)<2){ aviso("Fabricar exige proficiência na ferramenta."); return; }
+  const usos = usosDaForja(), r = F.calcular(it, usos, S.ajud);
+  usos.forEach(u=>invTirar(u.k,u.qtd));
+  S.reg.unshift({ id:"r"+Date.now(), t:"fab", quando:Date.now(), titulo:it.nome,
+    resumo: diasTxt(r.tempoFinal),
+    detalhe:`${FERR[it.ferramenta]} · matéria-prima ${F.formatarMoeda(r.custoFinal)}${r.abateBp?` (abate de ${pctTxt(r.abateBp)})`:""} · ${diasTxt(r.tempoFinal)} de trabalho${S.ajud?` com ${S.ajud} ajudante${S.ajud>1?"s":""}`:""}.`,
+    mats: usos.map(u=>({nome:u.nome,cat:u.cat,nd:u.nd,qtd:u.qtd})) });
+  salvarReg(); S.uso={}; S.ajud=0;
+  aviso(`${it.nome} registrada na Oficina. Os materiais usados saíram da bolsa.`);
+  render();
+}
+function registrarColeta(){
+  const c = criaturaAtual(); if(!c) return;
+  const ver = F.resultadoColeta(+S.col.res, c.nd), rend = rendimentoColeta(c,ver);
+  if(!rend.length) return;
+  rend.forEach(m=>invAdd(m,1));
+  S.reg.unshift({ id:"r"+Date.now(), t:"coleta", quando:Date.now(), titulo:`Coleta: ${c.nome}`, resumo:rend.length+(rend.length>1?" itens":" item"),
+    detalhe:`${c.pericia}, CD ${F.cdColeta(c.nd)}, resultado ${S.col.res}.`, mats: rend.map(m=>({nome:m.nome,cat:m.cat,nd:m.nd,qtd:1})) });
+  salvarReg(); S.col.res=""; S.col.c=0; S.col.r=0; S.col.aut=false;
+  aviso(`${rend.map(m=>m.nome).join(" e ")} guardado na bolsa.`);
+  render();
+}
+function vender(q){
+  const m = S.inv.find(x=>x.k===S.sel.materiais); if(!m) return;
+  const v = valorVenda(m); if(v==null) return;
+  q = Math.min(q,m.qtd);
+  S.reg.unshift({ id:"r"+Date.now(), t:"venda", quando:Date.now(), titulo:`Venda: ${m.nome}`, resumo:F.formatarMoeda(v*q),
+    detalhe:`${q} × ${F.formatarMoeda(v)} (metade do valor de mercado) = ${F.formatarMoeda(v*q)}.`, mats:[{nome:m.nome,cat:m.cat,nd:m.nd,qtd:q}] });
+  salvarReg(); invTirar(m.k,q);
+  if(!S.inv.some(x=>x.k===S.sel.materiais)) S.sel.materiais=null;
+  aviso(`Vendido por ${F.formatarMoeda(v*q)}.`); render();
+}
+function setIn(path,val){
+  const [a,b] = path.split(".");
+  if(a==="novo") S.novo[b]=val;
+  else if(a==="custom"){ S.col.custom[b]=val; S.col.c=0; S.col.r=0; }
+  else if(a==="col") S.col[b]= b==="c"||b==="r" ? (+val) : b==="aut" ? !!val : val;
+}
+
+document.addEventListener("click",e=>{
+  const el = e.target.closest("[data-act]"); if(!el) return;
+  const act = el.dataset.act, id = el.dataset.id;
+  if(act==="aba"){ S.aba=id; gravar(LS.aba,id); S.busca=""; $("#busca").value=""; fecharDetalhe(); render(); }
+  else if(act==="ferr"){ S.perfil[id]=((S.perfil[id]|0)+1)%3; salvarPerfil(); render(); }
+  else if(act==="sel"){ S.sel[S.aba]=id; S.uso={}; if(S.aba==="coleta"){ S.col.res=""; S.col.c=0; S.col.r=0; S.col.aut=false; } renderLista(); renderDetalhe(); abrirDetalhe(); $("#detalhe").scrollTop=0; }
+  else if(act==="voltar"){ fecharDetalhe(); }
+  else if(act==="uso"){ const m=S.inv.find(x=>x.k===el.dataset.k); if(!m) return; S.uso[m.k]=Math.max(0,Math.min(m.qtd,(S.uso[m.k]|0)+(+el.dataset.d))); renderDetalhe(); }
+  else if(act==="ajud"){ S.ajud=Math.max(0,Math.min(3,S.ajud+(+el.dataset.d))); renderDetalhe(); }
+  else if(act==="zerar-uso"){ S.uso={}; S.ajud=0; renderDetalhe(); }
+  else if(act==="fabricar"){ fabricar(); }
+  else if(act==="registrar-coleta"){ registrarColeta(); }
+  else if(act==="add-material"){
+    const n=S.novo, nome=n.nome.trim(); if(!nome) return;
+    const comNd = n.cat!=="regiao";
+    const m = { cat:n.cat, nome, nd: comNd?+n.nd:null, u:"" };
+    const q = Math.max(1,Math.min(99,parseInt(n.qtd,10)||1));
+    invAdd(m,q); S.sel.materiais=chave(m); S.novo.nome=""; S.novo.qtd="1";
+    aviso(`${nome} adicionado à bolsa.`); render();
+  }
+  else if(act==="mat-mais"){ const m=S.inv.find(x=>x.k===S.sel.materiais); if(m){ invAdd(m,1); render(); } }
+  else if(act==="mat-menos"){ const m=S.inv.find(x=>x.k===S.sel.materiais); if(m){ invTirar(m.k,1); if(!S.inv.some(x=>x.k===S.sel.materiais)) S.sel.materiais=null; render(); } }
+  else if(act==="vender"){ vender(+el.dataset.q); }
+  else if(act==="descartar"){ const m=S.inv.find(x=>x.k===S.sel.materiais); if(m && confirm(`Descartar ${m.qtd} × ${m.nome}?`)){ invTirar(m.k,m.qtd); S.sel.materiais=null; render(); } }
+  else if(act==="excluir-reg"){ if(confirm("Excluir este registro? Os materiais não voltam para a bolsa.")){ S.reg=S.reg.filter(r=>r.id!==S.sel.oficina); salvarReg(); S.sel.oficina=null; fecharDetalhe(); render(); } }
+});
+/* campos: texto atualiza ao digitar; selects/radios/checkboxes ao mudar */
+document.addEventListener("input",e=>{
+  const el = e.target.closest("[data-in]"); if(!el || el.tagName==="SELECT" || el.type==="radio" || el.type==="checkbox") return;
+  setIn(el.dataset.in, el.value);
+  if(el.dataset.in==="novo.nome"||el.dataset.in==="novo.qtd"){ const b=$("[data-act=add-material]"); if(b) b.disabled=!S.novo.nome.trim(); }
+  else renderDetalhe();
+});
+document.addEventListener("change",e=>{
+  const el = e.target.closest("[data-in]"); if(!el) return;
+  if(el.tagName==="SELECT"||el.type==="radio"||el.type==="checkbox"){ setIn(el.dataset.in, el.type==="checkbox"?el.checked:el.value); renderDetalhe(); }
+});
+$("#busca").addEventListener("input",e=>{ S.busca=e.target.value; renderLista(); });
+$("#buscaLimpa").addEventListener("click",()=>{ S.busca=""; $("#busca").value=""; renderLista(); $("#busca").focus(); });
+$("#fProf").addEventListener("change",e=>{ S.soProf=e.target.checked; renderLista(); });
+$("#fMat").addEventListener("change",e=>{ S.soMat=e.target.checked; renderLista(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") { fecharDetalhe(); $("#mais").classList.remove("open"); } });
+
+$("#btnFerr").addEventListener("click",()=>{ const o=$("#rail").classList.toggle("abre"); $("#btnFerr").setAttribute("aria-expanded",o); });
+/* menu ⋯, backup, restaurar */
+$("#btnMais").addEventListener("click",e=>{ e.stopPropagation(); const a=$("#mais").classList.toggle("open"); $("#btnMais").setAttribute("aria-expanded",a); });
+document.addEventListener("click",e=>{ if(!e.target.closest("#mais")&&!e.target.closest("#btnMais")) $("#mais").classList.remove("open"); });
+$("#btnBackup").addEventListener("click",()=>{
+  const blob = new Blob([JSON.stringify({app:"forja-dos-sonhos",versao:1,perfil:S.perfil,inv:S.inv,reg:S.reg},null,1)],{type:"application/json"});
+  const a = document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download = `forja-dos-sonhos-${new Date().toISOString().slice(0,10)}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  $("#mais").classList.remove("open");
+});
+$("#btnRestaurar").addEventListener("click",()=>{ $("#arquivo").click(); $("#mais").classList.remove("open"); });
+$("#arquivo").addEventListener("change",e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = ()=>{
+    try{
+      const d = JSON.parse(rd.result);
+      if(d.app!=="forja-dos-sonhos"||!Array.isArray(d.inv)||!Array.isArray(d.reg)) throw 0;
+      if(!confirm("Substituir seus dados atuais pelos do backup?")) return;
+      S.perfil = Object.assign({ferreiro:0,herbalismo:0,cozinheiro:0}, d.perfil||{});
+      S.inv = d.inv.filter(m=>m&&m.k&&m.nome&&m.qtd>0); S.reg = d.reg;
+      salvarPerfil(); salvarInv(); salvarReg(); S.sel={forja:null,materiais:null,coleta:null,oficina:null}; S.uso={};
+      aviso("Backup restaurado."); render();
+    }catch(err){ aviso("Arquivo inválido: não parece um backup da Forja."); }
+    e.target.value="";
+  };
+  rd.readAsText(f);
+});
+$("#btnLimpar").addEventListener("click",()=>{
+  $("#mais").classList.remove("open");
+  if(!confirm("Apagar materiais, registro e ferramentas deste aparelho? Faça um backup antes.")) return;
+  S.inv=[]; S.reg=[]; S.perfil={ferreiro:0,herbalismo:0,cozinheiro:0}; S.uso={}; S.ajud=0; S.sel={forja:null,materiais:null,coleta:null,oficina:null};
+  salvarInv(); salvarReg(); salvarPerfil(); render();
+});
+MQ.addEventListener && MQ.addEventListener("change",()=>{ if(!MQ.matches) fecharDetalhe(); });
+render();
+})();
