@@ -30,7 +30,7 @@ Os abates de custo somam até 100%. Essência Mágica não abate: seus usos situ
 ```
 forja-dos-sonhos/
 ├── index.html, manifest.json, sw.js, favicon.svg, img/   PWA
-├── css/style.css          paleta "nanquim e verdete" do Grimório
+├── css/style.css          paleta de oficina (ferro, latão, verdete, brasa), mesma família do Grimório
 ├── js/forja.js            regras (sem DOM; roda no navegador e no Node)
 ├── js/app.js              interface
 ├── data/

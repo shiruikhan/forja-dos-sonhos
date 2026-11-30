@@ -3,6 +3,8 @@
 const F = window.FORJA;
 const VARIANTES = window.VARIANTES || [], ITENS = window.ITENS || [], CRIATURAS = window.CRIATURAS || [], FERR = window.FERRAMENTAS || {};
 const $ = (s,r)=>(r||document).querySelector(s);
+const BIGORNA = `<svg viewBox="0 0 32 32" width="88" height="88" aria-hidden="true"><path d="M5 11h17.5c2.2 0 4.2-1 5.5-2.6V13c0 2.6-2 4.6-4.6 4.6h-3.1l1.6 4.4H20l-1.4-4.4h-4.2l-1.4 4.4H9.6l1.6-4.4C8 17.6 5.6 15 5 11z" fill="currentColor"/><path d="M10.5 22h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>`;
+const vazio = txt=>`<div class="empty">${BIGORNA}<p>${txt}</p></div>`;
 const esc = s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const FERR_IDS = ["ferreiro","herbalismo","cozinheiro"];
 const FERR_LETRA = { ferreiro:"f", herbalismo:"h", cozinheiro:"c" };
@@ -82,9 +84,9 @@ function renderNav(){
   }).join("");
   $("#ferrList").innerHTML = FERR_IDS.map(id=>{
     const n = nivelFerr(id), est=ESTADOS[n];
-    return `<button type="button" class="ferr ${n===2?"prof":n===1?"tem":""}" data-act="ferr" data-id="${id}" title="${esc(FERR[id])}: ${est[1]}"><span class="ic">${est[0]}</span><span>${esc(FERR[id])}</span><span class="est">${est[1]}</span></button>`;
+    return `<button type="button" class="ferr ${n===2?"prof":n===1?"tem":""}" data-act="ferr" data-id="${id}" title="${esc(FERR[id])}: ${est[1]}"><span class="ic" aria-hidden="true"><i></i><i></i></span><span>${esc(FERR[id])}</span><span class="est">${est[1]}</span></button>`;
   }).join("");
-  $("#contagem").textContent = `${invTotal()} ${invTotal()===1?"material":"materiais"}`;
+  $("#contagem").innerHTML = `<b>${invTotal()}</b> ${invTotal()===1?"material":"materiais"} na bolsa`;
   $("#gFiltro").style.display = S.aba==="forja" ? "" : "none";
   $("#busca").placeholder = S.aba==="forja"?"Buscar item": S.aba==="coleta"?"Buscar criatura": S.aba==="materiais"?"Buscar material":"Buscar no registro";
   $("#fProf").checked = S.soProf; $("#fMat").checked = S.soMat;
@@ -114,7 +116,7 @@ function listaForja(){
 }
 function listaMateriais(){
   const q = norm(S.busca);
-  let h = `<div class="row ${S.sel.materiais==="novo"?"sel":""}" data-act="sel" data-id="novo"><div class="main"><span class="nm" style="color:var(--verdete)">+ Adicionar material</span><span class="meta">Partes, materiais de região ou essência</span></div></div>`;
+  let h = `<div class="row acao ${S.sel.materiais==="novo"?"sel":""}" data-act="sel" data-id="novo"><div class="main"><span class="nm">+ Adicionar material</span><span class="meta">Partes, materiais de região ou essência</span></div></div>`;
   const vis = S.inv.filter(m=>!q||norm(m.nome).includes(q));
   if(!vis.length) return h+`<div class="empty-list">${S.inv.length?"Nada encontrado.":"Sua bolsa está vazia. Registre uma coleta ou adicione um material."}</div>`;
   CAT_ORDEM.forEach(cat=>{
@@ -129,7 +131,7 @@ function listaColeta(){
   const vis = CRIATURAS.filter(c=>!q||norm(c.nome).includes(q));
   let h = `<div class="grp-head"><span>${esc((window.AVENTURA&&window.AVENTURA.titulo)||"Criaturas")}</span><span class="n">${vis.length}</span></div>`;
   h += vis.map(c=>`<div class="row ${S.sel.coleta===c.id?"sel":""}" data-act="sel" data-id="${c.id}"><div class="main"><span class="nm">${esc(c.nome)}</span><span class="meta">${esc(c.tipo)} · ND ${c.ndRotulo}</span></div><span class="dir">CD ${F.cdColeta(c.nd)}</span></div>`).join("");
-  h += `<div class="row ${S.sel.coleta==="outra"?"sel":""}" data-act="sel" data-id="outra"><div class="main"><span class="nm" style="color:var(--verdete)">Outra criatura…</span><span class="meta">Informe tipo e ND combinados com o Mestre</span></div></div>`;
+  h += `<div class="row acao ${S.sel.coleta==="outra"?"sel":""}" data-act="sel" data-id="outra"><div class="main"><span class="nm">Outra criatura…</span><span class="meta">Informe tipo e ND combinados com o Mestre</span></div></div>`;
   return h;
 }
 function listaOficina(){
@@ -179,20 +181,22 @@ function usosDaForja(){
 }
 function detalheForja(){
   const it = ITENS.find(i=>i.id===S.sel.forja);
-  if(!it) return `<div class="empty"><p>Escolha um item para calcular a fabricação.</p></div>`;
+  if(!it) return vazio("Escolha um item para calcular a fabricação.");
   const nivel = nivelFerr(it.ferramenta);
   const usos = usosDaForja(), r = F.calcular(it, usos, S.ajud);
   const mats = S.inv.filter(elegivel);
-  const economiaC = r.custoBase - r.custoFinal, economiaT = r.tempoBase - r.tempoFinal;
   let aviso = "";
   const cd = F.cdFabricacao(it.custo), vs = variantesDe(it), va = varAtual(it), rq = requisitos(it,va), bloqueia = nivel<1||!rq.ok;
   if(nivel===0) aviso = `<div class="aviso">Você marcou que não tem ${esc(FERR[it.ferramenta])}. Para fabricar é preciso ter a ferramenta. Os números abaixo servem para planejar.</div>`;
   else if(nivel===1) aviso = `<div class="aviso">Sem proficiência você fabrica, mas no fim do trabalho faz <b>um teste de ${HAB_FERR[it.ferramenta]} com desvantagem</b> (sem bônus de proficiência) contra <b>CD ${cd}</b>. Se falhar, o tempo e a matéria-prima em dinheiro se perdem, mas as partes de criatura voltam para a bolsa.</div>`;
+  const emUso = usos.reduce((s,u)=>s+u.qtd,0);
+  const tempera = Math.min(100, r.abateBp/100);
+  const subTempo = [r.tempoFinal!==r.tempoBase?`<s>${diasTxt(r.tempoBase)}</s>`:"", `qualidade <b>${r.qualidade.nome}</b>`, S.ajud?`${S.ajud} ajudante${S.ajud>1?"s":""}`:""].filter(Boolean).join(", ");
   return `<article class="detail">
     <div class="detail-bar"><button type="button" data-act="voltar">← Voltar</button></div>
-    <div class="eyebrow">${esc(it.cat)} · ${esc(FERR[it.ferramenta])}</div>
+    <div class="eyebrow">${esc(it.cat)}, com <b>${esc(FERR[it.ferramenta])}</b></div>
     <h2>${esc(it.nome)}</h2>
-    ${it.info?`<p class="info">${esc(it.info)}</p>`:`<p class="info"></p>`}
+    ${it.info?`<p class="info">${esc(it.info)}</p>`:""}
     <dl class="props">
       <dt>Preço de compra</dt><dd>${F.formatarMoeda(it.custo)}</dd>
       <dt>Matéria-prima</dt><dd>${F.formatarMoeda(r.custoBase)}</dd>
@@ -200,31 +204,33 @@ function detalheForja(){
       <dt>Proficiência</dt><dd>${["Sem kit","Não (teste com desvantagem, CD "+cd+")","Sim (sem teste)"][nivel]}</dd>
     </dl>
     ${aviso}
-    ${vs.length?`<h3>Versão</h3><div class="acoes versoes"><button type="button" class="detailbtn ${va?"":"pri"}" data-act="var" data-id="">Item comum</button>${vs.map(v=>`<button type="button" class="detailbtn ${va&&va.id===v.id?"pri":""}" data-act="var" data-id="${v.id}">${esc(nomeVar(v,it))}</button>`).join("")}</div>`:""}
-    ${va?`<p class="info"><b>${esc(nomeVar(va,it))}:</b> ${esc(va.efeito)}</p>`:""}
-        ${rq.linhas.length?`<h3>Requisitos</h3>${rq.linhas.map(l=>`<div class="mat-row"><div class="nome"><b>${esc(l.txt)}</b></div><span class="mini ${l.ok?"ok":"no"}">${l.ok?"tenho":"falta"}</span></div>`).join("")}${(va&&va.tipo==="aprimorada")?`<div class="acoes"><button type="button" class="detailbtn" data-act="receita" data-id="${va.id}">${S.rec.includes(va.id)?"Tenho a receita ✓ (tocar para desmarcar)":"Marcar que tenho a receita"}</button></div>`:""}`:""}
-    <h3>Materiais da bolsa</h3>
+    ${vs.length?`<h3>Versão</h3><div class="chaves" role="group" aria-label="Versão do item"><button type="button" aria-pressed="${!va}" data-act="var" data-id="">Item comum</button>${vs.map(v=>`<button type="button" aria-pressed="${!!(va&&va.id===v.id)}" data-act="var" data-id="${v.id}">${esc(nomeVar(v,it))}</button>`).join("")}</div>`:""}
+    ${va?`<p class="info efeito"><b>${esc(nomeVar(va,it))}.</b> ${esc(va.efeito)}</p>`:""}
+    ${rq.linhas.length?`<h3>Requisitos</h3>${rq.linhas.map(l=>`<div class="mat-row"><div class="nome"><b>${esc(l.txt)}</b></div><span class="mini ${l.ok?"ok":"no"}">${l.ok?"tenho":"falta"}</span></div>`).join("")}${(va&&va.tipo==="aprimorada")?`<div class="acoes"><button type="button" class="detailbtn" data-act="receita" data-id="${va.id}" aria-pressed="${S.rec.includes(va.id)}">${S.rec.includes(va.id)?"Tenho a receita ✓ (tocar para desmarcar)":"Marcar que tenho a receita"}</button></div>`:""}`:""}
+    <h3>Materiais da bolsa ${mats.length?`<small>${emUso?`${emUso} em uso`:"nenhum em uso"}</small>`:""}</h3>
     ${mats.length? mats.map(m=>{
         const q = qUso(m), ok = combina(m,it.ferramenta), mn = minUso(m);
-        return `<div class="mat-row"><span class="dot ${m.cat}"></span><div class="nome"><b>${esc(m.nome)}</b><span class="sub">${esc(descMaterial(m))} ${m.u?(ok?`<span class="mini ok">combina</span>`:`<span class="mini no">confira com o Mestre</span>`):""}</span></div>
-          <span class="passo"><button type="button" data-act="uso" data-k="${esc(m.k)}" data-d="-1" ${q<=mn?"disabled":""} aria-label="Menos">−</button><span class="v">${q}</span><span class="de">/ ${m.qtd}</span><button type="button" data-act="uso" data-k="${esc(m.k)}" data-d="1" ${q>=m.qtd?"disabled":""} aria-label="Mais">+</button></span></div>`;
+        return `<div class="mat-row ${q>0?"usado":""}"><span class="dot ${m.cat}"></span><div class="nome"><b>${esc(m.nome)}</b><span class="sub">${esc(descMaterial(m))}${m.u?(ok?`<span class="mini ok">combina</span>`:`<span class="mini no">confira com o Mestre</span>`):""}</span></div>
+          <span class="passo"><button type="button" data-act="uso" data-k="${esc(m.k)}" data-d="-1" ${q<=mn?"disabled":""} aria-label="Usar uma a menos: ${esc(m.nome)}">−</button><span class="v" aria-live="polite">${q}</span><span class="de">/ ${m.qtd}</span><button type="button" data-act="uso" data-k="${esc(m.k)}" data-d="1" ${q>=m.qtd?"disabled":""} aria-label="Usar uma a mais: ${esc(m.nome)}">+</button></span></div>`;
       }).join("") : `<p class="nota">Você ainda não tem partes nem materiais. Registre uma coleta ou adicione um material.</p>`}
-    <div class="mat-row"><div class="nome"><b>Ajudantes</b><span class="sub">O tempo é dividido pelo número de trabalhadores. Normalmente só 1 ajudante; mais, só se o Mestre permitir.</span></div>
-      <span class="passo"><button type="button" data-act="ajud" data-d="-1" ${S.ajud<=0?"disabled":""} aria-label="Menos">−</button><span class="v">${S.ajud}</span><button type="button" data-act="ajud" data-d="1" ${S.ajud>=3?"disabled":""} aria-label="Mais">+</button></span></div>
-    <h3>Resultado</h3>
-    <div class="resultado">
-      <div class="res-b"><h4>Matéria-prima a pagar</h4><div class="gr">${F.formatarMoeda(r.custoFinal)}</div>
-        <div class="rf">${r.abateBp>0?`<s>${F.formatarMoeda(r.custoBase)}</s> · abate de <b>${pctTxt(r.abateBp)}</b>`:`sem abate`}</div></div>
-      <div class="res-b"><h4>Tempo de trabalho (8 h por dia)</h4><div class="gr">${diasTxt(r.tempoFinal)}</div>
-        <div class="rf">${r.tempoFinal!==r.tempoBase?`<s>${diasTxt(r.tempoBase)}</s> · `:""}qualidade <b>${r.qualidade.nome}</b>${r.abateTempoBp?` (−${pctTxt(r.abateTempoBp)})`:""}${S.ajud?` · ${S.ajud} ajudante${S.ajud>1?"s":""}`:""}</div></div>
-    </div>
-    ${(economiaC>0||economiaT>0)?`<p class="nota">Você economiza ${F.formatarMoeda(economiaC)} de matéria-prima e ${diasTxt(economiaT)} de trabalho.</p>`:""}
+    <div class="mat-row ${S.ajud?"usado":""}"><div class="nome"><b>Ajudantes</b><span class="sub">O tempo é dividido pelo número de trabalhadores. Normalmente só 1 ajudante; mais, só se o Mestre permitir.</span></div>
+      <span class="passo"><button type="button" data-act="ajud" data-d="-1" ${S.ajud<=0?"disabled":""} aria-label="Menos ajudantes">−</button><span class="v">${S.ajud}</span><button type="button" data-act="ajud" data-d="1" ${S.ajud>=3?"disabled":""} aria-label="Mais ajudantes">+</button></span></div>
     <p class="nota">Os dias não precisam ser seguidos. ${nivel>=2?"Com proficiência não há teste: cumpridos os requisitos, o item sai pronto.":"Faça o teste quando o trabalho terminar e registre o resultado."}</p>
-    <div class="acoes">
-      ${nivel>=2?`<button type="button" class="detailbtn pri" data-act="fabricar" ${bloqueia?"disabled":""}>Registrar fabricação</button>`
-        :`<button type="button" class="detailbtn pri" data-act="fabricar" data-ok="1" ${bloqueia?"disabled":""}>Passou no teste</button><button type="button" class="detailbtn" data-act="fabricar" data-ok="0" ${bloqueia?"disabled":""}>Falhou no teste</button>`}
-      <button type="button" class="detailbtn" data-act="zerar-uso" ${usos.length||S.ajud?"":"disabled"}>Limpar seleção</button>
-    </div>
+    <div class="fim"></div>
+    <section class="bigorna" aria-label="Resultado da fabricação">
+      <div class="tempera" title="Abate no custo: ${pctTxt(r.abateBp)}"><i style="width:${tempera}%"></i></div>
+      <div class="linhas">
+        <div><span class="bg-l">Matéria-prima a pagar</span><span class="bg-v" data-golpe="custo">${F.formatarMoeda(r.custoFinal)}</span>
+          <span class="bg-s">${r.abateBp>0?`<s>${F.formatarMoeda(r.custoBase)}</s>, abate de <b>${pctTxt(r.abateBp)}</b>`:`sem abate`}</span></div>
+        <div><span class="bg-l">Tempo (dias de 8 h)</span><span class="bg-v" data-golpe="tempo">${diasTxt(r.tempoFinal)}</span>
+          <span class="bg-s">${subTempo}</span></div>
+      </div>
+      <div class="acoes">
+        ${nivel>=2?`<button type="button" class="detailbtn pri" data-act="fabricar" ${bloqueia?"disabled":""}>Registrar fabricação</button>`
+          :`<button type="button" class="detailbtn pri" data-act="fabricar" data-ok="1" ${bloqueia?"disabled":""}>Passou no teste</button><button type="button" class="detailbtn" data-act="fabricar" data-ok="0" ${bloqueia?"disabled":""}>Falhou no teste</button>`}
+        <button type="button" class="detailbtn sec" data-act="zerar-uso" ${usos.length||S.ajud?"":"disabled"}>Limpar seleção</button>
+      </div>
+    </section>
   </article>`;
 }
 
@@ -245,7 +251,7 @@ function detalheMateriais(){
       <div class="acoes"><button type="button" class="detailbtn pri" data-act="add-material" ${n.nome.trim()?"":"disabled"}>Adicionar à bolsa</button></div></article>`;
   }
   const m = S.inv.find(x=>x.k===S.sel.materiais);
-  if(!m) return `<div class="empty"><p>Escolha um material ou adicione um novo.</p></div>`;
+  if(!m) return vazio("Escolha um material ou adicione um novo.");
   const v = valorVenda(m);
   return `<article class="detail"><div class="detail-bar"><button type="button" data-act="voltar">← Voltar</button></div>
     <div class="eyebrow">${CAT_NOME[m.cat]}</div><h2>${esc(m.nome)}</h2>
@@ -288,7 +294,7 @@ function rendimentoColeta(c, ver){
 }
 function detalheColeta(){
   const c = criaturaAtual();
-  if(!c) return `<div class="empty"><p>Escolha uma criatura para registrar a coleta.</p></div>`;
+  if(!c) return vazio("Escolha uma criatura para registrar a coleta.");
   const cd = F.cdColeta(c.nd), res = S.col.res===""?null:+S.col.res;
   const ver = res==null||isNaN(res) ? "" : F.resultadoColeta(res,c.nd);
   const faltaFerr = c.ferramentas.length && !c.ferramentas.some(f=>nivelFerr(f)>=1);
@@ -328,7 +334,7 @@ function detalheColeta(){
 /* ---------- detalhe: Oficina ---------- */
 function detalheOficina(){
   const r = S.reg.find(x=>x.id===S.sel.oficina);
-  if(!r) return `<div class="empty"><p>As fabricações, coletas e vendas que você registrar aparecem aqui.</p></div>`;
+  if(!r) return vazio("As fabricações, coletas e vendas que você registrar aparecem aqui.");
   const linhas = (r.mats||[]).map(m=>`<tr><td>${esc(m.nome)}</td><td>${esc(CAT_NOME[m.cat]||"")}${m.nd!=null?" · ND "+ndTxt(m.nd):""}</td><td>${m.qtd}</td></tr>`).join("");
   return `<article class="detail"><div class="detail-bar"><button type="button" data-act="voltar">← Voltar</button></div>
     <div class="eyebrow">${r.t==="fab"?"Fabricação":r.t==="venda"?"Venda a NPC":"Coleta"} · ${dataCurta(r.quando)}</div><h2>${esc(r.titulo)}</h2>
@@ -341,7 +347,11 @@ function detalheOficina(){
 function renderDetalhe(){
   const ativo = document.activeElement, id = ativo && ativo.id, pos = ativo && ativo.selectionStart;
   const pane = $("#detalhe"), topo = pane.scrollTop;
+  const antes = {}; pane.querySelectorAll("[data-golpe]").forEach(el=>{ antes[el.dataset.golpe]=el.textContent; });
+  const mesmo = pane.dataset.sel===S.aba+"|"+S.sel[S.aba];
   pane.innerHTML = ({forja:detalheForja,materiais:detalheMateriais,coleta:detalheColeta,oficina:detalheOficina})[S.aba]();
+  pane.dataset.sel = S.aba+"|"+S.sel[S.aba];
+  if(mesmo) pane.querySelectorAll("[data-golpe]").forEach(el=>{ if(antes[el.dataset.golpe]!=null && antes[el.dataset.golpe]!==el.textContent) el.classList.add("golpe"); });
   pane.scrollTop = topo;
   if(id){ const el = document.getElementById(id); if(el){ el.focus(); try{ if(pos!=null) el.setSelectionRange(pos,pos); }catch(e){} } }
 }
