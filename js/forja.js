@@ -50,8 +50,8 @@ function abateDoMaterial(m){
    PHB 2024: matéria-prima = metade do preço (arredonda p/ baixo); tempo = preço em PO ÷ 10,
    em dias de 8 h (arredonda p/ cima, mínimo 1). Poção de Cura: 25 PO e 1 dia (regra própria).
    Casa: partes abatem o custo (soma, até 100%); a melhor qualidade abate o tempo; ajudantes dividem o tempo. */
-function custoBase(item){ return item.regra==="pocao-cura" ? 25*PC_POR_PO : Math.floor(item.custo/2); }
-function tempoBase(item){ return item.regra==="pocao-cura" ? 1 : Math.max(1, Math.ceil(item.custo/(10*PC_POR_PO))); }
+function custoBase(item){ return item.base!=null ? item.base : item.regra==="pocao-cura" ? 25*PC_POR_PO : Math.floor(item.custo/2); }
+function tempoBase(item){ return item.dias!=null ? item.dias : item.regra==="pocao-cura" ? 1 : Math.max(1, Math.ceil(item.custo/(10*PC_POR_PO))); }
 
 function qualidadeDe(usos){
   if(usos.some(u=>u.qtd>0 && u.cat==="rara")) return QUALIDADES[2];
@@ -91,6 +91,8 @@ function regraColeta(tipo){
   return { pericia:"Sabedoria (Sobrevivência)", atributo:"SAB", ferramentas:["cozinheiro","ferreiro"] };
 }
 function cdColeta(nd){ return Math.min(20, 10 + Math.floor(nd)); }
+/* Teste de fabricação de quem NÃO tem proficiência (regra da casa): CD pelo preço de compra (em PC). */
+function cdFabricacao(custoPC){ return custoPC<=10000 ? 10 : custoPC<=100000 ? 12 : 15; }
 function resultadoColeta(total, nd){
   const cd = cdColeta(nd);
   if(total>=cd+5) return "excelente";
@@ -99,6 +101,6 @@ function resultadoColeta(total, nd){
 }
 
 const api = { PC_POR_PO, PC_POR_PP, formatarMoeda, parseND, rotuloND, FAIXAS, ABATE_REGIAO, QUALIDADES, faixaND,
-  abateDoMaterial, custoBase, tempoBase, qualidadeDe, calcular, tamanhoDe, TEMPO_COLETA, regraColeta, cdColeta, resultadoColeta };
+  abateDoMaterial, custoBase, tempoBase, qualidadeDe, calcular, tamanhoDe, TEMPO_COLETA, regraColeta, cdColeta, cdFabricacao, resultadoColeta };
 if(typeof module!=="undefined" && module.exports) module.exports = api; else root.FORJA = api;
 })(typeof window!=="undefined" ? window : globalThis);

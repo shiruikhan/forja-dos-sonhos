@@ -5,11 +5,11 @@ Calculadora de **crafting** para os jogadores da mesa, em português, no mesmo p
 Funciona offline (PWA), sem servidor e sem dependências: abra `index.html` ou publique a pasta como site estático.
 
 ## O que faz
-- **Forja:** 47 itens fabricáveis (Ferramentas de Ferreiro, Kit de Herbalismo e Utensílios de Cozinheiro). Escolha materiais da bolsa e veja matéria-prima final, tempo final, abates e economia. "Registrar fabricação" gasta os materiais.
+- **Forja:** 50 itens fabricáveis (Ferramentas de Ferreiro, Kit de Herbalismo e Utensílios de Cozinheiro), incluindo as Poções de Concentração. Cada item pode ter **versões especiais**: receitas aprimoradas (exigem a receita marcada e uma parte rara) e itens com Essência Mágica (gastam 1 ou 2 Essências da bolsa). Escolha materiais da bolsa e veja matéria-prima final, tempo final, abates e economia. "Registrar fabricação" gasta os materiais.
 - **Materiais:** bolsa do jogador. Partes comuns e raras, materiais de região e Essência Mágica. Venda a NPC (metade do valor), descarte e adição manual.
 - **Coleta:** criaturas já enfrentadas pelo grupo. Mostra perícia, ferramenta, CD (10 + ND, máx. 20) e tempo; o jogador digita o total do d20 e o app diz se foi falha, sucesso ou sucesso por 5 ou mais. "Outra criatura" cobre monstros fora da lista.
 - **Oficina:** registro de fabricações, coletas e vendas.
-- **Minhas ferramentas:** sem kit, só o kit ou proficiente. Pelo PHB, fabricar exige proficiência; a coleta exige só a ferramenta.
+- **Minhas ferramentas:** sem kit, só o kit ou proficiente. Regra da casa: qualquer um com o kit fabrica; sem proficiência, faz um teste final com desvantagem (CD 10/12/15 pelo preço do item). A coleta exige só a ferramenta.
 - **Backup / Restaurar** em `.json` (os dados ficam no `localStorage` do aparelho).
 
 ## Regras implementadas (`js/forja.js`)

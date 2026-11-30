@@ -23,6 +23,12 @@ const aventura = ler(aventuraPath);
 const bestiario = aventura.bestiario;
 
 const erros = [];
+/* variantes (receitas aprimoradas e usos de Essência) */
+for(const v of (itensSrc.variantes||[])){
+  if(!v.id||!v.nome||!v.exige||!v.efeito) erros.push(`variante ${v.id}: campos obrigatórios ausentes`);
+  for(const b of (v.baseIds||[])) if(!itensSrc.itens.some(i=>i.id===b)) erros.push(`variante ${v.id}: item base ${b} não existe`);
+  if(!v.baseIds && !v.baseCat) erros.push(`variante ${v.id}: sem baseIds nem baseCat`);
+}
 /* itens */
 const ids = new Set();
 for(const it of itensSrc.itens){
@@ -52,7 +58,7 @@ criaturas.sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
 
 if(erros.length){ console.error("ERROS:\n - "+erros.join("\n - ")); process.exit(1); }
 const cab = "/* GERADO por tools/gerar-dados.js — não edite à mão. Fonte: data/*.json */\n";
-const outItens = cab+"window.FERRAMENTAS = "+JSON.stringify(itensSrc.ferramentas)+";\nwindow.ITENS = "+JSON.stringify(itensSrc.itens)+";\n";
+const outItens = cab+"window.FERRAMENTAS = "+JSON.stringify(itensSrc.ferramentas)+";\nwindow.ITENS = "+JSON.stringify(itensSrc.itens)+";\nwindow.VARIANTES = "+JSON.stringify(itensSrc.variantes||[])+";\n";
 const outCri = cab+"window.AVENTURA = "+JSON.stringify({id:aventura.id,titulo:aventura.titulo})+";\nwindow.CRIATURAS = "+JSON.stringify(criaturas)+";\n";
 if(soConferir){
   console.log(`OK (sem gravar): ${itensSrc.itens.length} itens, ${criaturas.length} criaturas liberadas de ${Object.keys(bestiario).length} no bestiário.`);

@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 const F = window.FORJA;
-const ITENS = window.ITENS || [], CRIATURAS = window.CRIATURAS || [], FERR = window.FERRAMENTAS || {};
+const VARIANTES = window.VARIANTES || [], ITENS = window.ITENS || [], CRIATURAS = window.CRIATURAS || [], FERR = window.FERRAMENTAS || {};
 const $ = (s,r)=>(r||document).querySelector(s);
 const esc = s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const FERR_IDS = ["ferreiro","herbalismo","cozinheiro"];
@@ -16,7 +16,7 @@ const ND_OPCOES = [0,0.125,0.25,0.5,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18
 const MQ = window.matchMedia("(max-width:820px)");
 
 /* ---------- persistência ---------- */
-const LS = { perfil:"forja_perfil", inv:"forja_inv", reg:"forja_reg", aba:"forja_aba" };
+const LS = { perfil:"forja_perfil", inv:"forja_inv", reg:"forja_reg", aba:"forja_aba", rec:"forja_rec" };
 function ler(k,def){ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?def:v; }catch(e){ return def; } }
 function gravar(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 
@@ -24,13 +24,13 @@ const S = {
   aba: ler(LS.aba,"forja"), busca:"", soProf:false, soMat:false,
   sel:{ forja:null, materiais:null, coleta:null, oficina:null },
   perfil: Object.assign({ferreiro:0,herbalismo:0,cozinheiro:0}, ler(LS.perfil,{})),
-  inv: ler(LS.inv,[]), reg: ler(LS.reg,[]),
+  inv: ler(LS.inv,[]), reg: ler(LS.reg,[]), rec: ler(LS.rec,[]), varSel:null,
   uso:{}, ajud:0,
   col:{ res:"", c:0, r:0, aut:false, custom:{ nome:"", tipo:"Fera", nd:"1", tam:"0", comum:"", rara:"" } },
   novo:{ cat:"regiao", nome:"", nd:"1", qtd:"1" }
 };
 if(!ABAS.some(a=>a[0]===S.aba)) S.aba="forja";
-const salvarInv = ()=>gravar(LS.inv,S.inv), salvarReg=()=>gravar(LS.reg,S.reg), salvarPerfil=()=>gravar(LS.perfil,S.perfil);
+const salvarInv = ()=>gravar(LS.inv,S.inv), salvarReg=()=>gravar(LS.reg,S.reg), salvarPerfil=()=>gravar(LS.perfil,S.perfil), salvarRec=()=>gravar(LS.rec,S.rec);
 
 /* ---------- inventário ---------- */
 const chave = m=>`${m.cat}|${m.nome}|${m.nd==null?"":m.nd}`;
@@ -71,6 +71,7 @@ const diasTxt = n=>`${n} dia${n===1?"":"s"}`;
 const norm = s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const pctTxt = bp=>`${(bp/100).toLocaleString("pt-BR",{maximumFractionDigits:2})}%`;
 const nivelFerr = id=>S.perfil[id]|0;
+const HAB_FERR = { ferreiro:"Força", herbalismo:"Inteligência", cozinheiro:"Sabedoria" };
 const ESTADOS = [["○","Sem kit"],["◐","Tenho o kit"],["●","Proficiente"]];
 
 /* ---------- trilho ---------- */
@@ -94,7 +95,7 @@ function itensVisiveis(){
   const q = norm(S.busca);
   return ITENS.filter(it=>{
     if(q && !norm(it.nome).includes(q)) return false;
-    if(S.soProf && nivelFerr(it.ferramenta)<2) return false;
+    if(S.soProf && nivelFerr(it.ferramenta)<1) return false;
     if(S.soMat && !S.inv.some(m=>elegivel(m)&&combina(m,it.ferramenta))) return false;
     return true;
   });
@@ -107,7 +108,7 @@ function listaForja(){
     return `<div class="grp"><div class="grp-head"><span>${esc(cat)}</span><span class="n">${arr.length}</span></div>`+
       arr.map(it=>{
         const n = nivelFerr(it.ferramenta);
-        return `<div class="row ${S.sel.forja===it.id?"sel":""} ${n<2?"bloq":""}" data-act="sel" data-id="${it.id}"><div class="main"><span class="nm">${esc(it.nome)}</span><span class="meta">${esc(FERR[it.ferramenta])}${n<2?" · sem proficiência":""}</span></div><span class="dir">${F.formatarMoeda(it.custo)}</span></div>`;
+        return `<div class="row ${S.sel.forja===it.id?"sel":""} ${n<1?"bloq":""}" data-act="sel" data-id="${it.id}"><div class="main"><span class="nm">${esc(it.nome)}</span><span class="meta">${esc(FERR[it.ferramenta])}${n===0?" · sem o kit":n===1?" · desvantagem":""}</span></div><span class="dir">${F.formatarMoeda(it.custo)}</span></div>`;
       }).join("")+`</div>`;
   }).join("");
 }
@@ -143,10 +144,36 @@ function renderLista(){
 }
 
 /* ---------- detalhe: Forja (calculadora) ---------- */
+/* ---------- versões especiais (receitas aprimoradas, Essência) e requisitos ---------- */
+const variantesDe = it=>VARIANTES.filter(v=>(v.baseIds&&v.baseIds.includes(it.id)) || (v.baseCat&&v.baseCat===it.cat&&(!v.baseInfo||(it.info||"").includes(v.baseInfo))));
+const varAtual = it=>variantesDe(it).find(v=>v.id===S.varSel)||null;
+const nomeVar = (v,it)=>v.nome.replace("{base}",it.nome);
+const acharParte = nome=>S.inv.find(m=>m.cat==="rara"&&m.nome===nome);
+function acharEssencia(cat,qtd){
+  const ordem = cat==="concentrada"?["concentrada"]:["essencia","concentrada"];   // a Concentrada pode ocupar o lugar de uma comum
+  let falta=qtd; const out=[];
+  ordem.forEach(c=>S.inv.filter(x=>x.cat===c).forEach(m=>{ if(falta<=0) return; const q=Math.min(m.qtd,falta); out.push({k:m.k,cat:m.cat,nd:m.nd,nome:m.nome,qtd:q}); falta-=q; }));
+  return falta>0?null:out;
+}
+function requisitos(it,v){
+  const out={linhas:[],gasto:[],parte:null,ok:true}, ex=(v&&v.exige)||it.exige;
+  if(v&&v.tipo==="aprimorada"){ const t=S.rec.includes(v.id); out.linhas.push({ok:t,txt:"Receita"}); if(!t) out.ok=false; }
+  if(!ex) return out;
+  if(ex.parte){ const m=acharParte(ex.parte); out.parte=m||null; out.linhas.push({ok:!!m,txt:"Parte rara: "+ex.parte}); if(!m) out.ok=false; }
+  if(ex.essencia){
+    const n=ex.qtd||1, g=acharEssencia(ex.essencia,n);
+    out.linhas.push({ok:!!g,txt:n+" "+(ex.essencia==="concentrada"?(n>1?"Essências Concentradas":"Essência Concentrada"):"Essência Mágica")});
+    if(g) out.gasto=g; else out.ok=false;
+  }
+  return out;
+}
+function itemSel(){ return ITENS.find(i=>i.id===S.sel.forja)||null; }
+function minUso(m){ const it=itemSel(); if(!it) return 0; const v=varAtual(it), p=v&&v.exige&&v.exige.parte?acharParte(v.exige.parte):null; return p&&p.k===m.k?1:0; }
+const qUso = m=>Math.min(m.qtd,Math.max(S.uso[m.k]|0,minUso(m)));
 function usosDaForja(){
   const usos = [];
   S.inv.filter(elegivel).forEach(m=>{
-    const q = Math.min(m.qtd, S.uso[m.k]|0); if(q>0) usos.push({k:m.k,cat:m.cat,nd:m.nd,qtd:q,nome:m.nome});
+    const q = qUso(m); if(q>0) usos.push({k:m.k,cat:m.cat,nd:m.nd,qtd:q,nome:m.nome});
   });
   return usos;
 }
@@ -158,8 +185,9 @@ function detalheForja(){
   const mats = S.inv.filter(elegivel);
   const economiaC = r.custoBase - r.custoFinal, economiaT = r.tempoBase - r.tempoFinal;
   let aviso = "";
-  if(nivel===0) aviso = `<div class="aviso">Você marcou que não tem ${esc(FERR[it.ferramenta])}. Pelo PHB 2024, fabricar exige a ferramenta <b>e</b> proficiência nela. Os números abaixo servem para planejar.</div>`;
-  else if(nivel===1) aviso = `<div class="aviso">Você tem o kit, mas não marcou proficiência. Pelo PHB 2024, só quem tem proficiência na ferramenta pode fabricar. Os números abaixo servem para planejar.</div>`;
+  const cd = F.cdFabricacao(it.custo), vs = variantesDe(it), va = varAtual(it), rq = requisitos(it,va), bloqueia = nivel<1||!rq.ok;
+  if(nivel===0) aviso = `<div class="aviso">Você marcou que não tem ${esc(FERR[it.ferramenta])}. Para fabricar é preciso ter a ferramenta. Os números abaixo servem para planejar.</div>`;
+  else if(nivel===1) aviso = `<div class="aviso">Sem proficiência você fabrica, mas no fim do trabalho faz <b>um teste de ${HAB_FERR[it.ferramenta]} com desvantagem</b> (sem bônus de proficiência) contra <b>CD ${cd}</b>. Se falhar, o tempo e a matéria-prima em dinheiro se perdem, mas as partes de criatura voltam para a bolsa.</div>`;
   return `<article class="detail">
     <div class="detail-bar"><button type="button" data-act="voltar">← Voltar</button></div>
     <div class="eyebrow">${esc(it.cat)} · ${esc(FERR[it.ferramenta])}</div>
@@ -169,14 +197,17 @@ function detalheForja(){
       <dt>Preço de compra</dt><dd>${F.formatarMoeda(it.custo)}</dd>
       <dt>Matéria-prima</dt><dd>${F.formatarMoeda(r.custoBase)}</dd>
       <dt>Tempo</dt><dd>${diasTxt(r.tempoBase)}</dd>
-      <dt>Proficiência</dt><dd>${["Sem kit","Só o kit","Sim"][nivel]}</dd>
+      <dt>Proficiência</dt><dd>${["Sem kit","Não (teste com desvantagem, CD "+cd+")","Sim (sem teste)"][nivel]}</dd>
     </dl>
     ${aviso}
+    ${vs.length?`<h3>Versão</h3><div class="acoes versoes"><button type="button" class="detailbtn ${va?"":"pri"}" data-act="var" data-id="">Item comum</button>${vs.map(v=>`<button type="button" class="detailbtn ${va&&va.id===v.id?"pri":""}" data-act="var" data-id="${v.id}">${esc(nomeVar(v,it))}</button>`).join("")}</div>`:""}
+    ${va?`<p class="info"><b>${esc(nomeVar(va,it))}:</b> ${esc(va.efeito)}</p>`:""}
+        ${rq.linhas.length?`<h3>Requisitos</h3>${rq.linhas.map(l=>`<div class="mat-row"><div class="nome"><b>${esc(l.txt)}</b></div><span class="mini ${l.ok?"ok":"no"}">${l.ok?"tenho":"falta"}</span></div>`).join("")}${(va&&va.tipo==="aprimorada")?`<div class="acoes"><button type="button" class="detailbtn" data-act="receita" data-id="${va.id}">${S.rec.includes(va.id)?"Tenho a receita ✓ (tocar para desmarcar)":"Marcar que tenho a receita"}</button></div>`:""}`:""}
     <h3>Materiais da bolsa</h3>
     ${mats.length? mats.map(m=>{
-        const q = Math.min(m.qtd,S.uso[m.k]|0), ok = combina(m,it.ferramenta);
+        const q = qUso(m), ok = combina(m,it.ferramenta), mn = minUso(m);
         return `<div class="mat-row"><span class="dot ${m.cat}"></span><div class="nome"><b>${esc(m.nome)}</b><span class="sub">${esc(descMaterial(m))} ${m.u?(ok?`<span class="mini ok">combina</span>`:`<span class="mini no">confira com o Mestre</span>`):""}</span></div>
-          <span class="passo"><button type="button" data-act="uso" data-k="${esc(m.k)}" data-d="-1" ${q<=0?"disabled":""} aria-label="Menos">−</button><span class="v">${q}</span><span class="de">/ ${m.qtd}</span><button type="button" data-act="uso" data-k="${esc(m.k)}" data-d="1" ${q>=m.qtd?"disabled":""} aria-label="Mais">+</button></span></div>`;
+          <span class="passo"><button type="button" data-act="uso" data-k="${esc(m.k)}" data-d="-1" ${q<=mn?"disabled":""} aria-label="Menos">−</button><span class="v">${q}</span><span class="de">/ ${m.qtd}</span><button type="button" data-act="uso" data-k="${esc(m.k)}" data-d="1" ${q>=m.qtd?"disabled":""} aria-label="Mais">+</button></span></div>`;
       }).join("") : `<p class="nota">Você ainda não tem partes nem materiais. Registre uma coleta ou adicione um material.</p>`}
     <div class="mat-row"><div class="nome"><b>Ajudantes</b><span class="sub">O tempo é dividido pelo número de trabalhadores. Normalmente só 1 ajudante; mais, só se o Mestre permitir.</span></div>
       <span class="passo"><button type="button" data-act="ajud" data-d="-1" ${S.ajud<=0?"disabled":""} aria-label="Menos">−</button><span class="v">${S.ajud}</span><button type="button" data-act="ajud" data-d="1" ${S.ajud>=3?"disabled":""} aria-label="Mais">+</button></span></div>
@@ -188,9 +219,10 @@ function detalheForja(){
         <div class="rf">${r.tempoFinal!==r.tempoBase?`<s>${diasTxt(r.tempoBase)}</s> · `:""}qualidade <b>${r.qualidade.nome}</b>${r.abateTempoBp?` (−${pctTxt(r.abateTempoBp)})`:""}${S.ajud?` · ${S.ajud} ajudante${S.ajud>1?"s":""}`:""}</div></div>
     </div>
     ${(economiaC>0||economiaT>0)?`<p class="nota">Você economiza ${F.formatarMoeda(economiaC)} de matéria-prima e ${diasTxt(economiaT)} de trabalho.</p>`:""}
-    <p class="nota">Os dias não precisam ser seguidos. Fabricar não exige teste: cumpridos os requisitos, o item sai pronto.</p>
+    <p class="nota">Os dias não precisam ser seguidos. ${nivel>=2?"Com proficiência não há teste: cumpridos os requisitos, o item sai pronto.":"Faça o teste quando o trabalho terminar e registre o resultado."}</p>
     <div class="acoes">
-      <button type="button" class="detailbtn pri" data-act="fabricar" ${nivel<2?"disabled":""}>Registrar fabricação</button>
+      ${nivel>=2?`<button type="button" class="detailbtn pri" data-act="fabricar" ${bloqueia?"disabled":""}>Registrar fabricação</button>`
+        :`<button type="button" class="detailbtn pri" data-act="fabricar" data-ok="1" ${bloqueia?"disabled":""}>Passou no teste</button><button type="button" class="detailbtn" data-act="fabricar" data-ok="0" ${bloqueia?"disabled":""}>Falhou no teste</button>`}
       <button type="button" class="detailbtn" data-act="zerar-uso" ${usos.length||S.ajud?"":"disabled"}>Limpar seleção</button>
     </div>
   </article>`;
@@ -318,17 +350,23 @@ function abrirDetalhe(){ if(MQ.matches) document.body.classList.add("detalhe-abe
 function fecharDetalhe(){ document.body.classList.remove("detalhe-aberto"); }
 
 /* ---------- ações ---------- */
-function fabricar(){
-  const it = ITENS.find(i=>i.id===S.sel.forja); if(!it) return;
-  if(nivelFerr(it.ferramenta)<2){ aviso("Fabricar exige proficiência na ferramenta."); return; }
+function fabricar(ok){
+  const it = itemSel(); if(!it) return;
+  const nivel = nivelFerr(it.ferramenta), va = varAtual(it), rq = requisitos(it,va);
+  if(nivel<1){ aviso("Para fabricar é preciso ter a ferramenta."); return; }
+  if(!rq.ok){ aviso("Faltam requisitos: "+rq.linhas.filter(l=>!l.ok).map(l=>l.txt).join("; ")+"."); return; }
+  const teste = nivel<2, passou = !teste || ok, nome = va?nomeVar(va,it):it.nome;
   const usos = usosDaForja(), r = F.calcular(it, usos, S.ajud);
-  usos.forEach(u=>invTirar(u.k,u.qtd));
-  S.reg.unshift({ id:"r"+Date.now(), t:"fab", quando:Date.now(), titulo:it.nome,
+  if(passou){ usos.forEach(u=>invTirar(u.k,u.qtd)); rq.gasto.forEach(g=>invTirar(g.k,g.qtd)); }
+  const base = `${FERR[it.ferramenta]} · matéria-prima ${F.formatarMoeda(r.custoFinal)}${r.abateBp?` (abate de ${pctTxt(r.abateBp)})`:""} · ${diasTxt(r.tempoFinal)} de trabalho${S.ajud?` com ${S.ajud} ajudante${S.ajud>1?"s":""}`:""}`;
+  const efeito = va?` Efeito: ${va.efeito}`:(it.exige?` Efeito: ${it.info}`:"");
+  S.reg.unshift({ id:"r"+Date.now(), t:"fab", quando:Date.now(), titulo:(passou?"":"Falha: ")+nome,
     resumo: diasTxt(r.tempoFinal),
-    detalhe:`${FERR[it.ferramenta]} · matéria-prima ${F.formatarMoeda(r.custoFinal)}${r.abateBp?` (abate de ${pctTxt(r.abateBp)})`:""} · ${diasTxt(r.tempoFinal)} de trabalho${S.ajud?` com ${S.ajud} ajudante${S.ajud>1?"s":""}`:""}.`,
-    mats: usos.map(u=>({nome:u.nome,cat:u.cat,nd:u.nd,qtd:u.qtd})) });
+    detalhe: passou ? base+(teste?` · teste de ${HAB_FERR[it.ferramenta]} com desvantagem (CD ${F.cdFabricacao(it.custo)}) passou.`:".")+efeito
+      : base+` · teste de ${HAB_FERR[it.ferramenta]} com desvantagem (CD ${F.cdFabricacao(it.custo)}) falhou: tempo e matéria-prima em dinheiro perdidos; as partes e a Essência voltaram para a bolsa.`,
+    mats: passou ? usos.map(u=>({nome:u.nome,cat:u.cat,nd:u.nd,qtd:u.qtd})).concat(rq.gasto.map(g=>({nome:g.nome,cat:g.cat,nd:g.nd,qtd:g.qtd}))) : [] });
   salvarReg(); S.uso={}; S.ajud=0;
-  aviso(`${it.nome} registrada na Oficina. Os materiais usados saíram da bolsa.`);
+  aviso(passou?`${nome} registrada na Oficina. Os materiais usados saíram da bolsa.`:`Falha registrada. As partes e a Essência continuam na bolsa.`);
   render();
 }
 function registrarColeta(){
@@ -364,12 +402,14 @@ document.addEventListener("click",e=>{
   const act = el.dataset.act, id = el.dataset.id;
   if(act==="aba"){ S.aba=id; gravar(LS.aba,id); S.busca=""; $("#busca").value=""; fecharDetalhe(); render(); }
   else if(act==="ferr"){ S.perfil[id]=((S.perfil[id]|0)+1)%3; salvarPerfil(); render(); }
-  else if(act==="sel"){ S.sel[S.aba]=id; S.uso={}; if(S.aba==="coleta"){ S.col.res=""; S.col.c=0; S.col.r=0; S.col.aut=false; } renderLista(); renderDetalhe(); abrirDetalhe(); $("#detalhe").scrollTop=0; }
+  else if(act==="sel"){ S.sel[S.aba]=id; S.uso={}; S.varSel=null; if(S.aba==="coleta"){ S.col.res=""; S.col.c=0; S.col.r=0; S.col.aut=false; } renderLista(); renderDetalhe(); abrirDetalhe(); $("#detalhe").scrollTop=0; }
+  else if(act==="var"){ S.varSel=id||null; S.uso={}; renderDetalhe(); }
+  else if(act==="receita"){ S.rec = S.rec.includes(id)?S.rec.filter(x=>x!==id):S.rec.concat(id); salvarRec(); renderDetalhe(); }
   else if(act==="voltar"){ fecharDetalhe(); }
-  else if(act==="uso"){ const m=S.inv.find(x=>x.k===el.dataset.k); if(!m) return; S.uso[m.k]=Math.max(0,Math.min(m.qtd,(S.uso[m.k]|0)+(+el.dataset.d))); renderDetalhe(); }
+  else if(act==="uso"){ const m=S.inv.find(x=>x.k===el.dataset.k); if(!m) return; S.uso[m.k]=Math.max(minUso(m),Math.min(m.qtd,qUso(m)+(+el.dataset.d))); renderDetalhe(); }
   else if(act==="ajud"){ S.ajud=Math.max(0,Math.min(3,S.ajud+(+el.dataset.d))); renderDetalhe(); }
   else if(act==="zerar-uso"){ S.uso={}; S.ajud=0; renderDetalhe(); }
-  else if(act==="fabricar"){ fabricar(); }
+  else if(act==="fabricar"){ fabricar(el.dataset.ok!=="0"); }
   else if(act==="registrar-coleta"){ registrarColeta(); }
   else if(act==="add-material"){
     const n=S.novo, nome=n.nome.trim(); if(!nome) return;
@@ -407,7 +447,7 @@ $("#btnFerr").addEventListener("click",()=>{ const o=$("#rail").classList.toggle
 $("#btnMais").addEventListener("click",e=>{ e.stopPropagation(); const a=$("#mais").classList.toggle("open"); $("#btnMais").setAttribute("aria-expanded",a); });
 document.addEventListener("click",e=>{ if(!e.target.closest("#mais")&&!e.target.closest("#btnMais")) $("#mais").classList.remove("open"); });
 $("#btnBackup").addEventListener("click",()=>{
-  const blob = new Blob([JSON.stringify({app:"forja-dos-sonhos",versao:1,perfil:S.perfil,inv:S.inv,reg:S.reg},null,1)],{type:"application/json"});
+  const blob = new Blob([JSON.stringify({app:"forja-dos-sonhos",versao:1,perfil:S.perfil,inv:S.inv,reg:S.reg,rec:S.rec},null,1)],{type:"application/json"});
   const a = document.createElement("a"); a.href=URL.createObjectURL(blob);
   a.download = `forja-dos-sonhos-${new Date().toISOString().slice(0,10)}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   $("#mais").classList.remove("open");
@@ -422,8 +462,8 @@ $("#arquivo").addEventListener("change",e=>{
       if(d.app!=="forja-dos-sonhos"||!Array.isArray(d.inv)||!Array.isArray(d.reg)) throw 0;
       if(!confirm("Substituir seus dados atuais pelos do backup?")) return;
       S.perfil = Object.assign({ferreiro:0,herbalismo:0,cozinheiro:0}, d.perfil||{});
-      S.inv = d.inv.filter(m=>m&&m.k&&m.nome&&m.qtd>0); S.reg = d.reg;
-      salvarPerfil(); salvarInv(); salvarReg(); S.sel={forja:null,materiais:null,coleta:null,oficina:null}; S.uso={};
+      S.inv = d.inv.filter(m=>m&&m.k&&m.nome&&m.qtd>0); S.reg = d.reg; S.rec = Array.isArray(d.rec)?d.rec:[]; S.varSel=null;
+      salvarPerfil(); salvarInv(); salvarReg(); salvarRec(); S.sel={forja:null,materiais:null,coleta:null,oficina:null}; S.uso={};
       aviso("Backup restaurado."); render();
     }catch(err){ aviso("Arquivo inválido: não parece um backup da Forja."); }
     e.target.value="";
@@ -433,8 +473,8 @@ $("#arquivo").addEventListener("change",e=>{
 $("#btnLimpar").addEventListener("click",()=>{
   $("#mais").classList.remove("open");
   if(!confirm("Apagar materiais, registro e ferramentas deste aparelho? Faça um backup antes.")) return;
-  S.inv=[]; S.reg=[]; S.perfil={ferreiro:0,herbalismo:0,cozinheiro:0}; S.uso={}; S.ajud=0; S.sel={forja:null,materiais:null,coleta:null,oficina:null};
-  salvarInv(); salvarReg(); salvarPerfil(); render();
+  S.inv=[]; S.reg=[]; S.rec=[]; S.varSel=null; S.perfil={ferreiro:0,herbalismo:0,cozinheiro:0}; S.uso={}; S.ajud=0; S.sel={forja:null,materiais:null,coleta:null,oficina:null};
+  salvarInv(); salvarReg(); salvarPerfil(); salvarRec(); render();
 });
 MQ.addEventListener && MQ.addEventListener("change",()=>{ if(!MQ.matches) fecharDetalhe(); });
 render();

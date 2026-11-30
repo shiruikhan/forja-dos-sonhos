@@ -381,6 +381,146 @@
    "cat": "Provisões",
    "ferramenta": "cozinheiro",
    "info": "Comida para 1 dia"
+  },
+  {
+   "id": "pocao-concentracao-1",
+   "nome": "Poção de Concentração I",
+   "custo": 15000,
+   "base": 7500,
+   "dias": 1,
+   "cat": "Poções de Concentração",
+   "ferramenta": "herbalismo",
+   "info": "Restaura 1 espaço de magia gasto de até 1º nível. Só funciona se ainda houver espaços livres ao beber; não restaura mais de 1 espaço.",
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 1
+   }
+  },
+  {
+   "id": "pocao-concentracao-2",
+   "nome": "Poção de Concentração II",
+   "custo": 35000,
+   "base": 17500,
+   "dias": 2,
+   "cat": "Poções de Concentração",
+   "ferramenta": "herbalismo",
+   "info": "Restaura 1 espaço de magia gasto de até 2º nível. Só funciona se ainda houver espaços livres ao beber; não restaura mais de 1 espaço.",
+   "exige": {
+    "essencia": "concentrada",
+    "qtd": 1
+   }
+  },
+  {
+   "id": "pocao-concentracao-3",
+   "nome": "Poção de Concentração III",
+   "custo": 75000,
+   "base": 37500,
+   "dias": 4,
+   "cat": "Poções de Concentração",
+   "ferramenta": "herbalismo",
+   "info": "Restaura 1 espaço de magia gasto de até 3º nível. Só funciona se ainda houver espaços livres ao beber; não restaura mais de 1 espaço.",
+   "exige": {
+    "essencia": "concentrada",
+    "qtd": 2
+   }
+  }
+ ],
+ "variantes": [
+  {
+   "id": "espinho-manticora",
+   "tipo": "aprimorada",
+   "nome": "{base} de Espinho de Mantícora",
+   "baseCat": "Armas corpo a corpo",
+   "baseInfo": "perfurante",
+   "exige": {
+    "parte": "Espinhos da Cauda de Mantícora"
+   },
+   "efeito": "+1 nas jogadas de ataque e de dano contra criaturas voadoras."
+  },
+  {
+   "id": "antitoxina-acida",
+   "tipo": "aprimorada",
+   "nome": "Antitoxina Ácida",
+   "baseIds": [
+    "antitoxina"
+   ],
+   "exige": {
+    "parte": "Glândula de Ácido de Ankheg"
+   },
+   "efeito": "Além do efeito normal, resistência a dano ácido por 1 hora."
+  },
+  {
+   "id": "antitoxina-torpor",
+   "tipo": "aprimorada",
+   "nome": "Antitoxina do Torpor",
+   "baseIds": [
+    "antitoxina"
+   ],
+   "exige": {
+    "parte": "Tentáculo Paralisante"
+   },
+   "efeito": "Além do efeito normal, Vantagem em salvaguardas contra a condição Paralisado por 1 hora."
+  },
+  {
+   "id": "vela-essencia",
+   "tipo": "essencia",
+   "nome": "Vela de Essência",
+   "baseIds": [
+    "vela"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 1
+   },
+   "efeito": "Queima por 1 hora, não apaga com vento nem água e ilumina 6 metros. Atacar criaturas Invisíveis a até 3 metros não impõe Desvantagem."
+  },
+  {
+   "id": "antitoxina-potente",
+   "tipo": "essencia",
+   "nome": "Antitoxina Potente",
+   "baseIds": [
+    "antitoxina"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 1
+   },
+   "efeito": "Além do efeito normal, resistência a dano venenoso por 1 hora."
+  },
+  {
+   "id": "racoes-revigorantes",
+   "tipo": "essencia",
+   "nome": "Rações Revigorantes",
+   "baseIds": [
+    "racoes"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 1
+   },
+   "efeito": "Quem as come durante um Descanso Curto ganha 5 pontos de vida temporários."
+  },
+  {
+   "id": "arma-ungida",
+   "tipo": "essencia",
+   "nome": "{base} Ungida",
+   "baseCat": "Armas corpo a corpo",
+   "exige": {
+    "essencia": "concentrada",
+    "qtd": 1
+   },
+   "efeito": "Os ataques com ela contam como mágicos para vencer resistência e imunidade a dano de ataques não mágicos. Sem bônus de ataque ou dano."
+  },
+  {
+   "id": "armadura-ungida",
+   "tipo": "essencia",
+   "nome": "{base} Ungida",
+   "baseCat": "Armaduras",
+   "exige": {
+    "essencia": "concentrada",
+    "qtd": 1
+   },
+   "efeito": "Uma vez por Descanso Longo, ao sofrer dano de uma magia, quem a veste reduz esse dano em 1d6."
   }
  ]
 }

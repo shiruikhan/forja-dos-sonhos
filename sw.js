@@ -1,4 +1,4 @@
-const CACHE = "forja-v1";
+const CACHE = "forja-v3";
 const ASSETS = [
   "./", "./index.html", "./css/style.css?v=1", "./js/forja.js", "./js/app.js?v=1",
   "./data/itens.js", "./data/criaturas.js", "./favicon.svg", "./manifest.json",
