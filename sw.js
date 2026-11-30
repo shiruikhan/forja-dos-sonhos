@@ -1,6 +1,6 @@
-const CACHE = "forja-v4";
+const CACHE = "forja-v5";
 const ASSETS = [
-  "./", "./index.html", "./css/style.css?v=2", "./js/forja.js", "./js/app.js?v=2",
+  "./", "./index.html", "./css/style.css?v=3", "./js/forja.js", "./js/app.js?v=3",
   "./data/itens.js", "./data/criaturas.js", "./favicon.svg", "./manifest.json",
   "./img/icon-192.png", "./img/icon-512.png", "./img/icon-512-maskable.png", "./img/apple-touch-icon.png"
 ];

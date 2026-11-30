@@ -47,6 +47,44 @@ function invTirar(k,qtd){
   salvarInv();
 }
 const invTotal = ()=>S.inv.reduce((s,m)=>s+m.qtd,0);
+
+/* ---------- saneamento (backup restaurado e localStorage): só campos conhecidos, com o tipo certo ---------- */
+const CATS = Object.keys(CAT_NOME), TIPOS_REG = ["fab","coleta","venda"];
+const num = v=>{ const n = typeof v==="number"||typeof v==="string" ? +v : NaN; return isFinite(n)&&String(v).trim()!=="" ? n : null; };
+const txt = v=>typeof v==="string"||typeof v==="number" ? String(v) : "";
+function limparPerfil(p){
+  const out = {ferreiro:0,herbalismo:0,cozinheiro:0}; p = p&&typeof p==="object"?p:{};
+  FERR_IDS.forEach(id=>{ out[id] = Math.max(0,Math.min(2,num(p[id])|0)); });
+  return out;
+}
+function limparMat(m){
+  if(!m||typeof m!=="object"||!CATS.includes(m.cat)) return null;
+  const nome = txt(m.nome).trim(), qtd = Math.floor(num(m.qtd)||0);
+  if(!nome||qtd<=0) return null;
+  const nd = m.cat==="regiao"||m.nd==null ? null : num(m.nd);
+  return { cat:m.cat, nome, nd: nd!=null&&nd>=0 ? nd : null, qtd, u: txt(m.u).replace(/[^fhcx]/g,"") };
+}
+function limparInv(arr){
+  const out = [];
+  (Array.isArray(arr)?arr:[]).forEach(x=>{
+    const m = limparMat(x); if(!m) return;
+    const k = chave(m), ex = out.find(y=>y.k===k);
+    if(ex) ex.qtd += m.qtd; else out.push({ k, cat:m.cat, nome:m.nome, nd:m.nd, qtd:m.qtd, u:m.u });
+  });
+  return out;
+}
+function limparReg(arr){
+  const ids = new Set();
+  return (Array.isArray(arr)?arr:[]).filter(r=>r&&typeof r==="object").map((r,i)=>{
+    let id = txt(r.id); if(!/^[\w-]{1,40}$/.test(id) || ids.has(id)) id = "r"+Date.now()+"-"+i; ids.add(id);
+    const quando = num(r.quando);
+    return { id, t: TIPOS_REG.includes(r.t)?r.t:"coleta", quando: quando!=null?quando:Date.now(),
+      titulo: txt(r.titulo), resumo: txt(r.resumo), detalhe: txt(r.detalhe),
+      mats: (Array.isArray(r.mats)?r.mats:[]).map(limparMat).filter(Boolean).map(m=>({nome:m.nome,cat:m.cat,nd:m.nd,qtd:m.qtd})) };
+  });
+}
+const limparRec = a=>(Array.isArray(a)?a:[]).filter(x=>typeof x==="string");
+S.perfil = limparPerfil(S.perfil); S.inv = limparInv(S.inv); S.reg = limparReg(S.reg); S.rec = limparRec(S.rec);
 const elegivel = m=>m.cat==="comum"||m.cat==="rara"||m.cat==="regiao";
 const abatePct = m=>F.abateDoMaterial(m)/100;
 function valorVenda(m){            // NPC compra por metade: comum 5 PO × ND, rara 25 PO × ND
@@ -110,19 +148,19 @@ function listaForja(){
     return `<div class="grp"><div class="grp-head"><span>${esc(cat)}</span><span class="n">${arr.length}</span></div>`+
       arr.map(it=>{
         const n = nivelFerr(it.ferramenta);
-        return `<div class="row ${S.sel.forja===it.id?"sel":""} ${n<1?"bloq":""}" data-act="sel" data-id="${it.id}"><div class="main"><span class="nm">${esc(it.nome)}</span><span class="meta">${esc(FERR[it.ferramenta])}${n===0?" · sem o kit":n===1?" · desvantagem":""}</span></div><span class="dir">${F.formatarMoeda(it.custo)}</span></div>`;
+        return `<div class="row ${S.sel.forja===it.id?"sel":""} ${n<1?"bloq":""}" data-act="sel" tabindex="0" role="button" data-id="${it.id}"><div class="main"><span class="nm">${esc(it.nome)}</span><span class="meta">${esc(FERR[it.ferramenta])}${n===0?" · sem o kit":n===1?" · desvantagem":""}</span></div><span class="dir">${F.formatarMoeda(it.custo)}</span></div>`;
       }).join("")+`</div>`;
   }).join("");
 }
 function listaMateriais(){
   const q = norm(S.busca);
-  let h = `<div class="row acao ${S.sel.materiais==="novo"?"sel":""}" data-act="sel" data-id="novo"><div class="main"><span class="nm">+ Adicionar material</span><span class="meta">Partes, materiais de região ou essência</span></div></div>`;
+  let h = `<div class="row acao ${S.sel.materiais==="novo"?"sel":""}" data-act="sel" tabindex="0" role="button" data-id="novo"><div class="main"><span class="nm">+ Adicionar material</span><span class="meta">Partes, materiais de região ou essência</span></div></div>`;
   const vis = S.inv.filter(m=>!q||norm(m.nome).includes(q));
   if(!vis.length) return h+`<div class="empty-list">${S.inv.length?"Nada encontrado.":"Sua bolsa está vazia. Registre uma coleta ou adicione um material."}</div>`;
   CAT_ORDEM.forEach(cat=>{
     const arr = vis.filter(m=>m.cat===cat); if(!arr.length) return;
     h += `<div class="grp"><div class="grp-head"><span>${CAT_GRUPO[cat]}</span><span class="n">${arr.reduce((s,m)=>s+m.qtd,0)}</span></div>`+
-      arr.map(m=>`<div class="row ${S.sel.materiais===m.k?"sel":""}" data-act="sel" data-id="${esc(m.k)}"><span class="dot ${m.cat}"></span><div class="main"><span class="nm">${esc(m.nome)}</span><span class="meta">${esc(descMaterial(m))}</span></div><span class="qtd">${m.qtd}</span></div>`).join("")+`</div>`;
+      arr.map(m=>`<div class="row ${S.sel.materiais===m.k?"sel":""}" data-act="sel" tabindex="0" role="button" data-id="${esc(m.k)}"><span class="dot ${esc(m.cat)}"></span><div class="main"><span class="nm">${esc(m.nome)}</span><span class="meta">${esc(descMaterial(m))}</span></div><span class="qtd">${esc(m.qtd)}</span></div>`).join("")+`</div>`;
   });
   return h;
 }
@@ -130,15 +168,15 @@ function listaColeta(){
   const q = norm(S.busca);
   const vis = CRIATURAS.filter(c=>!q||norm(c.nome).includes(q));
   let h = `<div class="grp-head"><span>${esc((window.AVENTURA&&window.AVENTURA.titulo)||"Criaturas")}</span><span class="n">${vis.length}</span></div>`;
-  h += vis.map(c=>`<div class="row ${S.sel.coleta===c.id?"sel":""}" data-act="sel" data-id="${c.id}"><div class="main"><span class="nm">${esc(c.nome)}</span><span class="meta">${esc(c.tipo)} · ND ${c.ndRotulo}</span></div><span class="dir">CD ${F.cdColeta(c.nd)}</span></div>`).join("");
-  h += `<div class="row acao ${S.sel.coleta==="outra"?"sel":""}" data-act="sel" data-id="outra"><div class="main"><span class="nm">Outra criatura…</span><span class="meta">Informe tipo e ND combinados com o Mestre</span></div></div>`;
+  h += vis.map(c=>`<div class="row ${S.sel.coleta===c.id?"sel":""}" data-act="sel" tabindex="0" role="button" data-id="${c.id}"><div class="main"><span class="nm">${esc(c.nome)}</span><span class="meta">${esc(c.tipo)} · ND ${c.ndRotulo}</span></div><span class="dir">CD ${F.cdColeta(c.nd)}</span></div>`).join("");
+  h += `<div class="row acao ${S.sel.coleta==="outra"?"sel":""}" data-act="sel" tabindex="0" role="button" data-id="outra"><div class="main"><span class="nm">Outra criatura…</span><span class="meta">Informe tipo e ND combinados com o Mestre</span></div></div>`;
   return h;
 }
 function listaOficina(){
   const q = norm(S.busca);
   const vis = S.reg.filter(r=>!q||norm(r.titulo).includes(q));
   if(!vis.length) return `<div class="empty-list">${S.reg.length?"Nada encontrado.":"Nenhuma fabricação registrada ainda."}</div>`;
-  return vis.map(r=>`<div class="row ${S.sel.oficina===r.id?"sel":""}" data-act="sel" data-id="${r.id}"><div class="main"><span class="nm">${esc(r.titulo)}</span><span class="meta">${r.t==="fab"?"Fabricação":r.t==="venda"?"Venda":"Coleta"} · ${dataCurta(r.quando)}</span></div><span class="dir">${esc(r.resumo||"")}</span></div>`).join("");
+  return vis.map(r=>`<div class="row ${S.sel.oficina===r.id?"sel":""}" data-act="sel" tabindex="0" role="button" data-id="${esc(r.id)}"><div class="main"><span class="nm">${esc(r.titulo)}</span><span class="meta">${r.t==="fab"?"Fabricação":r.t==="venda"?"Venda":"Coleta"} · ${dataCurta(r.quando)}</span></div><span class="dir">${esc(r.resumo||"")}</span></div>`).join("");
 }
 function renderLista(){
   $("#lista").innerHTML = ({forja:listaForja,materiais:listaMateriais,coleta:listaColeta,oficina:listaOficina})[S.aba]();
@@ -210,7 +248,7 @@ function detalheForja(){
     <h3>Materiais da bolsa ${mats.length?`<small>${emUso?`${emUso} em uso`:"nenhum em uso"}</small>`:""}</h3>
     ${mats.length? mats.map(m=>{
         const q = qUso(m), ok = combina(m,it.ferramenta), mn = minUso(m);
-        return `<div class="mat-row ${q>0?"usado":""}"><span class="dot ${m.cat}"></span><div class="nome"><b>${esc(m.nome)}</b><span class="sub">${esc(descMaterial(m))}${m.u?(ok?`<span class="mini ok">combina</span>`:`<span class="mini no">confira com o Mestre</span>`):""}</span></div>
+        return `<div class="mat-row ${q>0?"usado":""}"><span class="dot ${esc(m.cat)}"></span><div class="nome"><b>${esc(m.nome)}</b><span class="sub">${esc(descMaterial(m))}${m.u?(ok?`<span class="mini ok">combina</span>`:`<span class="mini no">confira com o Mestre</span>`):""}</span></div>
           <span class="passo"><button type="button" data-act="uso" data-k="${esc(m.k)}" data-d="-1" ${q<=mn?"disabled":""} aria-label="Usar uma a menos: ${esc(m.nome)}">−</button><span class="v" aria-live="polite">${q}</span><span class="de">/ ${m.qtd}</span><button type="button" data-act="uso" data-k="${esc(m.k)}" data-d="1" ${q>=m.qtd?"disabled":""} aria-label="Usar uma a mais: ${esc(m.nome)}">+</button></span></div>`;
       }).join("") : `<p class="nota">Você ainda não tem partes nem materiais. Registre uma coleta ou adicione um material.</p>`}
     <div class="mat-row ${S.ajud?"usado":""}"><div class="nome"><b>Ajudantes</b><span class="sub">O tempo é dividido pelo número de trabalhadores. Normalmente só 1 ajudante; mais, só se o Mestre permitir.</span></div>
@@ -254,8 +292,8 @@ function detalheMateriais(){
   if(!m) return vazio("Escolha um material ou adicione um novo.");
   const v = valorVenda(m);
   return `<article class="detail"><div class="detail-bar"><button type="button" data-act="voltar">← Voltar</button></div>
-    <div class="eyebrow">${CAT_NOME[m.cat]}</div><h2>${esc(m.nome)}</h2>
-    <div class="badges">${m.nd!=null?`<span class="badge">ND ${ndTxt(m.nd)}</span>`:""}${tags(m.u)}</div>
+    <div class="eyebrow">${esc(CAT_NOME[m.cat])}</div><h2>${esc(m.nome)}</h2>
+    <div class="badges">${m.nd!=null?`<span class="badge">ND ${esc(ndTxt(m.nd))}</span>`:""}${tags(m.u)}</div>
     <dl class="props">
       <dt>Quantidade</dt><dd>${m.qtd}</dd>
       <dt>Abate no custo</dt><dd>${elegivel(m)?pctTxt(F.abateDoMaterial(m)):"Não abate"}</dd>
@@ -335,7 +373,7 @@ function detalheColeta(){
 function detalheOficina(){
   const r = S.reg.find(x=>x.id===S.sel.oficina);
   if(!r) return vazio("As fabricações, coletas e vendas que você registrar aparecem aqui.");
-  const linhas = (r.mats||[]).map(m=>`<tr><td>${esc(m.nome)}</td><td>${esc(CAT_NOME[m.cat]||"")}${m.nd!=null?" · ND "+ndTxt(m.nd):""}</td><td>${m.qtd}</td></tr>`).join("");
+  const linhas = (r.mats||[]).map(m=>`<tr><td>${esc(m.nome)}</td><td>${esc(CAT_NOME[m.cat]||"")}${m.nd!=null?" · ND "+esc(ndTxt(m.nd)):""}</td><td>${esc(m.qtd)}</td></tr>`).join("");
   return `<article class="detail"><div class="detail-bar"><button type="button" data-act="voltar">← Voltar</button></div>
     <div class="eyebrow">${r.t==="fab"?"Fabricação":r.t==="venda"?"Venda a NPC":"Coleta"} · ${dataCurta(r.quando)}</div><h2>${esc(r.titulo)}</h2>
     <p class="info">${esc(r.detalhe||"")}</p>
@@ -412,7 +450,15 @@ document.addEventListener("click",e=>{
   const act = el.dataset.act, id = el.dataset.id;
   if(act==="aba"){ S.aba=id; gravar(LS.aba,id); S.busca=""; $("#busca").value=""; fecharDetalhe(); render(); }
   else if(act==="ferr"){ S.perfil[id]=((S.perfil[id]|0)+1)%3; salvarPerfil(); render(); }
-  else if(act==="sel"){ S.sel[S.aba]=id; S.uso={}; S.varSel=null; if(S.aba==="coleta"){ S.col.res=""; S.col.c=0; S.col.r=0; S.col.aut=false; } renderLista(); renderDetalhe(); abrirDetalhe(); $("#detalhe").scrollTop=0; }
+  else if(act==="sel"){
+    const focada = document.activeElement===el;
+    S.sel[S.aba]=id; S.uso={}; S.varSel=null; if(S.aba==="coleta"){ S.col.res=""; S.col.c=0; S.col.r=0; S.col.aut=false; } renderLista(); renderDetalhe(); abrirDetalhe(); $("#detalhe").scrollTop=0;
+    /* a lista é redesenhada: devolve o foco à linha (ou ao detalhe, no celular) para quem navega pelo teclado */
+    if(focada){
+      const alvo = MQ.matches ? $("#detalhe [data-act=voltar]") : [...$("#lista").querySelectorAll("[data-act=sel]")].find(x=>x.dataset.id===id);
+      if(alvo) alvo.focus();
+    }
+  }
   else if(act==="var"){ S.varSel=id||null; S.uso={}; renderDetalhe(); }
   else if(act==="receita"){ S.rec = S.rec.includes(id)?S.rec.filter(x=>x!==id):S.rec.concat(id); salvarRec(); renderDetalhe(); }
   else if(act==="voltar"){ fecharDetalhe(); }
@@ -450,7 +496,11 @@ $("#busca").addEventListener("input",e=>{ S.busca=e.target.value; renderLista();
 $("#buscaLimpa").addEventListener("click",()=>{ S.busca=""; $("#busca").value=""; renderLista(); $("#busca").focus(); });
 $("#fProf").addEventListener("change",e=>{ S.soProf=e.target.checked; renderLista(); });
 $("#fMat").addEventListener("change",e=>{ S.soMat=e.target.checked; renderLista(); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") { fecharDetalhe(); $("#mais").classList.remove("open"); } });
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") { fecharDetalhe(); $("#mais").classList.remove("open"); return; }
+  /* linhas da lista (div role=button): Enter e Espaço selecionam, como um botão */
+  if((e.key==="Enter"||e.key===" ") && e.target.matches && e.target.matches("div[data-act][role=button]")){ e.preventDefault(); e.target.click(); }
+});
 
 $("#btnFerr").addEventListener("click",()=>{ const o=$("#rail").classList.toggle("abre"); $("#btnFerr").setAttribute("aria-expanded",o); });
 /* menu ⋯, backup, restaurar */
@@ -467,16 +517,16 @@ $("#arquivo").addEventListener("change",e=>{
   const f = e.target.files[0]; if(!f) return;
   const rd = new FileReader();
   rd.onload = ()=>{
+    e.target.value="";   // permite escolher o mesmo arquivo de novo, mesmo se cancelar
     try{
       const d = JSON.parse(rd.result);
-      if(d.app!=="forja-dos-sonhos"||!Array.isArray(d.inv)||!Array.isArray(d.reg)) throw 0;
+      if(!d||d.app!=="forja-dos-sonhos"||!Array.isArray(d.inv)||!Array.isArray(d.reg)) throw 0;
       if(!confirm("Substituir seus dados atuais pelos do backup?")) return;
-      S.perfil = Object.assign({ferreiro:0,herbalismo:0,cozinheiro:0}, d.perfil||{});
-      S.inv = d.inv.filter(m=>m&&m.k&&m.nome&&m.qtd>0); S.reg = d.reg; S.rec = Array.isArray(d.rec)?d.rec:[]; S.varSel=null;
+      S.perfil = limparPerfil(d.perfil);
+      S.inv = limparInv(d.inv); S.reg = limparReg(d.reg); S.rec = limparRec(d.rec); S.varSel=null;
       salvarPerfil(); salvarInv(); salvarReg(); salvarRec(); S.sel={forja:null,materiais:null,coleta:null,oficina:null}; S.uso={};
       aviso("Backup restaurado."); render();
     }catch(err){ aviso("Arquivo inválido: não parece um backup da Forja."); }
-    e.target.value="";
   };
   rd.readAsText(f);
 });

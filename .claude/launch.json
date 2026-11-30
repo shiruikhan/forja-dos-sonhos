@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "forja", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5178"], "port": 5178 }
+    { "name": "forja", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5178"], "port": 5178 },
+    { "name": "forja-alt", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5179"], "port": 5179 }
   ]
 }

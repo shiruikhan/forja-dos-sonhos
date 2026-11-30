@@ -100,6 +100,7 @@ h1,h2,h3{font-weight:500}
 .grp-head .n{font-family:var(--sans);font-style:normal;font-size:13px;color:var(--cinza-frio);font-variant-numeric:lining-nums}
 .row{display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--junta-fraca);cursor:pointer}
 .row:hover{background:var(--chapa)}
+.row:focus-visible{outline-offset:-2px}
 .row.sel{background:var(--rebite);box-shadow:inset 3px 0 0 var(--verdete)}
 .row .main{flex:1;min-width:0;display:flex;flex-direction:column}
 .row .nm{font-size:16.5px;line-height:1.25}
