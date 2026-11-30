@@ -462,6 +462,178 @@
    "efeito": "Além do efeito normal, Vantagem em salvaguardas contra a condição Paralisado por 1 hora."
   },
   {
+   "id": "mandibula-ankheg",
+   "tipo": "aprimorada",
+   "nome": "{base} de Mandíbula de Ankheg",
+   "baseCat": "Armas corpo a corpo",
+   "baseInfo": "cortante",
+   "exige": {
+    "parte": "Mandíbulas de Ankheg"
+   },
+   "efeito": "Uma vez por Descanso Curto, ao acertar, causa 1d4 de dano ácido extra."
+  },
+  {
+   "id": "cura-divisivel",
+   "tipo": "aprimorada",
+   "nome": "Poção de Cura Divisível",
+   "baseIds": [
+    "pocao-de-cura"
+   ],
+   "exige": {
+    "parte": "Núcleo de Gosma"
+   },
+   "efeito": "Pode ser dividida em duas doses. Cada dose cura 1d4 + 1 pontos de vida."
+  },
+  {
+   "id": "arpeu-mimico",
+   "tipo": "aprimorada",
+   "nome": "Arpéu de Cola de Mímico",
+   "baseIds": [
+    "arpeu"
+   ],
+   "exige": {
+    "parte": "Cola de Mímico"
+   },
+   "efeito": "O gancho adere a qualquer superfície sólida, sem teste para fixar. Soltá-lo exige uma Ação Bônus de quem o lançou."
+  },
+  {
+   "id": "armadura-nucleo-ar",
+   "tipo": "aprimorada",
+   "nome": "{base} do Núcleo de Ar",
+   "baseCat": "Armaduras",
+   "exige": {
+    "parte": "Núcleo de Ar"
+   },
+   "efeito": "Uma vez por Descanso Longo, ao cair, quem a veste pode usar a Reação para descer só 18 metros por rodada e não sofrer dano da queda."
+  },
+  {
+   "id": "antitoxina-duradoura",
+   "tipo": "aprimorada",
+   "nome": "Antitoxina Duradoura",
+   "baseIds": [
+    "antitoxina"
+   ],
+   "exige": {
+    "parte": "Glândula de Veneno de Aranha"
+   },
+   "efeito": "O efeito dura 8 horas em vez de 1."
+  },
+  {
+   "id": "arma-matriarca",
+   "tipo": "aprimorada",
+   "nome": "{base} da Matriarca",
+   "baseCat": "Armas corpo a corpo",
+   "baseInfo": "perfurante",
+   "exige": {
+    "parte": "Glândula de Veneno da Matriarca"
+   },
+   "efeito": "Uma vez por Descanso Longo, ao acertar, o alvo faz uma salvaguarda de Constituição CD 13 ou fica Envenenado até o fim do próximo turno dele."
+  },
+  {
+   "id": "arma-trovejante",
+   "tipo": "aprimorada",
+   "nome": "{base} Trovejante",
+   "baseCat": "Armas corpo a corpo",
+   "baseInfo": "contundente",
+   "exige": {
+    "parte": "Chifre Trovejante"
+   },
+   "efeito": "Uma vez por Descanso Curto, ao acertar, causa 1d6 de dano trovejante extra. O estrondo é ouvido a 90 metros."
+  },
+  {
+   "id": "antitoxina-trovao",
+   "tipo": "aprimorada",
+   "nome": "Antitoxina do Trovão",
+   "baseIds": [
+    "antitoxina"
+   ],
+   "exige": {
+    "parte": "Glândula do Trovão"
+   },
+   "efeito": "Além do efeito normal, resistência a dano trovejante por 1 hora."
+  },
+  {
+   "id": "arma-tendao-ogro",
+   "tipo": "aprimorada",
+   "nome": "{base} de Tendão de Ogro",
+   "baseCat": "Armas corpo a corpo",
+   "baseInfo": "Pesada",
+   "exige": {
+    "parte": "Tendões de Ogro"
+   },
+   "efeito": "Uma vez por Descanso Curto, ao acertar uma criatura Grande ou menor, você a empurra 3 metros."
+  },
+  {
+   "id": "kit-seiva",
+   "tipo": "aprimorada",
+   "nome": "Kit de Curandeiro de Seiva",
+   "baseIds": [
+    "kit-curandeiro"
+   ],
+   "exige": {
+    "parte": "Seiva Espessa"
+   },
+   "efeito": "Ao estabilizar uma criatura com 0 pontos de vida usando o kit, ela recupera 1 ponto de vida."
+  },
+  {
+   "id": "racoes-seiva",
+   "tipo": "aprimorada",
+   "nome": "Rações de Seiva de Vinha",
+   "baseIds": [
+    "racoes"
+   ],
+   "exige": {
+    "parte": "Seiva de Vinha"
+   },
+   "efeito": "Quem as come não precisa beber água naquele dia."
+  },
+  {
+   "id": "cura-sanguinea",
+   "tipo": "aprimorada",
+   "nome": "Poção de Cura Sanguínea",
+   "baseIds": [
+    "pocao-de-cura"
+   ],
+   "exige": {
+    "parte": "Glândula de Stirge"
+   },
+   "efeito": "Cura 1d4 pontos de vida extras."
+  },
+  {
+   "id": "antitoxina-glacial",
+   "tipo": "aprimorada",
+   "nome": "Antitoxina Glacial",
+   "baseIds": [
+    "antitoxina"
+   ],
+   "exige": {
+    "parte": "Glândula do Sopro Gélido"
+   },
+   "efeito": "Além do efeito normal, resistência a dano de frio por 1 hora."
+  },
+  {
+   "id": "cura-draconica",
+   "tipo": "aprimorada",
+   "nome": "Poção de Cura Dracônica",
+   "baseIds": [
+    "pocao-de-cura"
+   ],
+   "exige": {
+    "parte": "Sangue de Dragão Branco"
+   },
+   "efeito": "Além da cura, quem bebe ignora os efeitos de frio extremo por 24 horas."
+  },
+  {
+   "id": "armadura-coracao-gelo",
+   "tipo": "aprimorada",
+   "nome": "{base} do Coração de Gelo",
+   "baseCat": "Armaduras",
+   "exige": {
+    "parte": "Coração de Gelo"
+   },
+   "efeito": "Quem a veste tem resistência a dano de frio."
+  },
+  {
    "id": "vela-essencia",
    "tipo": "essencia",
    "nome": "Vela de Essência",

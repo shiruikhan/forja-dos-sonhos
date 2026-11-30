@@ -47,7 +47,7 @@ forja-dos-sonhos/
 ```
 
 ## Fluxo do Mestre
-1. **Liberar criaturas:** só as criaturas em `data/liberadas.json` chegam ao app dos jogadores. Depois de cada sessão, acrescente os ids (os mesmos do bestiário do Escudo do Mestre) e rode `node tools/gerar-dados.js`.
+1. **Liberar criaturas:** só as criaturas em `data/liberadas.json` chegam ao app dos jogadores, junto com as receitas aprimoradas que usam partes delas. Depois de cada sessão, acrescente os ids (os mesmos do bestiário do Escudo do Mestre) e rode `node tools/gerar-dados.js`.
 2. **Novas partes:** edite `data/partes.json` (`c` comuns, `r` raras, `e` essência, `u` dica de ferramenta).
 3. **Outra aventura:** troque `aventura` em `liberadas.json` e aponte o gerador com `--aventura caminho.json`.
 4. **Balanceamento:** `node tools/simular-aventura.js [--jogadores 6] [--nivel 5] [--bonus 5] [--taxa 0.5]` regrava o relatório em `docs/`.
@@ -57,7 +57,6 @@ forja-dos-sonhos/
 ## Ainda não está no app
 - Itens de outras Ferramentas de Artesão.
 - Catálogo de materiais de região da aventura.
-- Mais receitas aprimoradas.
 
 ## Aviso
 Projeto pessoal e não oficial, sem fins comerciais. Preços e regras de fabricação vêm do Livro do Jogador de *Dungeons & Dragons* (2024), de propriedade da Wizards of the Coast. O código é MIT (veja `LICENSE`).

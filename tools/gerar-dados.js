@@ -28,7 +28,12 @@ for(const v of (itensSrc.variantes||[])){
   if(!v.id||!v.nome||!v.exige||!v.efeito) erros.push(`variante ${v.id}: campos obrigatórios ausentes`);
   for(const b of (v.baseIds||[])) if(!itensSrc.itens.some(i=>i.id===b)) erros.push(`variante ${v.id}: item base ${b} não existe`);
   if(!v.baseIds && !v.baseCat) erros.push(`variante ${v.id}: sem baseIds nem baseCat`);
+  if(v.exige&&v.exige.parte&&!Object.values(partes).some(p=>(p.r||[]).some(x=>x[0]===v.exige.parte)))
+    erros.push(`variante ${v.id}: parte rara "${v.exige.parte}" não existe em partes.json`);
 }
+/* receitas cuja parte rara vem de criatura ainda não liberada ficam fora do app (evita spoiler) */
+const raraLiberada = nome=>lib.liberadas.some(id=>partes[id]&&(partes[id].r||[]).some(x=>x[0]===nome));
+const variantesApp = (itensSrc.variantes||[]).filter(v=>!(v.exige&&v.exige.parte)||raraLiberada(v.exige.parte));
 /* itens */
 const ids = new Set();
 for(const it of itensSrc.itens){
@@ -58,14 +63,14 @@ criaturas.sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
 
 if(erros.length){ console.error("ERROS:\n - "+erros.join("\n - ")); process.exit(1); }
 const cab = "/* GERADO por tools/gerar-dados.js — não edite à mão. Fonte: data/*.json */\n";
-const outItens = cab+"window.FERRAMENTAS = "+JSON.stringify(itensSrc.ferramentas)+";\nwindow.ITENS = "+JSON.stringify(itensSrc.itens)+";\nwindow.VARIANTES = "+JSON.stringify(itensSrc.variantes||[])+";\n";
+const outItens = cab+"window.FERRAMENTAS = "+JSON.stringify(itensSrc.ferramentas)+";\nwindow.ITENS = "+JSON.stringify(itensSrc.itens)+";\nwindow.VARIANTES = "+JSON.stringify(variantesApp)+";\n";
 const outCri = cab+"window.AVENTURA = "+JSON.stringify({id:aventura.id,titulo:aventura.titulo})+";\nwindow.CRIATURAS = "+JSON.stringify(criaturas)+";\n";
 if(soConferir){
-  console.log(`OK (sem gravar): ${itensSrc.itens.length} itens, ${criaturas.length} criaturas liberadas de ${Object.keys(bestiario).length} no bestiário.`);
+  console.log(`OK (sem gravar): ${itensSrc.itens.length} itens, ${variantesApp.length} de ${(itensSrc.variantes||[]).length} versões especiais, ${criaturas.length} criaturas liberadas de ${Object.keys(bestiario).length} no bestiário.`);
 } else {
   fs.writeFileSync(path.join(raiz,"data/itens.js"), outItens);
   fs.writeFileSync(path.join(raiz,"data/criaturas.js"), outCri);
-  console.log(`Gerado: ${itensSrc.itens.length} itens, ${criaturas.length} criaturas liberadas (${aventura.titulo}).`);
+  console.log(`Gerado: ${itensSrc.itens.length} itens, ${variantesApp.length} de ${(itensSrc.variantes||[]).length} versões especiais, ${criaturas.length} criaturas liberadas (${aventura.titulo}).`);
 }
 /* aviso: criaturas do bestiário sem entrada em partes.json */
 const sem = Object.keys(bestiario).filter(k=>!partes[k]);
