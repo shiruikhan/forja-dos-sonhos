@@ -1204,43 +1204,65 @@
  "ferramentasInfo": {
   "ferreiro": {
    "letra": "f",
-   "atributo": "Força"
+   "atributo": "Força",
+   "coleta": [
+    "sobrevivencia"
+   ]
   },
   "herbalismo": {
    "letra": "h",
-   "atributo": "Inteligência"
+   "atributo": "Inteligência",
+   "coleta": [
+    "natureza",
+    "arcana"
+   ]
   },
   "cozinheiro": {
    "letra": "c",
-   "atributo": "Sabedoria"
+   "atributo": "Sabedoria",
+   "coleta": [
+    "sobrevivencia"
+   ]
   },
   "coureiro": {
    "letra": "l",
-   "atributo": "Destreza"
+   "atributo": "Destreza",
+   "coleta": [
+    "sobrevivencia"
+   ]
   },
   "alquimista": {
    "letra": "a",
-   "atributo": "Inteligência"
+   "atributo": "Inteligência",
+   "coleta": [
+    "natureza",
+    "arcana"
+   ]
   },
   "entalhador": {
    "letra": "e",
-   "atributo": "Destreza"
+   "atributo": "Destreza",
+   "coleta": []
   },
   "joalheiro": {
    "letra": "j",
-   "atributo": "Inteligência"
+   "atributo": "Inteligência",
+   "coleta": []
   },
   "carpinteiro": {
    "letra": "p",
-   "atributo": "Força"
+   "atributo": "Força",
+   "coleta": []
   },
   "tecelao": {
    "letra": "t",
-   "atributo": "Destreza"
+   "atributo": "Destreza",
+   "coleta": []
   },
   "veneno": {
    "letra": "v",
-   "atributo": "Inteligência"
+   "atributo": "Inteligência",
+   "coleta": []
   }
  }
 }

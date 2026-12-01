@@ -11,6 +11,9 @@ const FERR_IDS = Object.keys(FERR);
 const FERR_LETRA = {}, HAB_FERR = {}, LETRA_NOME = { x:"Outras ferramentas" };
 FERR_IDS.forEach(id=>{ const i=FERR_INFO[id]||{}; FERR_LETRA[id]=i.letra||"?"; HAB_FERR[id]=i.atributo||""; LETRA_NOME[FERR_LETRA[id]] = FERR[id]; });
 const LETRAS_OK = Object.keys(LETRA_NOME).join("");
+/* letras atuais de cada parte de criatura, para atualizar materiais que já estavam na bolsa */
+const U_PARTE = {};
+CRIATURAS.forEach(c=>[...(c.comum||[]),...(c.rara||[])].forEach(p=>{ U_PARTE[p[0]] = p[1]||""; }));
 const perfilVazio = ()=>{ const o={}; FERR_IDS.forEach(id=>{ o[id]=0; }); return o; };
 const CAT_NOME = { comum:"Parte comum", rara:"Parte rara", regiao:"Material de região", essencia:"Essência Mágica", concentrada:"Essência Concentrada" };
 const CAT_ORDEM = ["rara","comum","regiao","concentrada","essencia"];
@@ -65,7 +68,8 @@ function limparMat(m){
   const nome = txt(m.nome).trim(), qtd = Math.floor(num(m.qtd)||0);
   if(!nome||qtd<=0) return null;
   const nd = m.cat==="regiao"||m.nd==null ? null : num(m.nd);
-  return { cat:m.cat, nome, nd: nd!=null&&nd>=0 ? nd : null, qtd, u: txt(m.u).split("").filter(l=>LETRAS_OK.includes(l)).join("") };
+  const u = (m.cat==="comum"||m.cat==="rara") && U_PARTE[nome]!=null ? U_PARTE[nome] : txt(m.u);
+  return { cat:m.cat, nome, nd: nd!=null&&nd>=0 ? nd : null, qtd, u: u.split("").filter(l=>LETRAS_OK.includes(l)).join("") };
 }
 function limparInv(arr){
   const out = [];
@@ -315,7 +319,7 @@ function detalheMateriais(){
 /* ---------- detalhe: Coleta ---------- */
 function criaturaAtual(){
   if(S.sel.coleta==="outra"){
-    const c=S.col.custom, reg=F.regraColeta(c.tipo), nd=+c.nd;
+    const c=S.col.custom, reg=F.regraColeta(c.tipo, FERR_INFO), nd=+c.nd;
     return { id:"outra", nome:c.nome.trim()||"Criatura", tipo:c.tipo, nd, ndRotulo:F.rotuloND(nd), tamanho:+c.tam,
       pericia:reg.pericia, ferramentas:reg.ferramentas,
       comum:c.comum.trim()?[[c.comum.trim(),""]]:[], rara:c.rara.trim()?[[c.rara.trim(),""]]:[],

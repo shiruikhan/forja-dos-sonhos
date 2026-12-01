@@ -80,15 +80,18 @@ function tamanhoDe(tipo){
   return 0;
 }
 /* tipo da criatura -> { pericia, ferramentas, essencia } (PT-BR 2024 e termos da aventura) */
-function regraColeta(tipo){
+/* grupos de coleta; as ferramentas de cada grupo vêm de ferramentasInfo[id].coleta (data/itens.json) */
+const GRUPOS_COLETA = ["natureza","arcana","sobrevivencia"];
+function regraColeta(tipo, ferrInfo){
   const t=String(tipo||"").toLowerCase();
   const tem=(...xs)=>xs.some(x=>t.startsWith(x));
+  const ferr=g=>Object.keys(ferrInfo||{}).filter(id=>((ferrInfo[id]||{}).coleta||[]).includes(g));
   if(tem("humanoide","morto-vivo")) return { pericia:"Inteligência (Arcanismo)", atributo:"INT", ferramentas:[], essencia:true };
-  if(tem("planta","gosma","feérico","feerico")) return { pericia:"Inteligência (Natureza)", atributo:"INT", ferramentas:["herbalismo","alquimista"] };
+  if(tem("planta","gosma","feérico","feerico")) return { pericia:"Inteligência (Natureza)", atributo:"INT", ferramentas:ferr("natureza") };
   if(tem("dragão","dragao","elemental","ínfero","infero","aberração","aberracao","constructo","celestial"))
-    return { pericia:"Inteligência (Arcanismo)", atributo:"INT", ferramentas:["herbalismo","alquimista"] };
+    return { pericia:"Inteligência (Arcanismo)", atributo:"INT", ferramentas:ferr("arcana") };
   /* fera/besta, monstruosidade, gigante, enxame */
-  return { pericia:"Sabedoria (Sobrevivência)", atributo:"SAB", ferramentas:["cozinheiro","ferreiro","coureiro"] };
+  return { pericia:"Sabedoria (Sobrevivência)", atributo:"SAB", ferramentas:ferr("sobrevivencia") };
 }
 function cdColeta(nd){ return Math.min(20, 10 + Math.floor(nd)); }
 /* Teste de fabricação de quem NÃO tem proficiência (regra da casa): CD pelo preço de compra (em PC). */
@@ -101,6 +104,6 @@ function resultadoColeta(total, nd){
 }
 
 const api = { PC_POR_PO, PC_POR_PP, formatarMoeda, parseND, rotuloND, FAIXAS, ABATE_REGIAO, QUALIDADES, faixaND,
-  abateDoMaterial, custoBase, tempoBase, qualidadeDe, calcular, tamanhoDe, TEMPO_COLETA, regraColeta, cdColeta, cdFabricacao, resultadoColeta };
+  abateDoMaterial, custoBase, tempoBase, qualidadeDe, calcular, tamanhoDe, TEMPO_COLETA, GRUPOS_COLETA, regraColeta, cdColeta, cdFabricacao, resultadoColeta };
 if(typeof module!=="undefined" && module.exports) module.exports = api; else root.FORJA = api;
 })(typeof window!=="undefined" ? window : globalThis);

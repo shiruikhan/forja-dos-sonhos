@@ -40,7 +40,9 @@ for(const id of Object.keys(itensSrc.ferramentas)){
   const fi = info[id];
   if(!fi||!fi.letra||!fi.atributo){ erros.push(`ferramenta ${id}: falta letra/atributo em ferramentasInfo`); continue; }
   if(letrasUsadas.has(fi.letra)) erros.push(`ferramenta ${id}: letra "${fi.letra}" repetida (x é reservada)`); letrasUsadas.add(fi.letra);
+  for(const g of (fi.coleta||[])) if(!F.GRUPOS_COLETA.includes(g)) erros.push(`ferramenta ${id}: grupo de coleta "${g}" desconhecido (use ${F.GRUPOS_COLETA.join(", ")})`);
 }
+for(const g of F.GRUPOS_COLETA) if(!Object.values(info).some(fi=>(fi.coleta||[]).includes(g))) erros.push(`nenhuma ferramenta coleta do grupo "${g}"`);
 for(const [cid,p] of Object.entries(partes))
   for(const lista of ["c","r"]) for(const parte of (p[lista]||[]))
     for(const l of (parte[1]||"")) if(!letrasUsadas.has(l)) erros.push(`partes.json ${cid}: letra "${l}" em "${parte[0]}" não corresponde a nenhuma ferramenta`);
@@ -60,7 +62,7 @@ for(const id of lib.liberadas){
   if(!p){ erros.push("sem partes definidas: "+id); continue; }
   if(p.colhivel===false){ erros.push("liberada mas marcada como não colhível: "+id); continue; }
   const nd = F.parseND(b.nd);
-  const reg = F.regraColeta(b.tipo_alinhamento);
+  const reg = F.regraColeta(b.tipo_alinhamento, info);
   const tipo = b.tipo_alinhamento.replace(/\s+—.*$/,"").replace(/,\s[^,]*$/,"");
   if(!p.c && !p.e) erros.push("criatura sem nenhum material: "+id);
   criaturas.push({
