@@ -1,7 +1,7 @@
 {
   "_ajuda": "Partes de criatura por id do bestiário do Escudo do Mestre. c = partes comuns, r = partes raras (null = a criatura não rende). Cada parte é [nome, letras das ferramentas que combinam]; as letras vêm de ferramentasInfo em itens.json (f ferreiro, h herbalismo, c cozinheiro, l coureiro, a alquimista, e entalhador, j joalheiro, p carpinteiro, t tecelão, v veneno; x = outras). É só uma dica, o Mestre decide. e = Essência Mágica (sempre | autorizar | null), colhivel:false = não entra no app.",
   "cryovain": {"c": [["Escamas de Dragão Branco", "f"], ["Ossos de Dragão Branco", "f"]], "r": [["Glândula do Sopro Gélido", "h"], ["Sangue de Dragão Branco", "h"]], "e": null},
-  "cryovain-senhor-do-pico": {"c": [["Escamas Glaciais", "f"], ["Ossos Glaciais", "f"]], "r": [["Glândula do Sopro Gélido", "h"], ["Coração de Gelo", "hfltj"], ["Sangue de Dragão Branco", "h"], ["Presas Glaciais", "f"], ["Olho do Senhor do Pico", "j"]], "e": null},
+  "cryovain-senhor-do-pico": {"c": [["Escamas Glaciais", "f"], ["Ossos Glaciais", "f"]], "r": [["Glândula do Sopro Gélido", "h"], ["Coração de Gelo", "hfltj"], ["Sangue de Dragão Branco", "h"], ["Presas Glaciais", "fj"], ["Olho do Senhor do Pico", "j"]], "e": null},
   "ankheg": {"c": [["Carapaça de Ankheg", "f"], ["Carne de Ankheg", "c"]], "r": [["Glândula de Ácido de Ankheg", "ha"], ["Mandíbulas de Ankheg", "fl"]], "e": null},
   "aranha-gigante": {"c": [["Seda de Aranha Gigante", "t"], ["Carne de Aranha Gigante", "c"]], "r": [["Glândula de Veneno de Aranha", "hv"]], "e": null},
   "aranha-matriarca": {"c": [["Seda Reforçada da Matriarca", "t"], ["Quitina da Matriarca", "f"]], "r": [["Glândula de Veneno da Matriarca", "hvf"]], "e": null},

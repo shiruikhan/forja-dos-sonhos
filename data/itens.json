@@ -959,6 +959,70 @@
    "cat": "Venenos",
    "ferramenta": "veneno",
    "info": "Ação Bônus: reveste uma arma ou até 3 munições; +1d4 de dano Venenoso por 1 minuto"
+  },
+  {
+   "id": "anel-de-prata-joalheiro",
+   "nome": "Anel de Prata",
+   "custo": 1000,
+   "cat": "Joias",
+   "ferramenta": "joalheiro",
+   "info": "Aro liso de prata; aceita uma pedra pequena"
+  },
+  {
+   "id": "anel-de-ouro-joalheiro",
+   "nome": "Anel de Ouro",
+   "custo": 2500,
+   "cat": "Joias",
+   "ferramenta": "joalheiro",
+   "info": "Aro de ouro com engaste para uma gema"
+  },
+  {
+   "id": "brincos-joalheiro",
+   "nome": "Par de Brincos",
+   "custo": 1000,
+   "cat": "Joias",
+   "ferramenta": "joalheiro",
+   "info": "Argolas ou pingentes de prata"
+  },
+  {
+   "id": "broche-joalheiro",
+   "nome": "Broche",
+   "custo": 1500,
+   "cat": "Joias",
+   "ferramenta": "joalheiro",
+   "info": "Prende capa ou manto; prata trabalhada"
+  },
+  {
+   "id": "pulseira-joalheiro",
+   "nome": "Pulseira",
+   "custo": 1500,
+   "cat": "Joias",
+   "ferramenta": "joalheiro",
+   "info": "Elos de prata ou bracelete rígido"
+  },
+  {
+   "id": "amuleto-joalheiro",
+   "nome": "Amuleto",
+   "custo": 2500,
+   "cat": "Joias",
+   "ferramenta": "joalheiro",
+   "info": "Pingente em corrente, com relicário ou gema"
+  },
+  {
+   "id": "colar-joalheiro",
+   "nome": "Colar",
+   "custo": 2500,
+   "cat": "Joias",
+   "ferramenta": "joalheiro",
+   "info": "Corrente fina de ouro ou gargantilha"
+  },
+  {
+   "id": "tiara-joalheiro",
+   "nome": "Tiara",
+   "custo": 5000,
+   "cat": "Joias",
+   "ferramenta": "joalheiro",
+   "info": "Diadema de prata com pedras engastadas"
   }
  ],
  "variantes": [
@@ -1629,6 +1693,168 @@
     "qtd": 1
    },
    "efeito": "Cura 4d4 + 4 pontos de vida em vez de 2d4 + 2."
+  },
+  {
+   "id": "joia-luzente",
+   "tipo": "essencia",
+   "nome": "{base} Luzente",
+   "baseIds": [
+    "anel-de-prata-joalheiro",
+    "anel-de-ouro-joalheiro",
+    "brincos-joalheiro",
+    "broche-joalheiro",
+    "pulseira-joalheiro",
+    "amuleto-joalheiro",
+    "colar-joalheiro",
+    "tiara-joalheiro"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 1
+   },
+   "efeito": "Com uma Ação Bônus, a joia emite Luz Plena em 3 m e Meia-luz por mais 3 m, ou se apaga. A luz não esquenta nem derrete neve."
+  },
+  {
+   "id": "brincos-sussurrantes",
+   "tipo": "essencia",
+   "nome": "{base} Sussurrantes",
+   "baseIds": [
+    "brincos-joalheiro"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 1
+   },
+   "efeito": "Quem os usa pode conjurar o truque Mensagem sem componentes. Se dois aliados usam brincos feitos do mesmo par, o alcance entre eles vira 1,5 km."
+  },
+  {
+   "id": "joia-do-vigia",
+   "tipo": "essencia",
+   "nome": "{base} do Vigia",
+   "baseIds": [
+    "amuleto-joalheiro",
+    "colar-joalheiro",
+    "broche-joalheiro"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 1
+   },
+   "efeito": "Uma vez por Descanso Longo, ao jogar Iniciativa, some 1d4 ao resultado. Quem o usa não fica Surpreso enquanto estiver acordado."
+  },
+  {
+   "id": "joia-passo-firme",
+   "tipo": "essencia",
+   "nome": "{base} do Passo Firme",
+   "baseIds": [
+    "anel-de-prata-joalheiro",
+    "anel-de-ouro-joalheiro",
+    "pulseira-joalheiro"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 2
+   },
+   "efeito": "Neve funda e gelo não contam como Terreno Difícil para quem a usa, e ele tem Vantagem nos testes e salvaguardas para não cair Derrubado em superfícies escorregadias."
+  },
+  {
+   "id": "joia-ungida",
+   "tipo": "essencia",
+   "nome": "{base} Ungido",
+   "baseIds": [
+    "anel-de-prata-joalheiro",
+    "anel-de-ouro-joalheiro",
+    "amuleto-joalheiro",
+    "colar-joalheiro"
+   ],
+   "exige": {
+    "essencia": "concentrada",
+    "qtd": 1
+   },
+   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda, quem a usa some 1d4 ao resultado, podendo transformar a falha em sucesso."
+  },
+  {
+   "id": "tiara-mente-clara",
+   "tipo": "essencia",
+   "nome": "{base} da Mente Clara",
+   "baseIds": [
+    "tiara-joalheiro"
+   ],
+   "exige": {
+    "essencia": "concentrada",
+    "qtd": 1
+   },
+   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda para manter Concentração, quem a usa pode jogar de novo e usar o novo resultado. Vantagem em salvaguardas contra a condição Enfeitiçado."
+  },
+  {
+   "id": "joia-espinho-manticora",
+   "tipo": "aprimorada",
+   "nome": "{base} de Espinho de Mantícora",
+   "baseIds": [
+    "broche-joalheiro",
+    "pulseira-joalheiro"
+   ],
+   "exige": {
+    "parte": "Espinhos da Cauda de Mantícora"
+   },
+   "efeito": "Uma vez por Descanso Curto, quando uma criatura a até 1,5 m acerta quem a usa com um ataque corpo a corpo, ele pode usar a Reação para causar 1d6 de dano perfurante nela."
+  },
+  {
+   "id": "joia-vento-contido",
+   "tipo": "aprimorada",
+   "nome": "{base} do Vento Contido",
+   "baseIds": [
+    "anel-de-prata-joalheiro",
+    "anel-de-ouro-joalheiro",
+    "pulseira-joalheiro",
+    "amuleto-joalheiro"
+   ],
+   "exige": {
+    "parte": "Núcleo de Ar"
+   },
+   "efeito": "Quem a usa conta como uma categoria de tamanho maior para empurrar, arrastar ou erguer, e o vento não lhe impõe Desvantagem. Uma vez por Descanso Longo, com uma Ação Bônus, ganha Deslocamento de 3 m extra e não provoca Ataques de Oportunidade até o fim do turno."
+  },
+  {
+   "id": "joia-coracao-gelo",
+   "tipo": "aprimorada",
+   "nome": "{base} do Coração de Gelo",
+   "baseIds": [
+    "anel-de-prata-joalheiro",
+    "anel-de-ouro-joalheiro",
+    "amuleto-joalheiro",
+    "colar-joalheiro"
+   ],
+   "exige": {
+    "parte": "Coração de Gelo"
+   },
+   "efeito": "Quem a usa ignora os efeitos de frio extremo. Uma vez por Descanso Longo, ao sofrer dano gélido, pode usar a Reação para reduzir esse dano à metade."
+  },
+  {
+   "id": "tiara-olho-pico",
+   "tipo": "aprimorada",
+   "nome": "{base} do Olho do Pico",
+   "baseIds": [
+    "tiara-joalheiro",
+    "amuleto-joalheiro"
+   ],
+   "exige": {
+    "parte": "Olho do Senhor do Pico"
+   },
+   "efeito": "Quem a usa ganha Visão no Escuro de 18 m (ou soma 9 m à que já tem) e enxerga normalmente através de neve e névoa. Uma vez por Descanso Longo, pode conjurar Ver o Invisível sem componentes."
+  },
+  {
+   "id": "colar-presas-glaciais",
+   "tipo": "aprimorada",
+   "nome": "{base} de Presas Glaciais",
+   "baseIds": [
+    "colar-joalheiro",
+    "amuleto-joalheiro",
+    "pulseira-joalheiro"
+   ],
+   "exige": {
+    "parte": "Presas Glaciais"
+   },
+   "efeito": "Vantagem em testes de Carisma (Intimidação). Uma vez por Descanso Longo, com uma Ação Bônus, por 1 minuto os ataques com arma de quem a usa causam 1d4 de dano gélido extra."
   }
  ],
  "ferramentasInfo": {
