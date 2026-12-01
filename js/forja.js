@@ -93,6 +93,12 @@ function regraColeta(tipo, ferrInfo){
   /* fera/besta, monstruosidade, gigante, enxame */
   return { pericia:"Sabedoria (Sobrevivência)", atributo:"SAB", ferramentas:ferr("sobrevivencia") };
 }
+/* ---------- Versões especiais ---------- */
+/* a variante (receita aprimorada / Essência) vale para o item? por baseIds, ou por baseCat (+ trecho opcional de info) */
+function varianteServe(v, it){
+  return !!((v.baseIds && v.baseIds.includes(it.id)) ||
+    (v.baseCat && v.baseCat===it.cat && (!v.baseInfo || (it.info||"").includes(v.baseInfo))));
+}
 function cdColeta(nd){ return Math.min(20, 10 + Math.floor(nd)); }
 /* Teste de fabricação de quem NÃO tem proficiência (regra da casa): CD pelo preço de compra (em PC). */
 function cdFabricacao(custoPC){ return custoPC<=10000 ? 10 : custoPC<=100000 ? 12 : 15; }
@@ -104,6 +110,6 @@ function resultadoColeta(total, nd){
 }
 
 const api = { PC_POR_PO, PC_POR_PP, formatarMoeda, parseND, rotuloND, FAIXAS, ABATE_REGIAO, QUALIDADES, faixaND,
-  abateDoMaterial, custoBase, tempoBase, qualidadeDe, calcular, tamanhoDe, TEMPO_COLETA, GRUPOS_COLETA, regraColeta, cdColeta, cdFabricacao, resultadoColeta };
+  abateDoMaterial, custoBase, tempoBase, qualidadeDe, calcular, tamanhoDe, TEMPO_COLETA, GRUPOS_COLETA, regraColeta, varianteServe, cdColeta, cdFabricacao, resultadoColeta };
 if(typeof module!=="undefined" && module.exports) module.exports = api; else root.FORJA = api;
 })(typeof window!=="undefined" ? window : globalThis);

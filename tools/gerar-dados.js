@@ -53,6 +53,19 @@ for(const it of itensSrc.itens){
   if(!itensSrc.ferramentas[it.ferramenta]) erros.push(`item ${it.id}: ferramenta inválida`);
   if(!(it.custo>0)) erros.push(`item ${it.id}: custo inválido`);
 }
+/* variantes x itens: cada uma precisa servir a algum item, e a parte rara exigida deve combinar com a ferramenta de todos eles */
+const letrasParte = nome=>{ for(const p of Object.values(partes)) for(const x of (p.r||[])) if(x[0]===nome) return x[1]||""; return null; };
+for(const v of (itensSrc.variantes||[])){
+  if(!["aprimorada","essencia"].includes(v.tipo)) erros.push(`variante ${v.id}: tipo "${v.tipo}" inválido (aprimorada | essencia)`);
+  if(v.tipo==="aprimorada" && !(v.exige&&v.exige.parte)) erros.push(`variante ${v.id}: aprimorada sem parte rara`);
+  if(v.exige&&v.exige.essencia&&!["essencia","concentrada"].includes(v.exige.essencia)) erros.push(`variante ${v.id}: essência "${v.exige.essencia}" inválida`);
+  if(v.baseCat && !v.nome.includes("{base}")) erros.push(`variante ${v.id}: usa baseCat mas o nome não tem {base}`);
+  const bases = itensSrc.itens.filter(it=>F.varianteServe(v,it));
+  if(!bases.length){ erros.push(`variante ${v.id}: nenhum item corresponde (confira baseIds/baseCat/baseInfo)`); continue; }
+  const u = v.exige&&v.exige.parte ? letrasParte(v.exige.parte) : null;
+  if(u!=null) for(const f of new Set(bases.map(b=>b.ferramenta)))
+    if(info[f]&&!u.includes(info[f].letra)) erros.push(`variante ${v.id}: parte "${v.exige.parte}" (${u||"sem letra"}) não combina com ${f} ("${info[f].letra}"), usado por ${bases.filter(b=>b.ferramenta===f).map(b=>b.id).join(", ")}`);
+}
 /* criaturas */
 const criaturas = [];
 for(const id of lib.liberadas){

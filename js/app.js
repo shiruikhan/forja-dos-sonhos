@@ -191,7 +191,7 @@ function renderLista(){
 
 /* ---------- detalhe: Forja (calculadora) ---------- */
 /* ---------- versões especiais (receitas aprimoradas, Essência) e requisitos ---------- */
-const variantesDe = it=>VARIANTES.filter(v=>(v.baseIds&&v.baseIds.includes(it.id)) || (v.baseCat&&v.baseCat===it.cat&&(!v.baseInfo||(it.info||"").includes(v.baseInfo))));
+const variantesDe = it=>VARIANTES.filter(v=>F.varianteServe(v,it));
 const varAtual = it=>variantesDe(it).find(v=>v.id===S.varSel)||null;
 const nomeVar = (v,it)=>v.nome.replace("{base}",it.nome);
 const acharParte = nome=>S.inv.find(m=>m.cat==="rara"&&m.nome===nome);

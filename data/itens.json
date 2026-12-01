@@ -660,6 +660,13 @@
    "ferramenta": "entalhador"
   },
   {
+   "id": "agulhas-50-entalhador",
+   "nome": "Agulhas de Zarabatana (50)",
+   "custo": 100,
+   "cat": "Munição",
+   "ferramenta": "entalhador"
+  },
+  {
    "id": "caneta-tinteiro-entalhador",
    "nome": "Caneta Tinteiro",
    "custo": 2,
@@ -923,6 +930,13 @@
    "ferramenta": "tecelao"
   },
   {
+   "id": "saco-tecelao",
+   "nome": "Saco",
+   "custo": 1,
+   "cat": "Tecidos e roupas",
+   "ferramenta": "tecelao"
+  },
+  {
    "id": "veneno-basico-veneno",
    "nome": "Veneno Básico",
    "custo": 10000,
@@ -1138,6 +1152,53 @@
     "parte": "Coração de Gelo"
    },
    "efeito": "Quem a veste tem resistência a dano de frio."
+  },
+  {
+   "id": "garra-caranguejo",
+   "tipo": "aprimorada",
+   "nome": "{base} de Garra de Caranguejo",
+   "baseCat": "Armas corpo a corpo",
+   "baseInfo": "Extensão",
+   "exige": {
+    "parte": "Garra de Caranguejo Gigante"
+   },
+   "efeito": "Uma vez por Descanso Curto, ao acertar uma criatura Média ou menor, você pode deixá-la na condição Agarrado (CD de escape 13). Enquanto ela estiver Agarrada, você não ataca com esta arma."
+  },
+  {
+   "id": "garra-harpia",
+   "tipo": "aprimorada",
+   "nome": "{base} de Garra de Harpia",
+   "baseCat": "Munição",
+   "exige": {
+    "parte": "Garras de Harpia"
+   },
+   "efeito": "Ao acertar uma criatura voadora, ela faz uma salvaguarda de Força CD 12. Se falhar, seu deslocamento de voo cai pela metade até o início do próximo turno dela."
+  },
+  {
+   "id": "armadura-asa-manticora",
+   "tipo": "aprimorada",
+   "nome": "{base} de Asa de Mantícora",
+   "baseIds": [
+    "armadura-de-couro-coureiro",
+    "couro-batido-coureiro",
+    "gibao-de-peles-coureiro"
+   ],
+   "exige": {
+    "parte": "Asa de Mantícora"
+   },
+   "efeito": "Quem a veste dobra a distância dos saltos em altura e em distância, e desconta 3 metros da altura ao calcular dano de queda."
+  },
+  {
+   "id": "racoes-figado-tubarao",
+   "tipo": "aprimorada",
+   "nome": "Rações de Fígado de Tubarão",
+   "baseIds": [
+    "racoes"
+   ],
+   "exige": {
+    "parte": "Fígado de Tubarão"
+   },
+   "efeito": "Quem as come prende a respiração pelo dobro do tempo normal e tem Vantagem em testes de Força (Atletismo) para nadar até o próximo Descanso Longo."
   },
   {
    "id": "vela-essencia",
