@@ -349,6 +349,38 @@
    "info": ""
   },
   {
+   "id": "kit-de-afiacao",
+   "nome": "Kit de Afiação",
+   "custo": 1000,
+   "cat": "Equipamento de ferro",
+   "ferramenta": "ferreiro",
+   "info": "Pedra de amolar, óleo e lima. Com 10 minutos de trabalho, afia uma arma que cause dano cortante ou perfurante: +1 nas jogadas de dano dela pelos próximos 3 combates. Gasta-se ao usar"
+  },
+  {
+   "id": "cravos-para-botas-ferreiro",
+   "nome": "Cravos para Botas",
+   "custo": 500,
+   "cat": "Equipamento de ferro",
+   "ferramenta": "ferreiro",
+   "info": "Presos às botas: neve e gelo não contam como Terreno Difícil, e Vantagem nos testes e salvaguardas para não cair Derrubado no gelo"
+  },
+  {
+   "id": "contrapeso-de-arma-ferreiro",
+   "nome": "Contrapeso de Arma",
+   "custo": 1000,
+   "cat": "Equipamento de ferro",
+   "ferramenta": "ferreiro",
+   "info": "Com 10 minutos de trabalho, ajusta uma arma que cause dano contundente: +1 nas jogadas de dano dela pelos próximos 3 combates. Gasta-se ao usar"
+  },
+  {
+   "id": "grampos-de-escalada-ferreiro",
+   "nome": "Grampos de Escalada",
+   "custo": 500,
+   "cat": "Equipamento de ferro",
+   "ferramenta": "ferreiro",
+   "info": "Vantagem em testes de Força (Atletismo) para escalar gelo ou rocha"
+  },
+  {
    "id": "antitoxina",
    "nome": "Antitoxina",
    "custo": 5000,
@@ -382,12 +414,36 @@
    "info": ""
   },
   {
+   "id": "cha-de-raiz-quente-herbalismo",
+   "nome": "Chá de Raiz-quente",
+   "custo": 500,
+   "cat": "Ervas e poções",
+   "ferramenta": "herbalismo",
+   "info": "Bebido durante um Descanso Curto, remove 1 nível de Exaustão causado pelo frio. Uma vez por dia por criatura"
+  },
+  {
+   "id": "unguento-queimadura-frio-herbalismo",
+   "nome": "Unguento contra Queimadura de Frio",
+   "custo": 1000,
+   "cat": "Ervas e poções",
+   "ferramenta": "herbalismo",
+   "info": "Ação Utilizar: a criatura recupera 1d4 PV, ou 2d4 se o dano que sofreu desde o último descanso foi gélido. Uma dose"
+  },
+  {
    "id": "racoes",
    "nome": "Rações (1 dia)",
    "custo": 50,
    "cat": "Provisões",
    "ferramenta": "cozinheiro",
    "info": "Comida para 1 dia"
+  },
+  {
+   "id": "caldo-concentrado-cozinheiro",
+   "nome": "Caldo Concentrado",
+   "custo": 100,
+   "cat": "Provisões",
+   "ferramenta": "cozinheiro",
+   "info": "Refeição quente que não precisa de fogo. Quem come ganha PV temporários iguais ao seu bônus de proficiência, por 1 hora"
   },
   {
    "id": "pocao-concentracao-1",
@@ -529,6 +585,22 @@
    "info": "Conta como roupa de clima frio: quem o veste passa automaticamente na salvaguarda contra frio extremo"
   },
   {
+   "id": "graxa-de-couro-coureiro",
+   "nome": "Graxa de Couro",
+   "custo": 200,
+   "cat": "Couro e bolsas",
+   "ferramenta": "coureiro",
+   "info": "Impermeabiliza uma armadura de couro, botas ou mochila por uma semana: o que está dentro não molha nem congela"
+  },
+  {
+   "id": "correias-de-ancoragem-coureiro",
+   "nome": "Correias de Ancoragem",
+   "custo": 500,
+   "cat": "Couro e bolsas",
+   "ferramenta": "coureiro",
+   "info": "Vantagem em testes e salvaguardas contra ser empurrado ou derrubado por vento forte ou pelo ataque de asas de uma criatura"
+  },
+  {
    "id": "acido-alquimista",
    "nome": "Ácido",
    "custo": 2500,
@@ -572,6 +644,30 @@
    "custo": 500,
    "cat": "Alquimia",
    "ferramenta": "alquimista"
+  },
+  {
+   "id": "sal-de-degelo-alquimista",
+   "nome": "Sal de Degelo (3 usos)",
+   "custo": 500,
+   "cat": "Alquimia",
+   "ferramenta": "alquimista",
+   "info": "Ação Utilizar: derrete o gelo num quadrado de 3 m, que deixa de ser Terreno Difícil até o fim da cena"
+  },
+  {
+   "id": "po-de-pederneira-alquimista",
+   "nome": "Pó de Pederneira",
+   "custo": 200,
+   "cat": "Alquimia",
+   "ferramenta": "alquimista",
+   "info": "Acende fogo com uma Ação Bônus, mesmo com vento ou lenha úmida. 5 usos"
+  },
+  {
+   "id": "oleo-termico-alquimista",
+   "nome": "Óleo Térmico",
+   "custo": 1000,
+   "cat": "Alquimia",
+   "ferramenta": "alquimista",
+   "info": "Passado na pele, por 8 horas quem o usa passa automaticamente nas salvaguardas contra frio extremo, como com roupas de clima frio"
   },
   {
    "id": "cajado-entalhador",
@@ -680,6 +776,22 @@
    "custo": 2,
    "cat": "Equipamento diverso",
    "ferramenta": "entalhador"
+  },
+  {
+   "id": "apito-de-osso-entalhador",
+   "nome": "Apito de Osso",
+   "custo": 100,
+   "cat": "Equipamento diverso",
+   "ferramenta": "entalhador",
+   "info": "Som agudo ouvido a até 600 m, mesmo em nevasca"
+  },
+  {
+   "id": "oculos-de-fenda-entalhador",
+   "nome": "Óculos de Fenda",
+   "custo": 500,
+   "cat": "Equipamento diverso",
+   "ferramenta": "entalhador",
+   "info": "Evita a cegueira da neve: sem Desvantagem em Sabedoria (Percepção) à luz do dia sobre a neve"
   },
   {
    "id": "foco-arcano-cajado-entalhador",
@@ -836,6 +948,22 @@
    "ferramenta": "carpinteiro"
   },
   {
+   "id": "raquetes-de-neve-carpinteiro",
+   "nome": "Raquetes de Neve",
+   "custo": 500,
+   "cat": "Madeira e construção",
+   "ferramenta": "carpinteiro",
+   "info": "Calçadas por cima das botas: deslocamento normal em neve funda"
+  },
+  {
+   "id": "treno-leve-carpinteiro",
+   "nome": "Trenó Leve",
+   "custo": 2000,
+   "cat": "Madeira e construção",
+   "ferramenta": "carpinteiro",
+   "info": "Na neve ou no gelo, quem o puxa carrega o dobro da carga normal"
+  },
+  {
    "id": "cajado-carpinteiro",
    "nome": "Cajado",
    "custo": 20,
@@ -953,12 +1081,36 @@
    "info": "Lã grossa, luvas e capuz forrado. Quem as veste passa automaticamente na salvaguarda contra frio extremo"
   },
   {
+   "id": "manto-camuflado-de-neve-tecelao",
+   "nome": "Manto Camuflado de Neve",
+   "custo": 1500,
+   "cat": "Tecidos e roupas",
+   "ferramenta": "tecelao",
+   "info": "Vantagem em testes de Destreza (Furtividade) em ambiente nevado"
+  },
+  {
+   "id": "veu-de-neve-tecelao",
+   "nome": "Véu de Neve",
+   "custo": 200,
+   "cat": "Tecidos e roupas",
+   "ferramenta": "tecelao",
+   "info": "Evita a cegueira da neve: sem Desvantagem em Sabedoria (Percepção) à luz do dia sobre a neve"
+  },
+  {
    "id": "veneno-basico-veneno",
    "nome": "Veneno Básico",
    "custo": 10000,
    "cat": "Venenos",
    "ferramenta": "veneno",
    "info": "Ação Bônus: reveste uma arma ou até 3 munições; +1d4 de dano Venenoso por 1 minuto"
+  },
+  {
+   "id": "oleo-de-entorpecimento-veneno",
+   "nome": "Óleo de Entorpecimento",
+   "custo": 2500,
+   "cat": "Venenos",
+   "ferramenta": "veneno",
+   "info": "Ação Bônus: reveste uma arma por 1 minuto. O próximo acerto reduz o Deslocamento do alvo em 3 m até o fim do próximo turno dele"
   },
   {
    "id": "anel-de-prata-joalheiro",
