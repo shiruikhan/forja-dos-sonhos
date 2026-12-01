@@ -1399,8 +1399,11 @@
    "tipo": "aprimorada",
    "nome": "{base} do Olho do Pico",
    "baseIds": [
+    "foco-arcano-cajado-joalheiro",
+    "foco-arcano-cetro-joalheiro",
     "foco-arcano-cristal-joalheiro",
-    "foco-arcano-orbe-joalheiro"
+    "foco-arcano-orbe-joalheiro",
+    "foco-arcano-varinha-joalheiro"
    ],
    "exige": {
     "parte": "Olho do Senhor do Pico"
@@ -1412,13 +1415,100 @@
    "tipo": "aprimorada",
    "nome": "{base} do Coração de Gelo",
    "baseIds": [
+    "foco-arcano-cajado-joalheiro",
+    "foco-arcano-cetro-joalheiro",
     "foco-arcano-cristal-joalheiro",
-    "foco-arcano-orbe-joalheiro"
+    "foco-arcano-orbe-joalheiro",
+    "foco-arcano-varinha-joalheiro"
    ],
    "exige": {
     "parte": "Coração de Gelo"
    },
    "efeito": "Uma vez por Descanso Longo, ao causar dano gélido com uma magia, some 1d6 a uma das jogadas de dano. Quem o carrega ignora os efeitos de frio extremo."
+  },
+  {
+   "id": "foco-vento-contido",
+   "tipo": "aprimorada",
+   "nome": "{base} do Vento Contido",
+   "baseIds": [
+    "foco-arcano-cajado-joalheiro",
+    "foco-arcano-cetro-joalheiro",
+    "foco-arcano-cristal-joalheiro",
+    "foco-arcano-orbe-joalheiro",
+    "foco-arcano-varinha-joalheiro",
+    "simbolo-sagrado-amuleto-joalheiro",
+    "simbolo-sagrado-emblema-joalheiro",
+    "simbolo-sagrado-relicario-joalheiro"
+   ],
+   "exige": {
+    "parte": "Núcleo de Ar"
+   },
+   "efeito": "Uma vez por Descanso Longo, quando você ou uma criatura que você veja a até 9 m começa a cair, você pode usar a Reação: ela desce só 18 metros por rodada e não sofre dano da queda."
+  },
+  {
+   "id": "foco-espinho-manticora",
+   "tipo": "aprimorada",
+   "nome": "{base} de Espinho de Mantícora",
+   "baseIds": [
+    "foco-arcano-cajado-joalheiro",
+    "foco-arcano-cetro-joalheiro",
+    "foco-arcano-cristal-joalheiro",
+    "foco-arcano-orbe-joalheiro",
+    "foco-arcano-varinha-joalheiro"
+   ],
+   "exige": {
+    "parte": "Espinhos da Cauda de Mantícora"
+   },
+   "efeito": "+1 nas jogadas de ataque de magia contra criaturas voadoras."
+  },
+  {
+   "id": "foco-faiscante",
+   "tipo": "essencia",
+   "nome": "{base} Faiscante",
+   "baseIds": [
+    "foco-arcano-cajado-joalheiro",
+    "foco-arcano-cetro-joalheiro",
+    "foco-arcano-cristal-joalheiro",
+    "foco-arcano-orbe-joalheiro",
+    "foco-arcano-varinha-joalheiro"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 1
+   },
+   "efeito": "Uma vez por Descanso Curto, ao causar dano com um truque, some 1d4 a uma das jogadas de dano. Com uma Ação Bônus, emite meia-luz em 3 m até você apagá-lo."
+  },
+  {
+   "id": "foco-ungido",
+   "tipo": "essencia",
+   "nome": "{base} Ungido",
+   "baseIds": [
+    "foco-arcano-cajado-joalheiro",
+    "foco-arcano-cetro-joalheiro",
+    "foco-arcano-cristal-joalheiro",
+    "foco-arcano-orbe-joalheiro",
+    "foco-arcano-varinha-joalheiro"
+   ],
+   "exige": {
+    "essencia": "concentrada",
+    "qtd": 1
+   },
+   "efeito": "Uma vez por Descanso Longo, ao conjurar uma magia, você pode somar 1d4 a uma jogada de ataque dela ou subtrair 1d4 da salvaguarda de um alvo contra ela."
+  },
+  {
+   "id": "simbolo-ungido",
+   "tipo": "essencia",
+   "nome": "{base} Ungido",
+   "baseIds": [
+    "simbolo-sagrado-amuleto-joalheiro",
+    "simbolo-sagrado-emblema-joalheiro",
+    "simbolo-sagrado-relicario-joalheiro"
+   ],
+   "exige": {
+    "essencia": "concentrada",
+    "qtd": 1
+   },
+   "efeito": "Uma vez por Descanso Longo, ao conjurar uma magia que restaura pontos de vida, um alvo dela recupera pontos de vida extras iguais ao seu bônus de proficiência."
   },
   {
    "id": "cantil-essencia",
