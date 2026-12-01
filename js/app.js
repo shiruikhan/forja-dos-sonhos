@@ -283,7 +283,7 @@ function detalheForja(){
     </dl>
     ${aviso}
     ${vs.length?`<h3>Versão</h3><div class="chaves" role="group" aria-label="Versão do item"><button type="button" aria-pressed="${!va}" data-act="var" data-id="">Item comum</button>${vs.map(v=>`<button type="button" aria-pressed="${!!(va&&va.id===v.id)}" data-act="var" data-id="${v.id}">${esc(nomeVar(v,it))}</button>`).join("")}</div>`:""}
-    ${va?`<p class="info efeito"><b>${esc(nomeVar(va,it))}.</b> ${esc(va.efeito)}</p>`:""}
+    ${va?`<div class="efeito-var">${va.img?`<img class="var-img" src="${esc(va.img)}" alt="" width="96" height="96" loading="lazy">`:""}<p class="info efeito"><b>${esc(nomeVar(va,it))}.</b> ${esc(va.efeito)}</p></div>`:""}
     ${rq.linhas.length?`<h3>Requisitos</h3>${rq.linhas.map(l=>`<div class="mat-row"><div class="nome"><b>${esc(l.txt)}</b></div><span class="mini ${l.ok?"ok":"no"}">${l.ok?"tenho":"falta"}</span></div>`).join("")}${(va&&va.tipo==="aprimorada")?`<div class="acoes"><button type="button" class="detailbtn" data-act="receita" data-id="${va.id}" aria-pressed="${S.rec.includes(va.id)}">${S.rec.includes(va.id)?"Tenho a receita ✓ (tocar para desmarcar)":"Marcar que tenho a receita"}</button></div>`:""}`:""}
     <h3>Materiais da bolsa ${mats.length?`<small>${emUso?`${emUso} em uso`:"nenhum em uso"}</small>`:""}</h3>
     ${mats.length? mats.map(m=>{

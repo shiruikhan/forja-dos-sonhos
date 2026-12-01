@@ -12,6 +12,12 @@ const raiz = path.join(__dirname, "..");
 const VERSIONADOS = ["css/style.css", "js/forja.js", "js/app.js", "data/itens.js", "data/criaturas.js"];
 /* demais arquivos do app em cache no service worker (entram no nome do CACHE) */
 const ESTATICOS = ["favicon.svg", "manifest.json", "img/icon-192.png", "img/icon-512.png", "img/icon-512-maskable.png", "img/apple-touch-icon.png"];
+/* imagens dos itens (img/itens/*.png) usadas pelo app (citadas em data/itens.js; receitas não liberadas ficam de fora):
+   a lista IMGS_ITENS do sw.js é reescrita aqui */
+const IMGS_ITENS = (()=>{ try{
+  const usadas = fs.readFileSync(path.join(raiz,"data/itens.js"),"utf8");
+  return fs.readdirSync(path.join(raiz,"img/itens")).filter(f=>/\.png$/i.test(f)).sort().map(f=>"img/itens/"+f).filter(p=>usadas.includes(`"${p}"`));
+}catch(e){ return []; } })();
 
 const ler = p=>fs.readFileSync(path.join(raiz,p));
 /* texto com fim de linha normalizado: o hash é o mesmo no Windows (CRLF) e no deploy (LF) */
@@ -27,12 +33,13 @@ function calcular(){
     index = index.replace(new RegExp(`((?:href|src)="${reEsc(p)})(?:\\?v=[^"]*)?"`,"g"), `$1?v=${v[p]}"`);
     sw = sw.replace(new RegExp(`("\\./${reEsc(p)})(?:\\?v=[^"]*)?"`,"g"), `$1?v=${v[p]}"`);
   }
-  const cache = "forja-"+hash(index.replace(/\r\n/g,"\n"), ...VERSIONADOS.map(p=>v[p]), ...ESTATICOS.map(conteudo));
+  sw = sw.replace(/const IMGS_ITENS = \[[^\]]*\];/, `const IMGS_ITENS = [${IMGS_ITENS.map(p=>`"./${p}"`).join(", ")}];`);
+  const cache = "forja-"+hash(index.replace(/\r\n/g,"\n"), ...VERSIONADOS.map(p=>v[p]), ...ESTATICOS.map(conteudo), ...IMGS_ITENS.map(p=>Buffer.concat([Buffer.from(p),ler(p)])));
   sw = sw.replace(/const CACHE = "[^"]*";/, `const CACHE = "${cache}";`);
   /* confere que todos os arquivos estão referenciados (evita esquecer um arquivo novo) */
   const faltam = [];
   for(const p of VERSIONADOS){ if(!index.includes(`${p}?v=${v[p]}`)) faltam.push(`index.html: ${p}`); if(!sw.includes(`./${p}?v=${v[p]}`)) faltam.push(`sw.js: ${p}`); }
-  for(const p of ESTATICOS) if(!sw.includes(`"./${p}"`)) faltam.push(`sw.js: ${p}`);
+  for(const p of [...ESTATICOS, ...IMGS_ITENS]) if(!sw.includes(`"./${p}"`)) faltam.push(`sw.js: ${p}`);
   if(!sw.includes(`const CACHE = "${cache}";`)) faltam.push("sw.js: const CACHE");
   return { index, sw, cache, faltam };
 }

@@ -148,6 +148,9 @@ h1,h2,h3{font-weight:500}
 .detail .info{margin:0 0 22px;font-size:16.5px;color:var(--fuligem);max-width:62ch}
 .detail .info.efeito{color:var(--estanho);border-left:2px solid var(--latao);padding:2px 0 2px 14px;margin-top:14px}
 .detail .info.efeito b{color:var(--latao);font-weight:500}
+.detail .efeito-var{display:flex;gap:14px;align-items:flex-start}
+.detail .efeito-var .info.efeito{flex:1}
+.detail .var-img{flex:none;width:96px;height:96px;margin-top:14px;border-radius:var(--raio-g);border:1px solid var(--junta);background:var(--ferro);object-fit:cover}
 .detail h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 8px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;color:var(--estanho);
   border-bottom:1px solid var(--junta);padding-bottom:6px}
 .detail h3 small{font-family:var(--sans);font-style:normal;font-size:13px;color:var(--fuligem)}
