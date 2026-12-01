@@ -84,11 +84,11 @@ function regraColeta(tipo){
   const t=String(tipo||"").toLowerCase();
   const tem=(...xs)=>xs.some(x=>t.startsWith(x));
   if(tem("humanoide","morto-vivo")) return { pericia:"Inteligência (Arcanismo)", atributo:"INT", ferramentas:[], essencia:true };
-  if(tem("planta","gosma","feérico","feerico")) return { pericia:"Inteligência (Natureza)", atributo:"INT", ferramentas:["herbalismo"] };
+  if(tem("planta","gosma","feérico","feerico")) return { pericia:"Inteligência (Natureza)", atributo:"INT", ferramentas:["herbalismo","alquimista"] };
   if(tem("dragão","dragao","elemental","ínfero","infero","aberração","aberracao","constructo","celestial"))
-    return { pericia:"Inteligência (Arcanismo)", atributo:"INT", ferramentas:["herbalismo"] };
+    return { pericia:"Inteligência (Arcanismo)", atributo:"INT", ferramentas:["herbalismo","alquimista"] };
   /* fera/besta, monstruosidade, gigante, enxame */
-  return { pericia:"Sabedoria (Sobrevivência)", atributo:"SAB", ferramentas:["cozinheiro","ferreiro"] };
+  return { pericia:"Sabedoria (Sobrevivência)", atributo:"SAB", ferramentas:["cozinheiro","ferreiro","coureiro"] };
 }
 function cdColeta(nd){ return Math.min(20, 10 + Math.floor(nd)); }
 /* Teste de fabricação de quem NÃO tem proficiência (regra da casa): CD pelo preço de compra (em PC). */

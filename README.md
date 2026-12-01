@@ -5,7 +5,7 @@ Calculadora de **crafting** para os jogadores da mesa, em português, no mesmo p
 Funciona offline (PWA), sem servidor e sem dependências: abra `index.html` ou publique a pasta como site estático.
 
 ## O que faz
-- **Forja:** 50 itens fabricáveis de Ferramentas de Ferreiro, Kit de Herbalismo e Utensílios de Cozinheiro. Cada item pode ter **versões especiais**: receitas aprimoradas e itens com Essência Mágica. Escolha materiais da bolsa e veja matéria-prima final, tempo final, abates e economia. "Registrar fabricação" gasta os materiais.
+- **Forja:** 118 itens fabricáveis, de 10 ferramentas: Ferreiro, Herbalismo, Cozinheiro, Coureiro, Alquimista, Entalhador, Joalheiro, Carpinteiro, Tecelão e Kit de Veneno (itens e preços do PHB 2024). Cada item pode ter **versões especiais**: receitas aprimoradas e itens com Essência Mágica. Escolha materiais da bolsa e veja matéria-prima final, tempo final, abates e economia. "Registrar fabricação" gasta os materiais.
 - **Materiais:** bolsa do jogador. Partes comuns e raras, materiais de região, Essência Mágica e Essência Concentrada. Venda a NPC, descarte e adição manual.
 - **Coleta:** criaturas já enfrentadas pelo grupo. Mostra perícia, ferramenta, CD e tempo; o jogador digita o total do d20 e o app diz se foi falha, sucesso ou sucesso por 5 ou mais. "Outra criatura" cobre monstros fora da lista.
 - **Oficina:** registro de fabricações, coletas e vendas.
@@ -60,3 +60,7 @@ forja-dos-sonhos/
 
 ## Aviso
 Projeto pessoal e não oficial, sem fins comerciais. Preços e regras de fabricação vêm do Livro do Jogador de *Dungeons & Dragons* (2024), de propriedade da Wizards of the Coast. O código é MIT (veja `LICENSE`).
+
+## Ferramentas (data-driven)
+
+As ferramentas vêm de `data/itens.json`: `ferramentas` (id → nome) e `ferramentasInfo` (id → `letra` e `atributo`). A **letra** é o código usado nas partes de `data/partes.json` (ex.: `"fl"` = Ferreiro e Coureiro; `x` = outras ferramentas, reservada). Para incluir um kit novo: adicione-o nos dois blocos, cadastre os itens e rode `node tools/gerar-dados.js` (ele valida letras repetidas ou desconhecidas). O app monta o trilho, o perfil e as regras de coleta a partir disso.

@@ -2,7 +2,14 @@
  "ferramentas": {
   "ferreiro": "Ferramentas de Ferreiro",
   "herbalismo": "Kit de Herbalismo",
-  "cozinheiro": "Utensílios de Cozinheiro"
+  "cozinheiro": "Utensílios de Cozinheiro",
+  "coureiro": "Ferramentas de Coureiro",
+  "alquimista": "Suprimentos de Alquimista",
+  "entalhador": "Ferramentas de Entalhador",
+  "joalheiro": "Ferramentas de Joalheiro",
+  "carpinteiro": "Ferramentas de Carpinteiro",
+  "tecelao": "Ferramentas de Tecelão",
+  "veneno": "Kit de Veneno"
  },
  "itens": [
   {
@@ -423,6 +430,505 @@
     "essencia": "concentrada",
     "qtd": 2
    }
+  },
+  {
+   "id": "armadura-de-couro-coureiro",
+   "nome": "Armadura de Couro",
+   "custo": 1000,
+   "cat": "Armaduras",
+   "ferramenta": "coureiro",
+   "info": "Leve · CA 11 + Des"
+  },
+  {
+   "id": "couro-batido-coureiro",
+   "nome": "Couro Batido",
+   "custo": 4500,
+   "cat": "Armaduras",
+   "ferramenta": "coureiro",
+   "info": "Leve · CA 12 + Des"
+  },
+  {
+   "id": "gibao-de-peles-coureiro",
+   "nome": "Gibão de Peles",
+   "custo": 1000,
+   "cat": "Armaduras",
+   "ferramenta": "coureiro",
+   "info": "Média · CA 12 + Des (máx. 2)"
+  },
+  {
+   "id": "chicote-coureiro",
+   "nome": "Chicote",
+   "custo": 200,
+   "cat": "Armas corpo a corpo",
+   "ferramenta": "coureiro",
+   "info": "1d4 cortante · Acuidade, Extensão"
+  },
+  {
+   "id": "funda-coureiro",
+   "nome": "Funda",
+   "custo": 10,
+   "cat": "Armas à distância",
+   "ferramenta": "coureiro",
+   "info": "1d4 contundente · Munição (alcance 9/36; Bala)"
+  },
+  {
+   "id": "algibeira-coureiro",
+   "nome": "Algibeira",
+   "custo": 50,
+   "cat": "Couro e bolsas",
+   "ferramenta": "coureiro"
+  },
+  {
+   "id": "aljava-coureiro",
+   "nome": "Aljava",
+   "custo": 100,
+   "cat": "Couro e bolsas",
+   "ferramenta": "coureiro"
+  },
+  {
+   "id": "cantil-coureiro",
+   "nome": "Cantil",
+   "custo": 20,
+   "cat": "Couro e bolsas",
+   "ferramenta": "coureiro"
+  },
+  {
+   "id": "estojo-de-mapa-ou-pergaminho-coureiro",
+   "nome": "Estojo de Mapa ou Pergaminho",
+   "custo": 100,
+   "cat": "Couro e bolsas",
+   "ferramenta": "coureiro"
+  },
+  {
+   "id": "estojo-de-virotes-de-besta-coureiro",
+   "nome": "Estojo de Virotes de Besta",
+   "custo": 100,
+   "cat": "Couro e bolsas",
+   "ferramenta": "coureiro"
+  },
+  {
+   "id": "mochila-coureiro",
+   "nome": "Mochila",
+   "custo": 200,
+   "cat": "Couro e bolsas",
+   "ferramenta": "coureiro"
+  },
+  {
+   "id": "pergaminho-coureiro",
+   "nome": "Pergaminho",
+   "custo": 10,
+   "cat": "Couro e bolsas",
+   "ferramenta": "coureiro"
+  },
+  {
+   "id": "acido-alquimista",
+   "nome": "Ácido",
+   "custo": 2500,
+   "cat": "Alquimia",
+   "ferramenta": "alquimista",
+   "info": "Frasco arremessável: substitui um ataque"
+  },
+  {
+   "id": "fogo-alquimico-alquimista",
+   "nome": "Fogo Alquímico",
+   "custo": 5000,
+   "cat": "Alquimia",
+   "ferramenta": "alquimista",
+   "info": "Frasco arremessável: substitui um ataque"
+  },
+  {
+   "id": "oleo-alquimista",
+   "nome": "Óleo",
+   "custo": 10,
+   "cat": "Alquimia",
+   "ferramenta": "alquimista",
+   "info": "Cobre criatura, objeto ou área; serve de combustível"
+  },
+  {
+   "id": "bolsa-de-componentes-alquimista",
+   "nome": "Bolsa de Componentes",
+   "custo": 2500,
+   "cat": "Alquimia",
+   "ferramenta": "alquimista"
+  },
+  {
+   "id": "papel-alquimista",
+   "nome": "Papel",
+   "custo": 20,
+   "cat": "Alquimia",
+   "ferramenta": "alquimista"
+  },
+  {
+   "id": "perfume-alquimista",
+   "nome": "Perfume",
+   "custo": 500,
+   "cat": "Alquimia",
+   "ferramenta": "alquimista"
+  },
+  {
+   "id": "cajado-entalhador",
+   "nome": "Cajado",
+   "custo": 20,
+   "cat": "Armas corpo a corpo",
+   "ferramenta": "entalhador",
+   "info": "1d6 contundente · Versátil (1d8)"
+  },
+  {
+   "id": "clava-entalhador",
+   "nome": "Clava",
+   "custo": 10,
+   "cat": "Armas corpo a corpo",
+   "ferramenta": "entalhador",
+   "info": "1d4 contundente · Leve"
+  },
+  {
+   "id": "clava-grande-entalhador",
+   "nome": "Clava Grande",
+   "custo": 20,
+   "cat": "Armas corpo a corpo",
+   "ferramenta": "entalhador",
+   "info": "1d8 contundente · Duas Mãos"
+  },
+  {
+   "id": "dardo-entalhador",
+   "nome": "Dardo",
+   "custo": 5,
+   "cat": "Armas à distância",
+   "ferramenta": "entalhador",
+   "info": "1d4 perfurante · Acuidade, Arremesso (alcance 6/18)"
+  },
+  {
+   "id": "arco-curto-entalhador",
+   "nome": "Arco Curto",
+   "custo": 2500,
+   "cat": "Armas à distância",
+   "ferramenta": "entalhador",
+   "info": "1d6 perfurante · Duas Mãos, Munição (alcance 24/96; Flecha)"
+  },
+  {
+   "id": "arco-longo-entalhador",
+   "nome": "Arco Longo",
+   "custo": 5000,
+   "cat": "Armas à distância",
+   "ferramenta": "entalhador",
+   "info": "1d8 perfurante · Duas Mãos, Munição (alcance 45/180; Flecha)"
+  },
+  {
+   "id": "besta-leve-entalhador",
+   "nome": "Besta Leve",
+   "custo": 2500,
+   "cat": "Armas à distância",
+   "ferramenta": "entalhador",
+   "info": "1d8 perfurante · Duas Mãos, Munição (alcance 24/96; Virote)"
+  },
+  {
+   "id": "besta-de-mao-entalhador",
+   "nome": "Besta de Mão",
+   "custo": 7500,
+   "cat": "Armas à distância",
+   "ferramenta": "entalhador",
+   "info": "1d6 perfurante · Leve, Munição (alcance 9/36; Virote), Recarga"
+  },
+  {
+   "id": "besta-pesada-entalhador",
+   "nome": "Besta Pesada",
+   "custo": 5000,
+   "cat": "Armas à distância",
+   "ferramenta": "entalhador",
+   "info": "1d10 perfurante · Duas Mãos, Munição (alcance 30/120; Virote)"
+  },
+  {
+   "id": "zarabatana-entalhador",
+   "nome": "Zarabatana",
+   "custo": 1000,
+   "cat": "Armas à distância",
+   "ferramenta": "entalhador",
+   "info": "1 perfurante · Munição (alcance 7,5/30; Agulha), Recarga"
+  },
+  {
+   "id": "flechas-20-entalhador",
+   "nome": "Flechas (20)",
+   "custo": 100,
+   "cat": "Munição",
+   "ferramenta": "entalhador"
+  },
+  {
+   "id": "virotes-20-entalhador",
+   "nome": "Virotes (20)",
+   "custo": 100,
+   "cat": "Munição",
+   "ferramenta": "entalhador"
+  },
+  {
+   "id": "caneta-tinteiro-entalhador",
+   "nome": "Caneta Tinteiro",
+   "custo": 2,
+   "cat": "Equipamento diverso",
+   "ferramenta": "entalhador"
+  },
+  {
+   "id": "foco-arcano-cajado-entalhador",
+   "nome": "Foco Arcano: Cajado",
+   "custo": 500,
+   "cat": "Focos e símbolos",
+   "ferramenta": "entalhador"
+  },
+  {
+   "id": "foco-arcano-cetro-entalhador",
+   "nome": "Foco Arcano: Cetro",
+   "custo": 1000,
+   "cat": "Focos e símbolos",
+   "ferramenta": "entalhador"
+  },
+  {
+   "id": "foco-arcano-cristal-entalhador",
+   "nome": "Foco Arcano: Cristal",
+   "custo": 1000,
+   "cat": "Focos e símbolos",
+   "ferramenta": "entalhador"
+  },
+  {
+   "id": "foco-arcano-orbe-entalhador",
+   "nome": "Foco Arcano: Orbe",
+   "custo": 2000,
+   "cat": "Focos e símbolos",
+   "ferramenta": "entalhador"
+  },
+  {
+   "id": "foco-arcano-varinha-entalhador",
+   "nome": "Foco Arcano: Varinha",
+   "custo": 1000,
+   "cat": "Focos e símbolos",
+   "ferramenta": "entalhador"
+  },
+  {
+   "id": "foco-druidico-cajado-de-madeira-entalhador",
+   "nome": "Foco Druídico: Cajado de madeira",
+   "custo": 500,
+   "cat": "Focos e símbolos",
+   "ferramenta": "entalhador"
+  },
+  {
+   "id": "foco-druidico-ramo-de-visco-entalhador",
+   "nome": "Foco Druídico: Ramo de visco",
+   "custo": 100,
+   "cat": "Focos e símbolos",
+   "ferramenta": "entalhador"
+  },
+  {
+   "id": "foco-druidico-varinha-de-teixo-entalhador",
+   "nome": "Foco Druídico: Varinha de teixo",
+   "custo": 1000,
+   "cat": "Focos e símbolos",
+   "ferramenta": "entalhador"
+  },
+  {
+   "id": "foco-arcano-cajado-joalheiro",
+   "nome": "Foco Arcano: Cajado",
+   "custo": 500,
+   "cat": "Focos e símbolos",
+   "ferramenta": "joalheiro"
+  },
+  {
+   "id": "foco-arcano-cetro-joalheiro",
+   "nome": "Foco Arcano: Cetro",
+   "custo": 1000,
+   "cat": "Focos e símbolos",
+   "ferramenta": "joalheiro"
+  },
+  {
+   "id": "foco-arcano-cristal-joalheiro",
+   "nome": "Foco Arcano: Cristal",
+   "custo": 1000,
+   "cat": "Focos e símbolos",
+   "ferramenta": "joalheiro"
+  },
+  {
+   "id": "foco-arcano-orbe-joalheiro",
+   "nome": "Foco Arcano: Orbe",
+   "custo": 2000,
+   "cat": "Focos e símbolos",
+   "ferramenta": "joalheiro"
+  },
+  {
+   "id": "foco-arcano-varinha-joalheiro",
+   "nome": "Foco Arcano: Varinha",
+   "custo": 1000,
+   "cat": "Focos e símbolos",
+   "ferramenta": "joalheiro"
+  },
+  {
+   "id": "simbolo-sagrado-amuleto-joalheiro",
+   "nome": "Símbolo Sagrado: Amuleto",
+   "custo": 500,
+   "cat": "Focos e símbolos",
+   "ferramenta": "joalheiro"
+  },
+  {
+   "id": "simbolo-sagrado-emblema-joalheiro",
+   "nome": "Símbolo Sagrado: Emblema",
+   "custo": 500,
+   "cat": "Focos e símbolos",
+   "ferramenta": "joalheiro"
+  },
+  {
+   "id": "simbolo-sagrado-relicario-joalheiro",
+   "nome": "Símbolo Sagrado: Relicário",
+   "custo": 500,
+   "cat": "Focos e símbolos",
+   "ferramenta": "joalheiro"
+  },
+  {
+   "id": "ariete-portavel-carpinteiro",
+   "nome": "Aríete Portável",
+   "custo": 400,
+   "cat": "Madeira e construção",
+   "ferramenta": "carpinteiro"
+  },
+  {
+   "id": "baliza-carpinteiro",
+   "nome": "Baliza",
+   "custo": 5,
+   "cat": "Madeira e construção",
+   "ferramenta": "carpinteiro"
+  },
+  {
+   "id": "barril-carpinteiro",
+   "nome": "Barril",
+   "custo": 200,
+   "cat": "Madeira e construção",
+   "ferramenta": "carpinteiro"
+  },
+  {
+   "id": "bau-carpinteiro",
+   "nome": "Baú",
+   "custo": 500,
+   "cat": "Madeira e construção",
+   "ferramenta": "carpinteiro"
+  },
+  {
+   "id": "escada-carpinteiro",
+   "nome": "Escada",
+   "custo": 10,
+   "cat": "Madeira e construção",
+   "ferramenta": "carpinteiro"
+  },
+  {
+   "id": "tocha-carpinteiro",
+   "nome": "Tocha",
+   "custo": 1,
+   "cat": "Madeira e construção",
+   "ferramenta": "carpinteiro"
+  },
+  {
+   "id": "cajado-carpinteiro",
+   "nome": "Cajado",
+   "custo": 20,
+   "cat": "Armas corpo a corpo",
+   "ferramenta": "carpinteiro",
+   "info": "1d6 contundente · Versátil (1d8)"
+  },
+  {
+   "id": "clava-carpinteiro",
+   "nome": "Clava",
+   "custo": 10,
+   "cat": "Armas corpo a corpo",
+   "ferramenta": "carpinteiro",
+   "info": "1d4 contundente · Leve"
+  },
+  {
+   "id": "clava-grande-carpinteiro",
+   "nome": "Clava Grande",
+   "custo": 20,
+   "cat": "Armas corpo a corpo",
+   "ferramenta": "carpinteiro",
+   "info": "1d8 contundente · Duas Mãos"
+  },
+  {
+   "id": "armadura-acolchoada-tecelao",
+   "nome": "Armadura Acolchoada",
+   "custo": 500,
+   "cat": "Armaduras",
+   "ferramenta": "tecelao",
+   "info": "Leve · CA 11 + Des · Desvantagem em Furtividade"
+  },
+  {
+   "id": "cesta-tecelao",
+   "nome": "Cesta",
+   "custo": 40,
+   "cat": "Tecidos e roupas",
+   "ferramenta": "tecelao"
+  },
+  {
+   "id": "cobertor-tecelao",
+   "nome": "Cobertor",
+   "custo": 50,
+   "cat": "Tecidos e roupas",
+   "ferramenta": "tecelao"
+  },
+  {
+   "id": "corda-tecelao",
+   "nome": "Corda",
+   "custo": 100,
+   "cat": "Tecidos e roupas",
+   "ferramenta": "tecelao"
+  },
+  {
+   "id": "cordao-tecelao",
+   "nome": "Cordão",
+   "custo": 10,
+   "cat": "Tecidos e roupas",
+   "ferramenta": "tecelao"
+  },
+  {
+   "id": "rede-tecelao",
+   "nome": "Rede",
+   "custo": 100,
+   "cat": "Tecidos e roupas",
+   "ferramenta": "tecelao"
+  },
+  {
+   "id": "saco-de-dormir-tecelao",
+   "nome": "Saco de Dormir",
+   "custo": 100,
+   "cat": "Tecidos e roupas",
+   "ferramenta": "tecelao"
+  },
+  {
+   "id": "tenda-tecelao",
+   "nome": "Tenda",
+   "custo": 200,
+   "cat": "Tecidos e roupas",
+   "ferramenta": "tecelao"
+  },
+  {
+   "id": "tunica-tecelao",
+   "nome": "Túnica",
+   "custo": 100,
+   "cat": "Tecidos e roupas",
+   "ferramenta": "tecelao"
+  },
+  {
+   "id": "roupas-de-viagem-tecelao",
+   "nome": "Roupas de Viagem",
+   "custo": 200,
+   "cat": "Tecidos e roupas",
+   "ferramenta": "tecelao"
+  },
+  {
+   "id": "roupas-finas-tecelao",
+   "nome": "Roupas Finas",
+   "custo": 1500,
+   "cat": "Tecidos e roupas",
+   "ferramenta": "tecelao"
+  },
+  {
+   "id": "veneno-basico-veneno",
+   "nome": "Veneno Básico",
+   "custo": 10000,
+   "cat": "Venenos",
+   "ferramenta": "veneno",
+   "info": "Ação Bônus: reveste uma arma ou até 3 munições; +1d4 de dano Venenoso por 1 minuto"
   }
  ],
  "variantes": [
@@ -694,5 +1200,47 @@
    },
    "efeito": "Uma vez por Descanso Longo, ao sofrer dano de uma magia, quem a veste reduz esse dano em 1d6."
   }
- ]
+ ],
+ "ferramentasInfo": {
+  "ferreiro": {
+   "letra": "f",
+   "atributo": "Força"
+  },
+  "herbalismo": {
+   "letra": "h",
+   "atributo": "Inteligência"
+  },
+  "cozinheiro": {
+   "letra": "c",
+   "atributo": "Sabedoria"
+  },
+  "coureiro": {
+   "letra": "l",
+   "atributo": "Destreza"
+  },
+  "alquimista": {
+   "letra": "a",
+   "atributo": "Inteligência"
+  },
+  "entalhador": {
+   "letra": "e",
+   "atributo": "Destreza"
+  },
+  "joalheiro": {
+   "letra": "j",
+   "atributo": "Inteligência"
+  },
+  "carpinteiro": {
+   "letra": "p",
+   "atributo": "Força"
+  },
+  "tecelao": {
+   "letra": "t",
+   "atributo": "Destreza"
+  },
+  "veneno": {
+   "letra": "v",
+   "atributo": "Inteligência"
+  }
+ }
 }

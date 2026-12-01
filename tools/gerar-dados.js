@@ -34,6 +34,16 @@ for(const v of (itensSrc.variantes||[])){
 /* receitas cuja parte rara vem de criatura ainda não liberada ficam fora do app (evita spoiler) */
 const raraLiberada = nome=>lib.liberadas.some(id=>partes[id]&&(partes[id].r||[]).some(x=>x[0]===nome));
 const variantesApp = (itensSrc.variantes||[]).filter(v=>!(v.exige&&v.exige.parte)||raraLiberada(v.exige.parte));
+/* ferramentas: cada uma precisa de letra única (usada em partes.json) e atributo */
+const info = itensSrc.ferramentasInfo||{}; const letrasUsadas = new Set(["x"]);
+for(const id of Object.keys(itensSrc.ferramentas)){
+  const fi = info[id];
+  if(!fi||!fi.letra||!fi.atributo){ erros.push(`ferramenta ${id}: falta letra/atributo em ferramentasInfo`); continue; }
+  if(letrasUsadas.has(fi.letra)) erros.push(`ferramenta ${id}: letra "${fi.letra}" repetida (x é reservada)`); letrasUsadas.add(fi.letra);
+}
+for(const [cid,p] of Object.entries(partes))
+  for(const lista of ["c","r"]) for(const parte of (p[lista]||[]))
+    for(const l of (parte[1]||"")) if(!letrasUsadas.has(l)) erros.push(`partes.json ${cid}: letra "${l}" em "${parte[0]}" não corresponde a nenhuma ferramenta`);
 /* itens */
 const ids = new Set();
 for(const it of itensSrc.itens){
@@ -63,7 +73,7 @@ criaturas.sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
 
 if(erros.length){ console.error("ERROS:\n - "+erros.join("\n - ")); process.exit(1); }
 const cab = "/* GERADO por tools/gerar-dados.js — não edite à mão. Fonte: data/*.json */\n";
-const outItens = cab+"window.FERRAMENTAS = "+JSON.stringify(itensSrc.ferramentas)+";\nwindow.ITENS = "+JSON.stringify(itensSrc.itens)+";\nwindow.VARIANTES = "+JSON.stringify(variantesApp)+";\n";
+const outItens = cab+"window.FERRAMENTAS = "+JSON.stringify(itensSrc.ferramentas)+";\nwindow.FERR_INFO = "+JSON.stringify(info)+";\nwindow.ITENS = "+JSON.stringify(itensSrc.itens)+";\nwindow.VARIANTES = "+JSON.stringify(variantesApp)+";\n";
 const outCri = cab+"window.AVENTURA = "+JSON.stringify({id:aventura.id,titulo:aventura.titulo})+";\nwindow.CRIATURAS = "+JSON.stringify(criaturas)+";\n";
 if(soConferir){
   console.log(`OK (sem gravar): ${itensSrc.itens.length} itens, ${variantesApp.length} de ${(itensSrc.variantes||[]).length} versões especiais, ${criaturas.length} criaturas liberadas de ${Object.keys(bestiario).length} no bestiário.`);

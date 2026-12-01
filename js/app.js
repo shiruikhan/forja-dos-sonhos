@@ -6,9 +6,12 @@ const $ = (s,r)=>(r||document).querySelector(s);
 const BIGORNA = `<svg viewBox="0 0 32 32" width="88" height="88" aria-hidden="true"><path d="M5 11h17.5c2.2 0 4.2-1 5.5-2.6V13c0 2.6-2 4.6-4.6 4.6h-3.1l1.6 4.4H20l-1.4-4.4h-4.2l-1.4 4.4H9.6l1.6-4.4C8 17.6 5.6 15 5 11z" fill="currentColor"/><path d="M10.5 22h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>`;
 const vazio = txt=>`<div class="empty">${BIGORNA}<p>${txt}</p></div>`;
 const esc = s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const FERR_IDS = ["ferreiro","herbalismo","cozinheiro"];
-const FERR_LETRA = { ferreiro:"f", herbalismo:"h", cozinheiro:"c" };
-const LETRA_NOME = { f:"Ferreiro", h:"Herbalismo", c:"Cozinha", x:"Outras ferramentas" };
+const FERR_INFO = window.FERR_INFO || {};
+const FERR_IDS = Object.keys(FERR);
+const FERR_LETRA = {}, HAB_FERR = {}, LETRA_NOME = { x:"Outras ferramentas" };
+FERR_IDS.forEach(id=>{ const i=FERR_INFO[id]||{}; FERR_LETRA[id]=i.letra||"?"; HAB_FERR[id]=i.atributo||""; LETRA_NOME[FERR_LETRA[id]] = FERR[id]; });
+const LETRAS_OK = Object.keys(LETRA_NOME).join("");
+const perfilVazio = ()=>{ const o={}; FERR_IDS.forEach(id=>{ o[id]=0; }); return o; };
 const CAT_NOME = { comum:"Parte comum", rara:"Parte rara", regiao:"Material de região", essencia:"Essência Mágica", concentrada:"Essência Concentrada" };
 const CAT_ORDEM = ["rara","comum","regiao","concentrada","essencia"];
 const CAT_GRUPO = { rara:"Partes raras", comum:"Partes comuns", regiao:"Materiais de região", concentrada:"Essências Concentradas", essencia:"Essências Mágicas" };
@@ -25,7 +28,7 @@ function gravar(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){
 const S = {
   aba: ler(LS.aba,"forja"), busca:"", soProf:false, soMat:false,
   sel:{ forja:null, materiais:null, coleta:null, oficina:null },
-  perfil: Object.assign({ferreiro:0,herbalismo:0,cozinheiro:0}, ler(LS.perfil,{})),
+  perfil: Object.assign(perfilVazio(), ler(LS.perfil,{})),
   inv: ler(LS.inv,[]), reg: ler(LS.reg,[]), rec: ler(LS.rec,[]), varSel:null,
   uso:{}, ajud:0,
   col:{ res:"", c:0, r:0, aut:false, custom:{ nome:"", tipo:"Fera", nd:"1", tam:"0", comum:"", rara:"" } },
@@ -53,7 +56,7 @@ const CATS = Object.keys(CAT_NOME), TIPOS_REG = ["fab","coleta","venda"];
 const num = v=>{ const n = typeof v==="number"||typeof v==="string" ? +v : NaN; return isFinite(n)&&String(v).trim()!=="" ? n : null; };
 const txt = v=>typeof v==="string"||typeof v==="number" ? String(v) : "";
 function limparPerfil(p){
-  const out = {ferreiro:0,herbalismo:0,cozinheiro:0}; p = p&&typeof p==="object"?p:{};
+  const out = perfilVazio(); p = p&&typeof p==="object"?p:{};
   FERR_IDS.forEach(id=>{ out[id] = Math.max(0,Math.min(2,num(p[id])|0)); });
   return out;
 }
@@ -62,7 +65,7 @@ function limparMat(m){
   const nome = txt(m.nome).trim(), qtd = Math.floor(num(m.qtd)||0);
   if(!nome||qtd<=0) return null;
   const nd = m.cat==="regiao"||m.nd==null ? null : num(m.nd);
-  return { cat:m.cat, nome, nd: nd!=null&&nd>=0 ? nd : null, qtd, u: txt(m.u).replace(/[^fhcx]/g,"") };
+  return { cat:m.cat, nome, nd: nd!=null&&nd>=0 ? nd : null, qtd, u: txt(m.u).split("").filter(l=>LETRAS_OK.includes(l)).join("") };
 }
 function limparInv(arr){
   const out = [];
@@ -111,7 +114,6 @@ const diasTxt = n=>`${n} dia${n===1?"":"s"}`;
 const norm = s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const pctTxt = bp=>`${(bp/100).toLocaleString("pt-BR",{maximumFractionDigits:2})}%`;
 const nivelFerr = id=>S.perfil[id]|0;
-const HAB_FERR = { ferreiro:"Força", herbalismo:"Inteligência", cozinheiro:"Sabedoria" };
 const ESTADOS = [["○","Sem kit"],["◐","Tenho o kit"],["●","Proficiente"]];
 
 /* ---------- trilho ---------- */
@@ -533,7 +535,7 @@ $("#arquivo").addEventListener("change",e=>{
 $("#btnLimpar").addEventListener("click",()=>{
   $("#mais").classList.remove("open");
   if(!confirm("Apagar materiais, registro e ferramentas deste aparelho? Faça um backup antes.")) return;
-  S.inv=[]; S.reg=[]; S.rec=[]; S.varSel=null; S.perfil={ferreiro:0,herbalismo:0,cozinheiro:0}; S.uso={}; S.ajud=0; S.sel={forja:null,materiais:null,coleta:null,oficina:null};
+  S.inv=[]; S.reg=[]; S.rec=[]; S.varSel=null; S.perfil=perfilVazio(); S.uso={}; S.ajud=0; S.sel={forja:null,materiais:null,coleta:null,oficina:null};
   salvarInv(); salvarReg(); salvarPerfil(); salvarRec(); render();
 });
 MQ.addEventListener && MQ.addEventListener("change",()=>{ if(!MQ.matches) fecharDetalhe(); });
