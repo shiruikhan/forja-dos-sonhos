@@ -521,6 +521,14 @@
    "ferramenta": "coureiro"
   },
   {
+   "id": "casaco-de-peles-coureiro",
+   "nome": "Casaco de Peles",
+   "custo": 1000,
+   "cat": "Couro e bolsas",
+   "ferramenta": "coureiro",
+   "info": "Conta como roupa de clima frio: quem o veste passa automaticamente na salvaguarda contra frio extremo"
+  },
+  {
    "id": "acido-alquimista",
    "nome": "Ácido",
    "custo": 2500,
@@ -937,6 +945,14 @@
    "ferramenta": "tecelao"
   },
   {
+   "id": "roupas-de-clima-frio-tecelao",
+   "nome": "Roupas de Clima Frio",
+   "custo": 1000,
+   "cat": "Tecidos e roupas",
+   "ferramenta": "tecelao",
+   "info": "Lã grossa, luvas e capuz forrado. Quem as veste passa automaticamente na salvaguarda contra frio extremo"
+  },
+  {
    "id": "veneno-basico-veneno",
    "nome": "Veneno Básico",
    "custo": 10000,
@@ -1260,6 +1276,269 @@
     "qtd": 1
    },
    "efeito": "Uma vez por Descanso Longo, ao sofrer dano de uma magia, quem a veste reduz esse dano em 1d6."
+  },
+  {
+   "id": "acido-ankheg",
+   "tipo": "aprimorada",
+   "nome": "Ácido de Ankheg",
+   "baseIds": [
+    "acido-alquimista"
+   ],
+   "exige": {
+    "parte": "Glândula de Ácido de Ankheg"
+   },
+   "efeito": "Se acertar, o alvo sofre mais 1d4 de dano ácido no início do próximo turno dele. Derramado no chão, derrete o gelo e a neve de um quadrado de 1,5 m, que deixa de ser terreno difícil."
+  },
+  {
+   "id": "veneno-entorpecente",
+   "tipo": "aprimorada",
+   "nome": "Veneno Entorpecente de Aranha",
+   "baseIds": [
+    "veneno-basico-veneno"
+   ],
+   "exige": {
+    "parte": "Glândula de Veneno de Aranha"
+   },
+   "efeito": "Além do efeito normal, a primeira criatura atingida faz uma salvaguarda de Constituição CD 11 ou fica Envenenada até o fim do próximo turno dela."
+  },
+  {
+   "id": "veneno-matriarca",
+   "tipo": "aprimorada",
+   "nome": "Veneno Persistente da Matriarca",
+   "baseIds": [
+    "veneno-basico-veneno"
+   ],
+   "exige": {
+    "parte": "Glândula de Veneno da Matriarca"
+   },
+   "efeito": "O revestimento dura 10 minutos em vez de 1 e o dano extra passa a 1d6 venenoso."
+  },
+  {
+   "id": "oleo-gosma",
+   "tipo": "aprimorada",
+   "nome": "Óleo de Gosma Amorfa",
+   "baseIds": [
+    "oleo-alquimista"
+   ],
+   "exige": {
+    "parte": "Núcleo de Gosma"
+   },
+   "efeito": "Com uma Ação, unta uma criatura. Por 1 hora, ela tem Vantagem em testes para escapar da condição Agarrado e de contenção por teias ou redes."
+  },
+  {
+   "id": "estrepes-mimico",
+   "tipo": "aprimorada",
+   "nome": "Estrepes Adesivos de Mímico",
+   "baseIds": [
+    "estrepes"
+   ],
+   "exige": {
+    "parte": "Cola de Mímico"
+   },
+   "efeito": "Além do efeito normal, quem sofrer dano dos estrepes fica com deslocamento 0 até o fim do turno dele."
+  },
+  {
+   "id": "roupas-vento-contido",
+   "tipo": "aprimorada",
+   "nome": "Roupas de Viagem do Vento Contido",
+   "baseIds": [
+    "roupas-de-viagem-tecelao"
+   ],
+   "exige": {
+    "parte": "Núcleo de Ar"
+   },
+   "efeito": "Quem as veste tem Vantagem em salvaguardas para não ser empurrado ou derrubado (Caído) por vento, inclusive rajadas de asas."
+  },
+  {
+   "id": "municao-espinho-manticora",
+   "tipo": "aprimorada",
+   "nome": "{base} de Espinho de Mantícora",
+   "baseCat": "Munição",
+   "exige": {
+    "parte": "Espinhos da Cauda de Mantícora"
+   },
+   "efeito": "Disparadas contra uma criatura voadora, o alcance normal da arma dobra."
+  },
+  {
+   "id": "tenda-asa-manticora",
+   "tipo": "aprimorada",
+   "nome": "Tenda de Asa de Mantícora",
+   "baseIds": [
+    "tenda-tecelao"
+   ],
+   "exige": {
+    "parte": "Asa de Mantícora"
+   },
+   "efeito": "Não cede a vento forte nem a neve. Por dentro conta como local aquecido para a regra de frio extremo, para até duas criaturas Médias."
+  },
+  {
+   "id": "kit-stirge",
+   "tipo": "aprimorada",
+   "nome": "Kit de Curandeiro de Stirge",
+   "baseIds": [
+    "kit-curandeiro"
+   ],
+   "exige": {
+    "parte": "Glândula de Stirge"
+   },
+   "efeito": "Ao estabilizar uma criatura com 0 pontos de vida usando o kit, ela recupera 1 ponto de vida."
+  },
+  {
+   "id": "arma-presa-glacial",
+   "tipo": "aprimorada",
+   "nome": "{base} de Presa Glacial",
+   "baseCat": "Armas corpo a corpo",
+   "baseInfo": "perfurante",
+   "exige": {
+    "parte": "Presas Glaciais"
+   },
+   "efeito": "Uma vez por Descanso Curto, ao acertar, causa 2d6 de dano gélido extra e o deslocamento do alvo cai 3 m até o fim do próximo turno dele."
+  },
+  {
+   "id": "foco-olho-pico",
+   "tipo": "aprimorada",
+   "nome": "{base} do Olho do Pico",
+   "baseIds": [
+    "foco-arcano-cristal-joalheiro",
+    "foco-arcano-orbe-joalheiro"
+   ],
+   "exige": {
+    "parte": "Olho do Senhor do Pico"
+   },
+   "efeito": "Uma vez por Descanso Longo, com uma Ação Bônus, você ganha Percepção às Cegas de 3 m por 1 minuto e enxerga normalmente através de neve e névoa."
+  },
+  {
+   "id": "foco-coracao-gelo",
+   "tipo": "aprimorada",
+   "nome": "{base} do Coração de Gelo",
+   "baseIds": [
+    "foco-arcano-cristal-joalheiro",
+    "foco-arcano-orbe-joalheiro"
+   ],
+   "exige": {
+    "parte": "Coração de Gelo"
+   },
+   "efeito": "Uma vez por Descanso Longo, ao causar dano gélido com uma magia, some 1d6 a uma das jogadas de dano. Quem o carrega ignora os efeitos de frio extremo."
+  },
+  {
+   "id": "cantil-essencia",
+   "tipo": "essencia",
+   "nome": "Cantil de Essência",
+   "baseIds": [
+    "cantil-coureiro"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 1
+   },
+   "efeito": "A água dentro nunca congela e sai morna. Quem bebe dele durante uma hora de frio extremo tem Vantagem na salvaguarda daquela hora."
+  },
+  {
+   "id": "fogo-persistente",
+   "tipo": "essencia",
+   "nome": "Fogo Alquímico Persistente",
+   "baseIds": [
+    "fogo-alquimico-alquimista"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 1
+   },
+   "efeito": "O primeiro acerto causa 1d4 de dano ígneo extra, e as chamas derretem o gelo num raio de 1,5 m em volta do alvo."
+  },
+  {
+   "id": "municao-essencia",
+   "tipo": "essencia",
+   "nome": "{base} de Essência",
+   "baseIds": [
+    "flechas-20-entalhador",
+    "virotes-20-entalhador"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 1
+   },
+   "efeito": "Cada disparo que acerta faz o alvo emitir meia-luz em 3 m e o impede de se beneficiar da condição Invisível até o fim do seu próximo turno."
+  },
+  {
+   "id": "amuleto-consagrado",
+   "tipo": "essencia",
+   "nome": "{base} Consagrado",
+   "baseIds": [
+    "simbolo-sagrado-amuleto-joalheiro",
+    "simbolo-sagrado-emblema-joalheiro",
+    "simbolo-sagrado-relicario-joalheiro"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 2
+   },
+   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda contra a condição Amedrontado, quem o carrega pode jogar de novo e usar o novo resultado."
+  },
+  {
+   "id": "tocha-eterna",
+   "tipo": "essencia",
+   "nome": "Tocha de Essência",
+   "baseIds": [
+    "tocha-carpinteiro"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 1
+   },
+   "efeito": "Queima por 8 horas e não apaga com vento, neve ou chuva. Criaturas a até 1,5 m dela contam como em local aquecido para a regra de frio extremo."
+  },
+  {
+   "id": "corda-essencia",
+   "tipo": "essencia",
+   "nome": "Corda de Essência",
+   "baseIds": [
+    "corda-tecelao"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 1
+   },
+   "efeito": "Não congela nem se rompe com o frio. Uma vez por dia, com uma Ação Bônus, uma ponta se amarra sozinha a um ponto firme a até 3 m."
+  },
+  {
+   "id": "veneno-espectral",
+   "tipo": "essencia",
+   "nome": "Veneno Espectral",
+   "baseIds": [
+    "veneno-basico-veneno"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 1
+   },
+   "efeito": "O dano extra do revestimento é necrótico em vez de venenoso."
+  },
+  {
+   "id": "estacas-essencia",
+   "tipo": "essencia",
+   "nome": "Estacas de Ancoragem",
+   "baseIds": [
+    "estacas-de-ferro"
+   ],
+   "exige": {
+    "essencia": "essencia",
+    "qtd": 1
+   },
+   "efeito": "Cravam em gelo ou pedra com uma Ação Bônus, sem martelo. Quem está amarrado a uma delas tem Vantagem em salvaguardas para não ser empurrado."
+  },
+  {
+   "id": "cura-fortificada",
+   "tipo": "essencia",
+   "nome": "Poção de Cura Fortificada",
+   "baseIds": [
+    "pocao-de-cura"
+   ],
+   "exige": {
+    "essencia": "concentrada",
+    "qtd": 1
+   },
+   "efeito": "Cura 4d4 + 4 pontos de vida em vez de 2d4 + 2."
   }
  ],
  "ferramentasInfo": {

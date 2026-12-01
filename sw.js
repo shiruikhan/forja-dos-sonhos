@@ -1,7 +1,7 @@
-const CACHE = "forja-50cd4d72";
+const CACHE = "forja-8c515308";
 const ASSETS = [
   "./", "./index.html", "./css/style.css?v=243fb991", "./js/forja.js?v=39bc01a9", "./js/app.js?v=e48e2284",
-  "./data/itens.js?v=093e28f1", "./data/criaturas.js?v=0931f267", "./favicon.svg", "./manifest.json",
+  "./data/itens.js?v=135f06ec", "./data/criaturas.js?v=edbd6f92", "./favicon.svg", "./manifest.json",
   "./img/icon-192.png", "./img/icon-512.png", "./img/icon-512-maskable.png", "./img/apple-touch-icon.png"
 ];
 self.addEventListener("install", e=>{
