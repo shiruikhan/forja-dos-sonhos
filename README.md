@@ -10,7 +10,8 @@ Funciona offline (PWA), sem servidor e sem dependências: abra `index.html` ou p
 - **Coleta:** criaturas já enfrentadas pelo grupo. Mostra perícia, ferramenta, CD e tempo; o jogador digita o total do d20 e o app diz se foi falha, sucesso ou sucesso por 5 ou mais. "Outra criatura" cobre monstros fora da lista.
 - **Oficina:** registro de fabricações, coletas e vendas.
 - **Minhas ferramentas:** sem kit, só o kit ou proficiente.
-- **Backup / Restaurar** em `.json` (os dados ficam no `localStorage` do aparelho).
+- **Personagem e bolsa sincronizada:** cada jogador escolhe o personagem (Heskan, Nói, Athens, Lyrien, Lucius, Fenna) e a bolsa fica salva no repositório privado `forja-dos-sonhos-dados`, por um Cloudflare Worker (veja `worker/README.md`). Abre igual no PC e no celular. Na aba Materiais dá para ver, só para leitura, a bolsa de outro personagem ou a do grupo inteiro. Ferramentas, receitas e a Oficina continuam só no aparelho.
+- **Backup / Restaurar** em `.json` (os dados ficam no `localStorage` do aparelho; sem personagem escolhido, a bolsa também).
 
 ## Regras implementadas (`js/forja.js`)
 | Regra | Valor |
@@ -44,6 +45,7 @@ forja-dos-sonhos/
 │   ├── testar-regras.js   confere js/forja.js contra os exemplos do documento
 │   ├── versionar.js       versões de cache (?v= e CACHE) pelo conteúdo dos arquivos
 │   └── simular-aventura.js estima o material que a aventura entrega
+├── worker/                Cloudflare Worker que salva as bolsas (não vai para o site)
 └── docs/balanceamento-dragao-espiral-gelo.md   relatório do simulador
 ```
 

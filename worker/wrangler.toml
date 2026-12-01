@@ -1,0 +1,13 @@
+name = "forja-dos-sonhos-sync"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[vars]
+REPO = "shiruikhan/forja-dos-sonhos-dados"
+RAMO = "main"
+# origens que podem chamar o Worker (o site publicado e o servidor local de testes)
+ORIGENS = "https://shiruikhan.github.io,http://localhost:5178,http://localhost:5179"
+
+# Segredos (não ficam neste arquivo):
+#   npx wrangler secret put GITHUB_TOKEN   -> token fine-grained, só o repositório de dados, Contents: Read and write
+#   npx wrangler secret put SENHA_MESA     -> a senha simples que os jogadores digitam

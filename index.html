@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=243fb991">
+<link rel="stylesheet" href="css/style.css?v=a78d935a">
 </head>
 <body>
 <div class="app">
@@ -31,6 +31,12 @@
   </div>
 
   <nav class="rail-group nav" id="nav" aria-label="Seções"></nav>
+
+  <div class="rail-group" id="gPj" style="display:none">
+    <h2 class="rail-h" id="hPj">Personagem</h2>
+    <select id="pjSel" class="pj-sel" aria-labelledby="hPj"></select>
+    <button type="button" id="syncSt" class="sync-st" data-st=""></button>
+  </div>
 
   <div class="rail-group" id="gFerr">
     <h2 class="rail-h" id="hFerr">Minhas ferramentas</h2>
@@ -51,7 +57,7 @@
       <button id="btnRestaurar" title="Restaurar de um backup (.json)">Restaurar</button>
       <button id="btnLimpar" class="danger" title="Apagar materiais e registro deste aparelho">Limpar tudo</button>
     </div>
-    <button id="btnFerr" class="only-mobile" aria-expanded="false" aria-controls="gFerr">Ferramentas</button>
+    <button id="btnFerr" class="only-mobile" aria-expanded="false" aria-controls="gPj gFerr">Perfil</button>
     <button id="btnMais" class="more-toggle" aria-expanded="false" aria-controls="mais" aria-label="Mais ações">⋯</button>
     <input type="file" id="arquivo" accept="application/json" hidden>
   </div>
@@ -75,7 +81,7 @@
 <script src="data/itens.js?v=480a35d6"></script>
 <script src="data/criaturas.js?v=12c44d0f"></script>
 <script src="js/forja.js?v=39bc01a9"></script>
-<script src="js/app.js?v=e48e2284"></script>
+<script src="js/app.js?v=5c587546"></script>
 <script>
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));

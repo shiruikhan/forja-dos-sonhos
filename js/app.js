@@ -24,7 +24,12 @@ const ND_OPCOES = [0,0.125,0.25,0.5,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18
 const MQ = window.matchMedia("(max-width:820px)");
 
 /* ---------- persistência ---------- */
-const LS = { perfil:"forja_perfil", inv:"forja_inv", reg:"forja_reg", aba:"forja_aba", rec:"forja_rec" };
+const LS = { perfil:"forja_perfil", inv:"forja_inv", reg:"forja_reg", aba:"forja_aba", rec:"forja_rec",
+  pj:"forja_pj", senha:"forja_senha", sha:"forja_sha", pend:"forja_pend" };
+/* sincronização das bolsas: endereço do Cloudflare Worker (vazio = só neste aparelho, como antes) */
+const SYNC_URL = "https://forja-dos-sonhos-sync.shruikan.workers.dev";
+const PJS = [["heskan","Heskan"],["noi","Nói"],["athens","Athens"],["lyrien","Lyrien"],["lucius","Lucius"],["fenna","Fenna"]];
+const PJ_NOME = Object.fromEntries(PJS);
 function ler(k,def){ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?def:v; }catch(e){ return def; } }
 function gravar(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 
@@ -33,12 +38,13 @@ const S = {
   sel:{ forja:null, materiais:null, coleta:null, oficina:null },
   perfil: Object.assign(perfilVazio(), ler(LS.perfil,{})),
   inv: ler(LS.inv,[]), reg: ler(LS.reg,[]), rec: ler(LS.rec,[]), varSel:null,
+  pj: PJ_NOME[ler(LS.pj,"")] ? ler(LS.pj,"") : "", ver:"",
   uso:{}, ajud:0,
   col:{ res:"", c:0, r:0, aut:false, custom:{ nome:"", tipo:"Besta", nd:"1", tam:"0", comum:"", rara:"" } },
   novo:{ cat:"regiao", nome:"", nd:"1", qtd:"1" }
 };
 if(!ABAS.some(a=>a[0]===S.aba)) S.aba="forja";
-const salvarInv = ()=>gravar(LS.inv,S.inv), salvarReg=()=>gravar(LS.reg,S.reg), salvarPerfil=()=>gravar(LS.perfil,S.perfil), salvarRec=()=>gravar(LS.rec,S.rec);
+const salvarInv = ()=>{ gravar(LS.inv,S.inv); agendarEnvio(); }, salvarReg=()=>gravar(LS.reg,S.reg), salvarPerfil=()=>gravar(LS.perfil,S.perfil), salvarRec=()=>gravar(LS.rec,S.rec);
 
 /* ---------- inventário ---------- */
 const chave = m=>`${m.cat}|${m.nome}|${m.nd==null?"":m.nd}`;
@@ -130,6 +136,7 @@ function renderNav(){
     const n = nivelFerr(id), est=ESTADOS[n];
     return `<button type="button" class="ferr ${n===2?"prof":n===1?"tem":""}" data-act="ferr" data-id="${id}" title="${esc(FERR[id])}: ${est[1]}"><span class="ic" aria-hidden="true"><i></i><i></i></span><span>${esc(FERR[id])}</span><span class="est">${est[1]}</span></button>`;
   }).join("");
+  renderSync();
   $("#contagem").innerHTML = `<b>${invTotal()}</b> ${invTotal()===1?"material":"materiais"} na bolsa`;
   $("#gFiltro").style.display = S.aba==="forja" ? "" : "none";
   $("#busca").placeholder = S.aba==="forja"?"Buscar item": S.aba==="coleta"?"Buscar criatura": S.aba==="materiais"?"Buscar material":"Buscar no registro";
@@ -158,15 +165,42 @@ function listaForja(){
       }).join("")+`</div>`;
   }).join("");
 }
+/* bolsa mostrada na aba Materiais: a minha (editável), a de outro personagem ou a do grupo (só leitura) */
+const totalDe = inv=>inv.reduce((s,m)=>s+m.qtd,0);
+const invDe = id=>id===S.pj ? S.inv : (Y.grupo[id] ? Y.grupo[id].inv : []);
+const soLeitura = ()=>!!S.ver && S.ver!==S.pj;
+function bolsaVista(){
+  if(!soLeitura()) return S.inv;
+  if(S.ver!=="grupo") return invDe(S.ver);
+  const out = [];
+  PJS.forEach(([id,nm])=>invDe(id).forEach(m=>{
+    let ex = out.find(x=>x.k===m.k);
+    if(!ex){ ex = Object.assign({}, m, { qtd:0, donos:[] }); out.push(ex); }
+    ex.qtd += m.qtd; ex.donos.push([nm,m.qtd]);
+  }));
+  return out;
+}
+function seletorBolsa(){
+  if(!syncOn()) return "";
+  const meu = `Minha bolsa${S.pj?` (${PJ_NOME[S.pj]})`:" (este aparelho)"}`;
+  const outros = PJS.filter(([id])=>id!==S.pj).map(([id,nm])=>`<option value="${id}" ${S.ver===id?"selected":""}>${esc(nm)}${Y.carregado?` · ${totalDe(invDe(id))}`:""}</option>`).join("");
+  return `<div class="ver-bolsa"><label>Bolsa<select data-in="ver" aria-label="Bolsa mostrada"><option value="" ${soLeitura()?"":"selected"}>${esc(meu)}</option>${outros}<option value="grupo" ${S.ver==="grupo"?"selected":""}>Grupo (todos)</option></select></label></div>`;
+}
 function listaMateriais(){
-  const q = norm(S.busca);
-  let h = `<div class="row acao ${S.sel.materiais==="novo"?"sel":""}" data-act="sel" tabindex="0" role="button" data-id="novo"><div class="main"><span class="nm">+ Adicionar material</span><span class="meta">Partes, materiais de região ou essência</span></div></div>`;
-  const vis = S.inv.filter(m=>!q||norm(m.nome).includes(q));
-  if(!vis.length) return h+`<div class="empty-list">${S.inv.length?"Nada encontrado.":"Sua bolsa está vazia. Registre uma coleta ou adicione um material."}</div>`;
+  const q = norm(S.busca), ro = soLeitura(), inv = bolsaVista();
+  let h = seletorBolsa();
+  if(!ro) h += `<div class="row acao ${S.sel.materiais==="novo"?"sel":""}" data-act="sel" tabindex="0" role="button" data-id="novo"><div class="main"><span class="nm">+ Adicionar material</span><span class="meta">Partes, materiais de região ou essência</span></div></div>`;
+  const vis = inv.filter(m=>!q||norm(m.nome).includes(q));
+  if(!vis.length){
+    const vazioTxt = !ro ? "Sua bolsa está vazia. Registre uma coleta ou adicione um material."
+      : !Y.carregado ? (Y.st==="senha"?"Informe a senha da mesa para ver as outras bolsas.":"Carregando as bolsas…")
+      : S.ver==="grupo" ? "As bolsas do grupo estão vazias." : `A bolsa de ${PJ_NOME[S.ver]} está vazia.`;
+    return h+`<div class="empty-list">${inv.length?"Nada encontrado.":esc(vazioTxt)}</div>`;
+  }
   CAT_ORDEM.forEach(cat=>{
     const arr = vis.filter(m=>m.cat===cat); if(!arr.length) return;
     h += `<div class="grp"><div class="grp-head"><span>${CAT_GRUPO[cat]}</span><span class="n">${arr.reduce((s,m)=>s+m.qtd,0)}</span></div>`+
-      arr.map(m=>`<div class="row ${S.sel.materiais===m.k?"sel":""}" data-act="sel" tabindex="0" role="button" data-id="${esc(m.k)}"><span class="dot ${esc(m.cat)}"></span><div class="main"><span class="nm">${esc(m.nome)}</span><span class="meta">${esc(descMaterial(m))}</span></div><span class="qtd">${esc(m.qtd)}</span></div>`).join("")+`</div>`;
+      arr.map(m=>`<div class="row ${S.sel.materiais===m.k?"sel":""}" data-act="sel" tabindex="0" role="button" data-id="${esc(m.k)}"><span class="dot ${esc(m.cat)}"></span><div class="main"><span class="nm">${esc(m.nome)}</span><span class="meta">${esc(m.donos?m.donos.map(d=>`${d[0]} ${d[1]}`).join(" · "):descMaterial(m))}</span></div><span class="qtd">${esc(m.qtd)}</span></div>`).join("")+`</div>`;
   });
   return h;
 }
@@ -294,26 +328,28 @@ function detalheMateriais(){
       </div>
       <div class="acoes"><button type="button" class="detailbtn pri" data-act="add-material" ${n.nome.trim()?"":"disabled"}>Adicionar à bolsa</button></div></article>`;
   }
-  const m = S.inv.find(x=>x.k===S.sel.materiais);
-  if(!m) return vazio("Escolha um material ou adicione um novo.");
+  const ro = soLeitura(), m = bolsaVista().find(x=>x.k===S.sel.materiais);
+  if(!m) return vazio(ro?"Escolha um material para ver os detalhes.":"Escolha um material ou adicione um novo.");
   const v = valorVenda(m);
+  const dono = ro ? (m.donos ? m.donos.map(d=>`${esc(d[0])} (${d[1]})`).join(", ") : esc(PJ_NOME[S.ver])) : "";
   return `<article class="detail"><div class="detail-bar"><button type="button" data-act="voltar">← Voltar</button></div>
-    <div class="eyebrow">${esc(CAT_NOME[m.cat])}</div><h2>${esc(m.nome)}</h2>
+    <div class="eyebrow">${esc(CAT_NOME[m.cat])}${ro?` · bolsa ${S.ver==="grupo"?"do grupo":"de "+esc(PJ_NOME[S.ver])}`:""}</div><h2>${esc(m.nome)}</h2>
     <div class="badges">${m.nd!=null?`<span class="badge">ND ${esc(ndTxt(m.nd))}</span>`:""}${tags(m.u)}</div>
     <dl class="props">
       <dt>Quantidade</dt><dd>${m.qtd}</dd>
+      ${ro?`<dt>Com</dt><dd>${dono}</dd>`:""}
       <dt>Abate no custo</dt><dd>${elegivel(m)?pctTxt(F.abateDoMaterial(m)):"Não abate"}</dd>
       <dt>Abate no tempo</dt><dd>${m.cat==="rara"?"50% (qualidade Excelente)":m.cat==="comum"?"25% (qualidade Boa)":"Não abate"}</dd>
       <dt>Venda a NPC</dt><dd>${v!=null?F.formatarMoeda(v)+" cada":"Mestre define"}</dd>
     </dl>
     ${m.cat==="essencia"||m.cat==="concentrada"?`<div class="aviso neutro">A Essência Mágica não abate custo nem tempo. Ela tem usos situacionais específicos em alguns itens; o Mestre informa quais.</div>`:""}
-    <div class="acoes">
+    ${ro?`<p class="nota">Só leitura: cada jogador altera a própria bolsa.</p>`:`<div class="acoes">
       <button type="button" class="detailbtn" data-act="mat-mais">+1</button>
       <button type="button" class="detailbtn" data-act="mat-menos">−1</button>
       <button type="button" class="detailbtn" data-act="vender" data-q="1" ${v==null?"disabled":""}>Vender 1</button>
       <button type="button" class="detailbtn" data-act="vender" data-q="${m.qtd}" ${v==null||m.qtd<2?"disabled":""}>Vender todas (${m.qtd})</button>
       <button type="button" class="detailbtn perigo" data-act="descartar">Descartar</button>
-    </div></article>`;
+    </div>`}</article>`;
 }
 
 /* ---------- detalhe: Coleta ---------- */
@@ -446,7 +482,8 @@ function vender(q){
 }
 function setIn(path,val){
   const [a,b] = path.split(".");
-  if(a==="novo") S.novo[b]=val;
+  if(a==="ver"){ S.ver = val===S.pj ? "" : val; S.sel.materiais=null; }
+  else if(a==="novo") S.novo[b]=val;
   else if(a==="custom"){ S.col.custom[b]=val; S.col.c=0; S.col.r=0; }
   else if(a==="col") S.col[b]= b==="c"||b==="r" ? (+val) : b==="aut" ? !!val : val;
 }
@@ -496,7 +533,11 @@ document.addEventListener("input",e=>{
 });
 document.addEventListener("change",e=>{
   const el = e.target.closest("[data-in]"); if(!el) return;
-  if(el.tagName==="SELECT"||el.type==="radio"||el.type==="checkbox"){ setIn(el.dataset.in, el.type==="checkbox"?el.checked:el.value); renderDetalhe(); }
+  if(el.tagName==="SELECT"||el.type==="radio"||el.type==="checkbox"){
+    setIn(el.dataset.in, el.type==="checkbox"?el.checked:el.value);
+    if(el.dataset.in==="ver"){ renderLista(); fecharDetalhe(); if(soLeitura()&&!Y.carregado) puxar(); }
+    renderDetalhe();
+  }
 });
 $("#busca").addEventListener("input",e=>{ S.busca=e.target.value; renderLista(); });
 $("#buscaLimpa").addEventListener("click",()=>{ S.busca=""; $("#busca").value=""; renderLista(); $("#busca").focus(); });
@@ -538,10 +579,173 @@ $("#arquivo").addEventListener("change",e=>{
 });
 $("#btnLimpar").addEventListener("click",()=>{
   $("#mais").classList.remove("open");
-  if(!confirm("Apagar materiais, registro e ferramentas deste aparelho? Faça um backup antes.")) return;
+  if(!confirm(S.pj?`Apagar materiais, registro e ferramentas deste aparelho? Ele também deixa de ser o aparelho de ${PJ_NOME[S.pj]}; a bolsa salva de ${PJ_NOME[S.pj]} não é apagada.`:"Apagar materiais, registro e ferramentas deste aparelho? Faça um backup antes.")) return;
+  desvincular();
   S.inv=[]; S.reg=[]; S.rec=[]; S.varSel=null; S.perfil=perfilVazio(); S.uso={}; S.ajud=0; S.sel={forja:null,materiais:null,coleta:null,oficina:null};
   salvarInv(); salvarReg(); salvarPerfil(); salvarRec(); render();
 });
 MQ.addEventListener && MQ.addEventListener("change",()=>{ if(!MQ.matches) fecharDetalhe(); });
+
+/* ---------- sincronização das bolsas ----------
+   Cada personagem tem um arquivo no repositório de dados; o Worker lê e grava com o token dele.
+   Este aparelho guarda: o personagem (forja_pj), a senha da mesa, o sha da última versão que conhece
+   (forja_sha) e se tem alterações ainda não enviadas (forja_pend). Sem personagem, a bolsa é só local. */
+const Y = { st:"", hora:null, grupo:{}, carregado:false, lendo:false, enviando:false, denovo:false, rev:0, timer:null, ultimaLeitura:0 };
+function syncOn(){ return !!SYNC_URL; }
+const temSenha = ()=>!!ler(LS.senha,"");
+const pendente = ()=>!!ler(LS.pend,false);
+const assinatura = inv=>inv.map(m=>m.k+"="+m.qtd).sort().join("\n");
+const mesmaBolsa = (a,b)=>assinatura(a)===assinatura(b);
+const ST_TXT = {
+  carregando:"Sincronizando…", enviando:"Salvando a bolsa…", pendente:"Alterações a salvar…",
+  offline:"Sem conexão: as alterações ficam aqui e são salvas quando a conexão voltar.",
+  senha:"Toque para informar a senha da mesa.", erro:"Erro ao sincronizar. Toque para tentar de novo."
+};
+function renderSync(){
+  const g = $("#gPj"); if(!g) return;
+  g.style.display = syncOn() ? "" : "none";
+  if(!syncOn()) return;
+  $("#pjSel").innerHTML = `<option value="" ${S.pj?"":"selected"}>Só neste aparelho</option>`+PJS.map(([id,nm])=>`<option value="${id}" ${S.pj===id?"selected":""}>${esc(nm)}</option>`).join("");
+  const st = $("#syncSt");
+  st.dataset.st = Y.st;
+  st.textContent = Y.st==="ok" ? (S.pj?`Bolsa salva${Y.hora?" · "+Y.hora.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):""}`:"Escolha seu personagem para salvar a bolsa e abrir em outros aparelhos.")
+    : (ST_TXT[Y.st] || (S.pj?"":"Escolha seu personagem para salvar a bolsa e abrir em outros aparelhos."));
+}
+function estado(st){ Y.st=st; if(st==="ok") Y.hora=new Date(); renderSync(); }
+
+async function api(caminho, opts){
+  const r = await fetch(SYNC_URL+caminho, Object.assign({ cache:"no-store", headers:{ "Content-Type":"application/json", "X-Senha":ler(LS.senha,"") } }, opts||{}));
+  let d = null; try{ d = await r.json(); }catch(e){}
+  if(r.status===401) estado("senha");
+  return { status:r.status, d };
+}
+function pedirSenha(){
+  const s = prompt("Senha da mesa (pergunte ao Mestre):", "");
+  if(s==null || !s.trim()) return false;
+  gravar(LS.senha, s.trim()); Y.carregado=false;
+  return true;
+}
+function adotar(rem){
+  S.inv = rem.inv.map(m=>Object.assign({},m));
+  gravar(LS.inv,S.inv); gravar(LS.sha,rem.sha); gravar(LS.pend,false);
+  if(S.sel.materiais && S.sel.materiais!=="novo" && !S.inv.some(m=>m.k===S.sel.materiais)) S.sel.materiais=null;
+}
+function desvincular(){
+  clearTimeout(Y.timer);
+  S.pj=""; S.ver=""; gravar(LS.pj,""); gravar(LS.sha,null); gravar(LS.pend,false);
+}
+
+/* lê as seis bolsas; a minha é conciliada com o que este aparelho tem */
+async function puxar(){
+  if(!syncOn()) return false;
+  if(!temSenha()){ estado("senha"); return false; }
+  if(Y.lendo) return false;
+  Y.lendo = true;
+  if(Y.st!=="ok" && Y.st!=="pendente") estado("carregando");
+  try{
+    const r = await api("/bolsas");
+    if(r.status===401) return false;
+    if(r.status!==200 || !r.d || !r.d.bolsas){ estado("erro"); return false; }
+    const antes = Y.carregado ? PJS.map(([id])=>Y.grupo[id].sha).join()+"|"+assinatura(S.inv) : null;
+    PJS.forEach(([id])=>{ const b = r.d.bolsas[id]||{}; Y.grupo[id] = { inv:limparInv(b.inv), sha:b.sha||null, atualizado:b.atualizado||null }; });
+    Y.carregado = true; Y.ultimaLeitura = Date.now();
+    Y.lendo = false;
+    if(S.pj) await conciliar(); else estado("ok");
+    /* só redesenha se algo mudou: a leitura periódica não deve atrapalhar quem está digitando */
+    if(antes!==PJS.map(([id])=>Y.grupo[id].sha).join()+"|"+assinatura(S.inv)) render();
+    return true;
+  }catch(e){ estado("offline"); return false; }
+  finally{ Y.lendo = false; }
+}
+async function conciliar(){
+  const rem = Y.grupo[S.pj], base = ler(LS.sha,null);
+  if(!pendente()){ if(rem.sha!==base || !mesmaBolsa(S.inv,rem.inv)) adotar(rem); estado("ok"); return; }
+  if(rem.sha===base){ await enviar(); return; }
+  if(mesmaBolsa(S.inv,rem.inv)){ adotar(rem); estado("ok"); return; }
+  /* a bolsa mudou em outro aparelho e este também tem alterações não salvas */
+  const nm = PJ_NOME[S.pj];
+  const nuvem = confirm(`A bolsa de ${nm} mudou em outro aparelho, e este aparelho tem alterações que ainda não foram salvas.\n\n`+
+    `OK: ficar com a bolsa salva (${totalDe(rem.inv)} materiais) e descartar as alterações deste aparelho.\n`+
+    `Cancelar: ficar com a bolsa deste aparelho (${totalDe(S.inv)} materiais); a versão salva antes continua no histórico.`);
+  if(nuvem){ adotar(rem); estado("ok"); }
+  else { gravar(LS.sha,rem.sha); await enviar(); }
+}
+
+function agendarEnvio(){
+  if(!syncOn() || !S.pj) return;
+  Y.rev++; gravar(LS.pend,true); estado("pendente");
+  clearTimeout(Y.timer); Y.timer = setTimeout(enviar,1200);
+}
+async function enviar(){
+  if(!syncOn() || !S.pj) return;
+  if(!temSenha()){ estado("senha"); return; }
+  if(!Y.carregado){ await puxar(); return; }        // primeiro lê, para nunca sobrescrever às cegas
+  if(Y.enviando){ Y.denovo=true; return; }
+  Y.enviando = true; estado("enviando");
+  const rev = Y.rev, pj = S.pj, inv = S.inv.map(m=>({ cat:m.cat, nome:m.nome, nd:m.nd, qtd:m.qtd, u:m.u||"" }));
+  let conflito = false;
+  try{
+    const r = await api("/bolsas/"+pj, { method:"PUT", body:JSON.stringify({ sha:ler(LS.sha,null), inv }) });
+    if(r.status===200 && r.d && r.d.sha){
+      if(pj===S.pj){ gravar(LS.sha,r.d.sha); if(rev===Y.rev) gravar(LS.pend,false); }
+      Y.grupo[pj] = { inv:limparInv(inv), sha:r.d.sha, atualizado:r.d.atualizado };
+      estado(pendente()?"pendente":"ok");
+    }
+    else if(r.status===409) conflito = true;
+    else if(r.status!==401) estado("erro");
+  }catch(e){ estado("offline"); }
+  Y.enviando = false;
+  if(conflito){ await puxar(); return; }
+  if(Y.denovo || (pendente() && rev!==Y.rev && Y.st!=="offline")){ Y.denovo=false; enviar(); }
+}
+
+async function escolherPj(id){
+  if(id===S.pj) return;
+  if(S.pj && pendente()){ aviso(`Espere a bolsa de ${PJ_NOME[S.pj]} ser salva antes de trocar de personagem.`); renderSync(); return; }
+  if(!id){
+    if(!confirm(`Desvincular este aparelho de ${PJ_NOME[S.pj]}? A bolsa continua salva e volta quando você escolher o personagem de novo.`)){ renderSync(); return; }
+    desvincular(); S.inv=[]; gravar(LS.inv,S.inv); S.sel.materiais=null; render(); return;
+  }
+  if(!temSenha() && !pedirSenha()){ renderSync(); return; }
+  if(!Y.carregado && !(await puxar())){ aviso("Não consegui ler as bolsas salvas. Confira a conexão e a senha da mesa."); renderSync(); return; }
+  const rem = Y.grupo[id], nm = PJ_NOME[id];
+  /* bolsa deste aparelho que ainda não pertence a ninguém: pode virar a bolsa do personagem */
+  const local = S.pj ? [] : S.inv;
+  let usarLocal = false;
+  if(local.length && !mesmaBolsa(local,rem.inv)){
+    if(!rem.sha){
+      if(!confirm(`Salvar a bolsa deste aparelho (${totalDe(local)} materiais) como a bolsa de ${nm}?`)){ renderSync(); return; }
+      usarLocal = true;
+    }else if(!confirm(`Já existe uma bolsa salva de ${nm} (${totalDe(rem.inv)} materiais).\n\nOK: usar a bolsa salva.\nCancelar: ver outra opção.`)){
+      if(!confirm(`Substituir a bolsa salva de ${nm} pela bolsa deste aparelho (${totalDe(local)} materiais)? A versão anterior continua no histórico.`)){ renderSync(); return; }
+      usarLocal = true;
+    }
+  }
+  S.pj = id; S.ver = ""; S.sel.materiais = null; gravar(LS.pj,id);
+  if(usarLocal){ gravar(LS.sha,rem.sha); Y.rev++; gravar(LS.pend,true); enviar(); }
+  else { adotar(rem); estado("ok"); }
+  aviso(`Este aparelho agora usa a bolsa de ${nm}.`);
+  render();
+}
+
+$("#pjSel").addEventListener("change",e=>{ escolherPj(e.target.value); });
+$("#syncSt").addEventListener("click",()=>{
+  if(Y.st==="senha" || !temSenha()){ if(!pedirSenha()) return; }
+  if(S.pj && pendente()) enviar(); else puxar();
+});
+/* ao voltar para a aba, ao reconectar e de tempos em tempos: salva o que falta ou busca o que mudou */
+function atualizar(){
+  if(!syncOn() || !temSenha() || document.hidden) return;
+  if(S.pj && pendente()) enviar();
+  else if(Date.now()-Y.ultimaLeitura > 15000) puxar();
+}
+document.addEventListener("visibilitychange",atualizar);
+window.addEventListener("online",atualizar);
+setInterval(atualizar,90000);
+
 render();
+if(syncOn()){
+  if(temSenha()) puxar();
+  else if(S.pj) estado("senha");
+}
 })();

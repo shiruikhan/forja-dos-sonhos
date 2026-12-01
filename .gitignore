@@ -6,3 +6,7 @@ desktop.ini
 *.tmp
 .vscode/
 .idea/
+
+# Cloudflare Worker (cache local do wrangler)
+.wrangler/
+.dev.vars
