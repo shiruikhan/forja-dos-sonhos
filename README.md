@@ -42,6 +42,7 @@ forja-dos-sonhos/
 ├── tools/
 │   ├── gerar-dados.js     gera data/*.js a partir dos .json e do Escudo do Mestre
 │   ├── testar-regras.js   confere js/forja.js contra os exemplos do documento
+│   ├── versionar.js       versões de cache (?v= e CACHE) pelo conteúdo dos arquivos
 │   └── simular-aventura.js estima o material que a aventura entrega
 └── docs/balanceamento-dragao-espiral-gelo.md   relatório do simulador
 ```
@@ -52,7 +53,12 @@ forja-dos-sonhos/
 3. **Outra aventura:** troque `aventura` em `liberadas.json` e aponte o gerador com `--aventura caminho.json`.
 4. **Balanceamento:** `node tools/simular-aventura.js [--jogadores 6] [--nivel 5] [--bonus 5] [--taxa 0.5]` regrava o relatório em `docs/`.
 5. **Conferir regras:** `node tools/testar-regras.js`.
-6. Se mudar arquivos do app, aumente a versão em `sw.js` (`CACHE`) e nos `?v=` do `index.html`.
+6. Se mudar arquivos do app, rode `node tools/versionar.js`: ele recalcula os `?v=` do `index.html` e do `sw.js` e o `CACHE` a partir do conteúdo dos arquivos (o `gerar-dados.js` já faz isso ao gravar). O deploy recusa versões desatualizadas.
+
+## Publicação
+O workflow `.github/workflows/pages.yml` publica no GitHub Pages **só os arquivos do app** (`index.html`, `sw.js`, `manifest.json`, `favicon.svg`, `css/`, `js/`, `data/itens.js`, `data/criaturas.js`, `img/`). As fontes do Mestre (`data/*.json`, `docs/`, `tools/`) não vão para o site, para não revelar criaturas e receitas ainda não liberadas. Em *Settings → Pages*, a fonte precisa ser **GitHub Actions**. Arquivo novo no app precisa entrar na lista do workflow e no `ASSETS` do `sw.js`.
+
+Atenção: com o repositório público, as fontes continuam legíveis no próprio GitHub (inclusive no histórico). Para escondê-las dos jogadores, o repositório precisa ser privado.
 
 ## Ainda não está no app
 - Itens de outras Ferramentas de Artesão.

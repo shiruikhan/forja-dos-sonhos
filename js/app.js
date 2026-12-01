@@ -19,7 +19,7 @@ const CAT_NOME = { comum:"Parte comum", rara:"Parte rara", regiao:"Material de r
 const CAT_ORDEM = ["rara","comum","regiao","concentrada","essencia"];
 const CAT_GRUPO = { rara:"Partes raras", comum:"Partes comuns", regiao:"Materiais de região", concentrada:"Essências Concentradas", essencia:"Essências Mágicas" };
 const ABAS = [["forja","Forja"],["materiais","Materiais"],["coleta","Coleta"],["oficina","Oficina"]];
-const TIPOS_CUSTOM = ["Fera","Monstruosidade","Gigante","Planta","Gosma","Dragão","Elemental","Ínfero","Aberração","Constructo","Humanoide","Morto-vivo"];
+const TIPOS_CUSTOM = ["Besta","Monstruosidade","Gigante","Enxame","Planta","Gosma","Feérico","Dragão","Elemental","Ínfero","Aberração","Constructo","Celestial","Humanoide","Morto-vivo"];
 const ND_OPCOES = [0,0.125,0.25,0.5,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30];
 const MQ = window.matchMedia("(max-width:820px)");
 
@@ -34,7 +34,7 @@ const S = {
   perfil: Object.assign(perfilVazio(), ler(LS.perfil,{})),
   inv: ler(LS.inv,[]), reg: ler(LS.reg,[]), rec: ler(LS.rec,[]), varSel:null,
   uso:{}, ajud:0,
-  col:{ res:"", c:0, r:0, aut:false, custom:{ nome:"", tipo:"Fera", nd:"1", tam:"0", comum:"", rara:"" } },
+  col:{ res:"", c:0, r:0, aut:false, custom:{ nome:"", tipo:"Besta", nd:"1", tam:"0", comum:"", rara:"" } },
   novo:{ cat:"regiao", nome:"", nd:"1", qtd:"1" }
 };
 if(!ABAS.some(a=>a[0]===S.aba)) S.aba="forja";

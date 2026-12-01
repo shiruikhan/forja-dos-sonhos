@@ -25,4 +25,16 @@ t("Concentração II com parte rara ND 3: 87 PO 5 PP e 1 dia",[F.calcular(pc({v:
 t("CD de fabricação das Concentrações (150, 350, 750 PO) = 12",[15000,35000,75000].map(F.cdFabricacao),[12,12,12]);
 t("Rapieira de Espinho de Mantícora: 6 PO 2 PP 5 PC e 2 dias",[F.calcular(it(25),[{cat:"rara",nd:3,qtd:1}],0).custoFinal,F.calcular(it(25),[{cat:"rara",nd:3,qtd:1}],0).tempoFinal],[625,2]);
 t("Moeda: 1875 PC",F.formatarMoeda(1875),"18 PO 7 PP 5 PC");
+t("Tamanho: Médio→0, Grande→1, Enorme→2, Minúsculo→0",["Morto-vivo Médio","Besta Grande","Dragão Enorme","Besta Minúscula"].map(F.tamanhoDe),[0,1,2,0]);
+t("Tamanho do enxame vem do enxame, não das criaturas dele",["Enxame Médio de Bestas Miúdas","Enxame Grande de Bestas Miúdas"].map(F.tamanhoDe),[0,1]);
+const FI={ferreiro:{coleta:["sobrevivencia"]},herbalismo:{coleta:["natureza"]},alquimista:{coleta:["natureza","arcana"]},joalheiro:{coleta:[]}};
+const rc=tp=>{const r=F.regraColeta(tp,FI);return [r.atributo,r.ferramentas.join("/"),!!r.essencia];};
+t("Coleta: Besta → SAB, ferramentas de sobrevivência",rc("Besta Grande"),["SAB","ferreiro",false]);
+t("Coleta: Enxame e Gigante → SAB",[rc("Enxame Médio de Bestas Miúdas")[0],rc("Gigante Enorme")[0]],["SAB","SAB"]);
+t("Coleta: Gosma e Feérico → Natureza",[rc("Gosma Grande"),rc("Feérico Pequeno")],[["INT","herbalismo/alquimista",false],["INT","herbalismo/alquimista",false]]);
+t("Coleta: Elemental e Celestial → Arcana",[rc("Elemental Médio")[1],rc("Celestial Médio")[1]],["alquimista","alquimista"]);
+t("Coleta: Humanoide e Morto-vivo → só essência, sem ferramenta",[rc("Humanoide Médio"),rc("Morto-vivo Médio")],[["INT","",true],["INT","",true]]);
+const esp={id:"espada",cat:"Armas corpo a corpo",info:"Cortante, Versátil"};
+t("Versão serve por baseIds",F.varianteServe({baseIds:["espada"]},esp),true);
+t("Versão serve por baseCat (+ trecho de info)",[F.varianteServe({baseCat:"Armas corpo a corpo"},esp),F.varianteServe({baseCat:"Armas corpo a corpo",baseInfo:"Versátil"},esp),F.varianteServe({baseCat:"Armas corpo a corpo",baseInfo:"Leve"},esp),F.varianteServe({baseCat:"Armaduras"},esp)],[true,true,false,false]);
 console.log(falhas?`\n${falhas} falha(s).`:"\nTudo certo."); process.exit(falhas?1:0);

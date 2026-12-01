@@ -1,11 +1,12 @@
-const CACHE = "forja-v12";
+const CACHE = "forja-50cd4d72";
 const ASSETS = [
-  "./", "./index.html", "./css/style.css?v=3", "./js/forja.js?v=3", "./js/app.js?v=6",
-  "./data/itens.js?v=9", "./data/criaturas.js?v=9", "./favicon.svg", "./manifest.json",
+  "./", "./index.html", "./css/style.css?v=243fb991", "./js/forja.js?v=39bc01a9", "./js/app.js?v=e48e2284",
+  "./data/itens.js?v=093e28f1", "./data/criaturas.js?v=0931f267", "./favicon.svg", "./manifest.json",
   "./img/icon-192.png", "./img/icon-512.png", "./img/icon-512-maskable.png", "./img/apple-touch-icon.png"
 ];
 self.addEventListener("install", e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
+  /* cache:"reload" ignora o cache HTTP do navegador: a versão nova nunca guarda um arquivo antigo */
+  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()));
 });
 self.addEventListener("activate", e=>{
   e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));

@@ -74,10 +74,12 @@ function calcular(item, usos, ajudantes){
 /* ---------- Coleta ---------- */
 const TAMANHOS = [["Miúd",0],["Minúsc",0],["Pequen",0],["Médi",0],["Grande",1],["Enorme",2],["Imens",2],["Colossal",2]];
 const TEMPO_COLETA = ["10 minutos","30 minutos","1 hora"];
+/* o primeiro tamanho que aparece no texto é o da criatura ("Enxame Grande de Bestas Miúdas" → Grande) */
 function tamanhoDe(tipo){
   const t=String(tipo||"");
-  for(const [pref,idx] of TAMANHOS) if(t.includes(pref)) return idx;
-  return 0;
+  let melhor=-1, idx=0;
+  for(const [pref,i] of TAMANHOS){ const p=t.indexOf(pref); if(p>=0 && (melhor<0 || p<melhor)){ melhor=p; idx=i; } }
+  return idx;
 }
 /* tipo da criatura -> { pericia, ferramentas, essencia } (PT-BR 2024 e termos da aventura) */
 /* grupos de coleta; as ferramentas de cada grupo vêm de ferramentasInfo[id].coleta (data/itens.json) */

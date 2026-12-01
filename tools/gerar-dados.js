@@ -5,7 +5,8 @@
      data/liberadas.json  criaturas que o grupo já enfrentou (evita spoiler no app dos jogadores)
      <aventura>.json      bestiário do Escudo do Mestre (nome, tipo, ND)
    Uso:  node tools/gerar-dados.js [--aventura "caminho/para/aventura.json"] [--conferir]
-   --conferir só valida e mostra o que mudaria, sem gravar. */
+   --conferir só valida e diz quais arquivos gerados mudariam, sem gravar.
+   Ao gravar, roda também tools/versionar.js (versões de cache do app). */
 "use strict";
 const fs = require("fs"), path = require("path");
 const F = require("../js/forja.js");
@@ -52,6 +53,11 @@ for(const it of itensSrc.itens){
   if(ids.has(it.id)) erros.push("item repetido: "+it.id); ids.add(it.id);
   if(!itensSrc.ferramentas[it.ferramenta]) erros.push(`item ${it.id}: ferramenta inválida`);
   if(!(it.custo>0)) erros.push(`item ${it.id}: custo inválido`);
+  if(it.exige){
+    if(it.exige.parte) erros.push(`item ${it.id}: exige.parte não é suportado em item (use uma receita aprimorada)`);
+    if(!["essencia","concentrada"].includes(it.exige.essencia)) erros.push(`item ${it.id}: essência "${it.exige.essencia}" inválida (essencia | concentrada)`);
+    if(it.exige.qtd!=null && !(Number.isInteger(it.exige.qtd) && it.exige.qtd>=1)) erros.push(`item ${it.id}: exige.qtd deve ser inteiro ≥ 1`);
+  }
 }
 /* variantes x itens: cada uma precisa servir a algum item, e a parte rara exigida deve combinar com a ferramenta de todos eles */
 const letrasParte = nome=>{ for(const p of Object.values(partes)) for(const x of (p.r||[])) if(x[0]===nome) return x[1]||""; return null; };
@@ -62,6 +68,9 @@ for(const v of (itensSrc.variantes||[])){
   if(v.baseCat && !v.nome.includes("{base}")) erros.push(`variante ${v.id}: usa baseCat mas o nome não tem {base}`);
   const bases = itensSrc.itens.filter(it=>F.varianteServe(v,it));
   if(!bases.length){ erros.push(`variante ${v.id}: nenhum item corresponde (confira baseIds/baseCat/baseInfo)`); continue; }
+  /* o app usa os requisitos da versão no lugar dos do item: um item com exige próprio não pode ter versões */
+  const comExige = bases.filter(b=>b.exige);
+  if(comExige.length) erros.push(`variante ${v.id}: serve a item com requisito próprio (${comExige.map(b=>b.id).join(", ")}); o requisito do item seria ignorado`);
   const u = v.exige&&v.exige.parte ? letrasParte(v.exige.parte) : null;
   if(u!=null) for(const f of new Set(bases.map(b=>b.ferramenta)))
     if(info[f]&&!u.includes(info[f].letra)) erros.push(`variante ${v.id}: parte "${v.exige.parte}" (${u||"sem letra"}) não combina com ${f} ("${info[f].letra}"), usado por ${bases.filter(b=>b.ferramenta===f).map(b=>b.id).join(", ")}`);
@@ -91,11 +100,15 @@ const cab = "/* GERADO por tools/gerar-dados.js — não edite à mão. Fonte: d
 const outItens = cab+"window.FERRAMENTAS = "+JSON.stringify(itensSrc.ferramentas)+";\nwindow.FERR_INFO = "+JSON.stringify(info)+";\nwindow.ITENS = "+JSON.stringify(itensSrc.itens)+";\nwindow.VARIANTES = "+JSON.stringify(variantesApp)+";\n";
 const outCri = cab+"window.AVENTURA = "+JSON.stringify({id:aventura.id,titulo:aventura.titulo})+";\nwindow.CRIATURAS = "+JSON.stringify(criaturas)+";\n";
 if(soConferir){
+  const lerOu = p=>{ try{ return fs.readFileSync(p,"utf8"); }catch(e){ return null; } };
+  const mudam = [["data/itens.js",outItens],["data/criaturas.js",outCri]].filter(([p,txt])=>lerOu(path.join(raiz,p))!==txt).map(([p])=>p);
   console.log(`OK (sem gravar): ${itensSrc.itens.length} itens, ${variantesApp.length} de ${(itensSrc.variantes||[]).length} versões especiais, ${criaturas.length} criaturas liberadas de ${Object.keys(bestiario).length} no bestiário.`);
+  console.log(mudam.length ? `Mudariam: ${mudam.join(", ")} (rode sem --conferir para gravar).` : "Nada mudaria: data/*.js já estão atualizados.");
 } else {
   fs.writeFileSync(path.join(raiz,"data/itens.js"), outItens);
   fs.writeFileSync(path.join(raiz,"data/criaturas.js"), outCri);
   console.log(`Gerado: ${itensSrc.itens.length} itens, ${variantesApp.length} de ${(itensSrc.variantes||[]).length} versões especiais, ${criaturas.length} criaturas liberadas (${aventura.titulo}).`);
+  require("./versionar.js").versionar();
 }
 /* aviso: criaturas do bestiário sem entrada em partes.json */
 const sem = Object.keys(bestiario).filter(k=>!partes[k]);
