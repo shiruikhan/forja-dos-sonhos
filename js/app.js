@@ -599,7 +599,7 @@ const mesmaBolsa = (a,b)=>assinatura(a)===assinatura(b);
 const ST_TXT = {
   carregando:"Sincronizando…", enviando:"Salvando a bolsa…", pendente:"Alterações a salvar…",
   offline:"Sem conexão: as alterações ficam aqui e são salvas quando a conexão voltar.",
-  senha:"Toque para informar a senha da mesa.", erro:"Erro ao sincronizar. Toque para tentar de novo."
+  senha:"Informe a senha da mesa (pergunte ao Mestre).", erro:"Erro ao sincronizar. Toque para tentar de novo."
 };
 function renderSync(){
   const g = $("#gPj"); if(!g) return;
@@ -610,20 +610,35 @@ function renderSync(){
   st.dataset.st = Y.st;
   st.textContent = Y.st==="ok" ? (S.pj?`Bolsa salva${Y.hora?" · "+Y.hora.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):""}`:"Escolha seu personagem para salvar a bolsa e abrir em outros aparelhos.")
     : (ST_TXT[Y.st] || (S.pj?"":"Escolha seu personagem para salvar a bolsa e abrir em outros aparelhos."));
+  /* campo de senha na própria página (prompt() não funciona em todo lugar, como apps instalados) */
+  const box = $("#senhaBox"), mostrar = Y.pedindo || Y.st==="senha";
+  box.hidden = !mostrar;
+  $("#senhaMsg").textContent = Y.senhaMsg || "";
 }
 function estado(st){ Y.st=st; if(st==="ok") Y.hora=new Date(); renderSync(); }
 
 async function api(caminho, opts){
-  const r = await fetch(SYNC_URL+caminho, Object.assign({ cache:"no-store", headers:{ "Content-Type":"application/json", "X-Senha":ler(LS.senha,"") } }, opts||{}));
+  /* a senha vai codificada: cabeçalho HTTP não aceita acentos de forma confiável */
+  const senha = encodeURIComponent(String(ler(LS.senha,"")).normalize("NFC"));
+  const r = await fetch(SYNC_URL+caminho, Object.assign({ cache:"no-store", headers:{ "Content-Type":"application/json", "X-Senha":senha } }, opts||{}));
   let d = null; try{ d = await r.json(); }catch(e){}
-  if(r.status===401) estado("senha");
+  if(r.status===401){ Y.senhaMsg = "Senha incorreta. Confira com o Mestre e tente de novo."; estado("senha"); }
   return { status:r.status, d };
 }
 function pedirSenha(){
-  const s = prompt("Senha da mesa (pergunte ao Mestre):", "");
-  if(s==null || !s.trim()) return false;
-  gravar(LS.senha, s.trim()); Y.carregado=false;
-  return true;
+  Y.pedindo = true; renderSync();
+  const inp = $("#senhaIn"); if(inp) inp.focus();
+}
+async function enviarSenha(e){
+  e.preventDefault();
+  const inp = $("#senhaIn"), val = inp.value.trim();
+  if(!val){ inp.focus(); return; }
+  gravar(LS.senha, val); Y.carregado = false; Y.senhaMsg = "";
+  const ok = await puxar();
+  if(!ok){ if(Y.st==="senha"){ inp.select(); inp.focus(); } return; }
+  inp.value = ""; Y.pedindo = false; renderSync();
+  if(Y.pjDesejado){ const id = Y.pjDesejado; Y.pjDesejado = null; escolherPj(id); }
+  else if(S.pj && pendente()) enviar();
 }
 function adotar(rem){
   S.inv = rem.inv.map(m=>Object.assign({},m));
@@ -706,8 +721,13 @@ async function escolherPj(id){
     if(!confirm(`Desvincular este aparelho de ${PJ_NOME[S.pj]}? A bolsa continua salva e volta quando você escolher o personagem de novo.`)){ renderSync(); return; }
     desvincular(); S.inv=[]; gravar(LS.inv,S.inv); S.sel.materiais=null; render(); return;
   }
-  if(!temSenha() && !pedirSenha()){ renderSync(); return; }
-  if(!Y.carregado && !(await puxar())){ aviso("Não consegui ler as bolsas salvas. Confira a conexão e a senha da mesa."); renderSync(); return; }
+  /* sem senha (ou senha recusada): guarda a escolha e continua depois que a senha for aceita */
+  if(!temSenha()){ Y.pjDesejado = id; pedirSenha(); return; }
+  if(!Y.carregado){
+    Y.pjDesejado = id;
+    if(!(await puxar())){ if(Y.st!=="senha") aviso("Não consegui ler as bolsas salvas. Confira a conexão."); renderSync(); return; }
+    Y.pjDesejado = null;
+  }
   const rem = Y.grupo[id], nm = PJ_NOME[id];
   /* bolsa deste aparelho que ainda não pertence a ninguém: pode virar a bolsa do personagem */
   const local = S.pj ? [] : S.inv;
@@ -730,9 +750,10 @@ async function escolherPj(id){
 
 $("#pjSel").addEventListener("change",e=>{ escolherPj(e.target.value); });
 $("#syncSt").addEventListener("click",()=>{
-  if(Y.st==="senha" || !temSenha()){ if(!pedirSenha()) return; }
+  if(Y.st==="senha" || !temSenha()){ pedirSenha(); return; }
   if(S.pj && pendente()) enviar(); else puxar();
 });
+$("#senhaBox").addEventListener("submit",enviarSenha);
 /* ao voltar para a aba, ao reconectar e de tempos em tempos: salva o que falta ou busca o que mudou */
 function atualizar(){
   if(!syncOn() || !temSenha() || document.hidden) return;

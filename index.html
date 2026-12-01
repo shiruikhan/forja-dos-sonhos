@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=a78d935a">
+<link rel="stylesheet" href="css/style.css?v=2bc17c8f">
 </head>
 <body>
 <div class="app">
@@ -36,6 +36,11 @@
     <h2 class="rail-h" id="hPj">Personagem</h2>
     <select id="pjSel" class="pj-sel" aria-labelledby="hPj"></select>
     <button type="button" id="syncSt" class="sync-st" data-st=""></button>
+    <form id="senhaBox" class="senha-box" hidden>
+      <input type="password" id="senhaIn" placeholder="Senha da mesa" autocomplete="current-password" aria-label="Senha da mesa">
+      <button type="submit">Entrar</button>
+      <p id="senhaMsg" class="senha-msg" aria-live="polite"></p>
+    </form>
   </div>
 
   <div class="rail-group" id="gFerr">
@@ -81,7 +86,7 @@
 <script src="data/itens.js?v=480a35d6"></script>
 <script src="data/criaturas.js?v=12c44d0f"></script>
 <script src="js/forja.js?v=39bc01a9"></script>
-<script src="js/app.js?v=5c587546"></script>
+<script src="js/app.js?v=34737796"></script>
 <script>
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));

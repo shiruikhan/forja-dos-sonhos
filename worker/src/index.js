@@ -20,11 +20,16 @@ function corsDe(req, env){
     "Access-Control-Allow-Headers":"Content-Type, X-Senha", "Access-Control-Max-Age":"86400", "Vary":"Origin" };
 }
 
+/* a página manda a senha com encodeURIComponent (cabeçalho HTTP não carrega acentos com segurança) */
+const normSenha = s=>String(s||"").trim().normalize("NFC");
 async function senhaOk(req, env){
-  const dada = req.headers.get("X-Senha") || "";
-  if(!env.SENHA_MESA || !dada) return false;
+  let dada = req.headers.get("X-Senha") || "";
+  try{ dada = decodeURIComponent(dada); }catch(e){}
+  dada = normSenha(dada);
+  const certa = normSenha(env.SENHA_MESA);
+  if(!certa || !dada) return false;
   const enc = new TextEncoder();
-  const [a,b] = await Promise.all([dada, env.SENHA_MESA].map(s=>crypto.subtle.digest("SHA-256", enc.encode(s))));
+  const [a,b] = await Promise.all([dada, certa].map(s=>crypto.subtle.digest("SHA-256", enc.encode(s))));
   return crypto.subtle.timingSafeEqual(a,b);
 }
 

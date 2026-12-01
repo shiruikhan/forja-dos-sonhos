@@ -1,6 +1,6 @@
-const CACHE = "forja-f03d6139";
+const CACHE = "forja-967ed64f";
 const ASSETS = [
-  "./", "./index.html", "./css/style.css?v=a78d935a", "./js/forja.js?v=39bc01a9", "./js/app.js?v=5c587546",
+  "./", "./index.html", "./css/style.css?v=2bc17c8f", "./js/forja.js?v=39bc01a9", "./js/app.js?v=34737796",
   "./data/itens.js?v=480a35d6", "./data/criaturas.js?v=12c44d0f", "./favicon.svg", "./manifest.json",
   "./img/icon-192.png", "./img/icon-512.png", "./img/icon-512-maskable.png", "./img/apple-touch-icon.png"
 ];
