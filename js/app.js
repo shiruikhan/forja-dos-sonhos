@@ -313,17 +313,29 @@ function detalheForja(){
 }
 
 /* ---------- detalhe: Materiais ---------- */
+/* sugestões do campo Nome conforme o tipo: partes das criaturas liberadas (com o ND de origem),
+   as Essências e o que já passou pela bolsa com esse tipo */
+function sugestoesNovo(cat){
+  const out = new Map();
+  if(cat==="comum"||cat==="rara")
+    CRIATURAS.forEach(c=>(c[cat]||[]).forEach(p=>{ if(!out.has(p[0])) out.set(p[0],{nome:p[0],nd:c.nd,rot:`${c.nome} · ND ${F.rotuloND(c.nd)}`}); }));
+  if(cat==="essencia") out.set("Essência Mágica",{nome:"Essência Mágica",nd:null,rot:""});
+  if(cat==="concentrada") out.set("Essência Concentrada",{nome:"Essência Concentrada",nd:null,rot:""});
+  S.inv.filter(m=>m.cat===cat&&!out.has(m.nome)).forEach(m=>out.set(m.nome,{nome:m.nome,nd:m.nd,rot:"Já esteve na bolsa"}));
+  return [...out.values()].sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+}
+const PH_NOVO = { comum:"Ex.: Carapaça de Ankheg", rara:"Ex.: Glândula de Ácido de Ankheg", regiao:"Ex.: Minério de ferro", essencia:"Essência Mágica", concentrada:"Essência Concentrada" };
 function detalheMateriais(){
   if(S.sel.materiais==="novo"){
     const n=S.novo, comNd = n.cat==="comum"||n.cat==="rara"||n.cat==="essencia"||n.cat==="concentrada";
-    const sugestoes = [...new Set(CRIATURAS.flatMap(c=>[...c.comum,...c.rara].map(p=>p[0])))];
+    const sugestoes = sugestoesNovo(n.cat);
     return `<article class="detail"><div class="detail-bar"><button type="button" data-act="voltar">← Voltar</button></div>
       <div class="eyebrow">Bolsa de materiais</div><h2>Adicionar material</h2>
       <p class="info">Use para o que o Mestre entregou ou o que você encontrou fora de uma coleta.</p>
       <div class="campos">
         <label>Tipo<select data-in="novo.cat">${CAT_ORDEM.map(c=>`<option value="${c}" ${n.cat===c?"selected":""}>${CAT_NOME[c]}</option>`).join("")}</select></label>
         <label>Quantidade<input type="number" min="1" max="99" value="${esc(n.qtd)}" data-in="novo.qtd" id="in-novo-qtd"></label>
-        <label class="larga">Nome<input type="text" list="sug" value="${esc(n.nome)}" data-in="novo.nome" id="in-novo-nome" placeholder="Ex.: Couro de Mantícora, Minério de ferro"><datalist id="sug">${sugestoes.map(s=>`<option value="${esc(s)}">`).join("")}</datalist></label>
+        <label class="larga">Nome<input type="text" ${sugestoes.length?`list="sug"`:""} autocomplete="off" value="${esc(n.nome)}" data-in="novo.nome" id="in-novo-nome" placeholder="${esc(PH_NOVO[n.cat]||"")}">${sugestoes.length?`<datalist id="sug">${sugestoes.map(s=>`<option value="${esc(s.nome)}"${s.rot?` label="${esc(s.rot)}"`:""}></option>`).join("")}</datalist>`:""}</label>
         ${comNd?`<label>ND da criatura de origem<select data-in="novo.nd">${ND_OPCOES.map(v=>`<option value="${v}" ${String(v)===String(n.nd)?"selected":""}>${F.rotuloND(v)}</option>`).join("")}</select></label>`:""}
       </div>
       <div class="acoes"><button type="button" class="detailbtn pri" data-act="add-material" ${n.nome.trim()?"":"disabled"}>Adicionar à bolsa</button></div></article>`;
@@ -403,7 +415,7 @@ function detalheColeta(){
     ${faltaFerr?`<div class="aviso">Para coletar desta criatura você precisa de ${c.ferramentas.map(f=>esc(FERR[f])).join(" ou ")}. Marque o kit em "Minhas ferramentas".</div>`:""}
     ${c.essencia&&!c.comum.length?`<div class="aviso neutro">Criaturas deste tipo não deixam partes. Podem deixar Essência Mágica.</div>`:""}
     <h3>Resultado do teste</h3>
-    <div class="campos"><label>d20 + seu bônus (total)<input type="number" inputmode="numeric" id="in-res" value="${esc(S.col.res)}" data-in="col.res" placeholder="Ex.: 17"></label></div>
+    <div class="campos"><label>d20 + seu bônus (total)<input type="text" inputmode="numeric" pattern="-?[0-9]*" maxlength="3" autocomplete="off" id="in-res" value="${esc(S.col.res)}" data-in="col.res" placeholder="Ex.: 17"></label></div>
     ${ver?`<div class="veredito ${ver}">${ver==="falha"?"Falha":ver==="sucesso"?"Sucesso":"Sucesso por 5 ou mais"}</div><p class="nota">${veredTxt}</p>`:`<p class="nota">CD ${cd}. Sucesso por 5 ou mais (${cd+5}+) rende também uma parte rara.</p>`}
     ${opcoesC}${opcoesR}${aut}${ver==="excelente"?semRara:""}
     ${rend.length?`<h3>Você obtém</h3>${rend.map(m=>`<div class="mat-row"><span class="dot ${m.cat}"></span><div class="nome"><b>${esc(m.nome)}</b><span class="sub">${esc(descMaterial(m))}</span></div></div>`).join("")}`:""}
@@ -485,7 +497,7 @@ function setIn(path,val){
   if(a==="ver"){ S.ver = val===S.pj ? "" : val; S.sel.materiais=null; }
   else if(a==="novo") S.novo[b]=val;
   else if(a==="custom"){ S.col.custom[b]=val; S.col.c=0; S.col.r=0; }
-  else if(a==="col") S.col[b]= b==="c"||b==="r" ? (+val) : b==="aut" ? !!val : val;
+  else if(a==="col") S.col[b]= b==="c"||b==="r" ? (+val) : b==="aut" ? !!val : b==="res" ? String(val).replace(/[^0-9-]/g,"") : val;
 }
 
 document.addEventListener("click",e=>{
@@ -528,7 +540,14 @@ document.addEventListener("click",e=>{
 document.addEventListener("input",e=>{
   const el = e.target.closest("[data-in]"); if(!el || el.tagName==="SELECT" || el.type==="radio" || el.type==="checkbox") return;
   setIn(el.dataset.in, el.value);
-  if(el.dataset.in==="novo.nome"||el.dataset.in==="novo.qtd"){ const b=$("[data-act=add-material]"); if(b) b.disabled=!S.novo.nome.trim(); }
+  if(el.dataset.in==="novo.nome"||el.dataset.in==="novo.qtd"){
+    const b=$("[data-act=add-material]"); if(b) b.disabled=!S.novo.nome.trim();
+    if(el.dataset.in==="novo.nome"){   // escolheu uma parte conhecida: já traz o ND da criatura de origem
+      const s=sugestoesNovo(S.novo.cat).find(x=>x.nome===S.novo.nome.trim());
+      const sel=$("[data-in='novo.nd']");
+      if(s&&s.nd!=null&&sel){ S.novo.nd=String(s.nd); sel.value=String(s.nd); }
+    }
+  }
   else renderDetalhe();
 });
 document.addEventListener("change",e=>{
