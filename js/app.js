@@ -277,7 +277,9 @@ function detalheForja(){
   const mats = S.inv.filter(elegivel);
   let aviso = "";
   const cd = F.cdFabricacao(it.custo), vs = variantesDe(it), va = varAtual(it), rq = requisitos(it,va), bloqueia = nivel<1||!rq.ok;
-  const arte = (va&&va.img)||it.img||"", temArte = !!(it.img||vs.some(v=>v.img));
+  /* imagem de material (parte-*.png) nunca ilustra o item: o cabeçalho mostra o item (adaga é adaga, mesmo na versão de Mantícora) */
+  const imgItem = v=>v&&v.img&&!/\/parte-/.test(v.img)?v.img:"";
+  const arte = imgItem(va)||it.img||"", temArte = !!(it.img||vs.some(imgItem));
   if(nivel===0) aviso = `<div class="aviso">Você marcou que não tem ${esc(FERR[it.ferramenta])}. Para fabricar é preciso ter a ferramenta. Os números abaixo servem para planejar.</div>`;
   else if(nivel===1) aviso = `<div class="aviso">Sem proficiência você fabrica, mas no fim do trabalho faz <b>um teste de ${HAB_FERR[it.ferramenta]} com desvantagem</b> (sem bônus de proficiência) contra <b>CD ${cd}</b>. Se falhar, o tempo e a matéria-prima em dinheiro se perdem, mas as partes de criatura voltam para a bolsa.</div>`;
   const emUso = usos.reduce((s,u)=>s+u.qtd,0);
