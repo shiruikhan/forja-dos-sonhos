@@ -1485,7 +1485,8 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Os ataques com ela contam como mágicos para vencer resistência e imunidade a dano de ataques não mágicos. Sem bônus de ataque ou dano."
+   "efeito": "Os ataques com ela contam como mágicos para vencer resistência e imunidade a dano de ataques não mágicos. Sem bônus de ataque ou dano.",
+   "img": "img/itens/parte-essencia-concentrada.png"
   },
   {
    "id": "armadura-ungida",
@@ -1496,7 +1497,8 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao sofrer dano de uma magia, quem a veste reduz esse dano em 1d6."
+   "efeito": "Uma vez por Descanso Longo, ao sofrer dano de uma magia, quem a veste reduz esse dano em 1d6.",
+   "img": "img/itens/parte-essencia-concentrada.png"
   },
   {
    "id": "acido-ankheg",
@@ -1703,7 +1705,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Curto, ao causar dano com um truque, some 1d4 a uma das jogadas de dano. Com uma Ação Bônus, emite meia-luz em 3 m até você apagá-lo."
+   "efeito": "Uma vez por Descanso Curto, ao causar dano com um truque, some 1d4 a uma das jogadas de dano. Com uma Ação Bônus, emite meia-luz em 3 m até você apagá-lo.",
+   "img": "img/itens/parte-essencia.png"
   },
   {
    "id": "foco-ungido",
@@ -1720,7 +1723,8 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao conjurar uma magia, você pode somar 1d4 a uma jogada de ataque dela ou subtrair 1d4 da salvaguarda de um alvo contra ela."
+   "efeito": "Uma vez por Descanso Longo, ao conjurar uma magia, você pode somar 1d4 a uma jogada de ataque dela ou subtrair 1d4 da salvaguarda de um alvo contra ela.",
+   "img": "img/itens/parte-essencia-concentrada.png"
   },
   {
    "id": "simbolo-ungido",
@@ -1735,7 +1739,8 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao conjurar uma magia que restaura pontos de vida, um alvo dela recupera pontos de vida extras iguais ao seu bônus de proficiência."
+   "efeito": "Uma vez por Descanso Longo, ao conjurar uma magia que restaura pontos de vida, um alvo dela recupera pontos de vida extras iguais ao seu bônus de proficiência.",
+   "img": "img/itens/parte-essencia-concentrada.png"
   },
   {
    "id": "cantil-essencia",
@@ -1790,7 +1795,8 @@
     "essencia": "essencia",
     "qtd": 2
    },
-   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda contra a condição Amedrontado, quem o carrega pode jogar de novo e usar o novo resultado."
+   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda contra a condição Amedrontado, quem o carrega pode jogar de novo e usar o novo resultado.",
+   "img": "img/itens/parte-essencia.png"
   },
   {
    "id": "tocha-eterna",
@@ -1875,7 +1881,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Com uma Ação Bônus, a joia emite Luz Plena em 3 m e Meia-luz por mais 3 m, ou se apaga. A luz não esquenta nem derrete neve."
+   "efeito": "Com uma Ação Bônus, a joia emite Luz Plena em 3 m e Meia-luz por mais 3 m, ou se apaga. A luz não esquenta nem derrete neve.",
+   "img": "img/itens/parte-essencia.png"
   },
   {
    "id": "brincos-sussurrantes",
@@ -1903,7 +1910,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao jogar Iniciativa, some 1d4 ao resultado. Quem o usa não fica Surpreso enquanto estiver acordado."
+   "efeito": "Uma vez por Descanso Longo, ao jogar Iniciativa, some 1d4 ao resultado. Quem o usa não fica Surpreso enquanto estiver acordado.",
+   "img": "img/itens/parte-essencia.png"
   },
   {
    "id": "joia-passo-firme",
@@ -1918,7 +1926,8 @@
     "essencia": "essencia",
     "qtd": 2
    },
-   "efeito": "Neve funda e gelo não contam como Terreno Difícil para quem a usa, e ele tem Vantagem nos testes e salvaguardas para não cair Derrubado em superfícies escorregadias."
+   "efeito": "Neve funda e gelo não contam como Terreno Difícil para quem a usa, e ele tem Vantagem nos testes e salvaguardas para não cair Derrubado em superfícies escorregadias.",
+   "img": "img/itens/parte-essencia.png"
   },
   {
    "id": "joia-ungida",
@@ -1934,7 +1943,8 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda, quem a usa some 1d4 ao resultado, podendo transformar a falha em sucesso."
+   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda, quem a usa some 1d4 ao resultado, podendo transformar a falha em sucesso.",
+   "img": "img/itens/parte-essencia-concentrada.png"
   },
   {
    "id": "tiara-mente-clara",

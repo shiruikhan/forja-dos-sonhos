@@ -106,7 +106,9 @@ criaturas.sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
 
 if(erros.length){ console.error("ERROS:\n - "+erros.join("\n - ")); process.exit(1); }
 const cab = "/* GERADO por tools/gerar-dados.js — não edite à mão. Fonte: data/*.json */\n";
-const outItens = cab+"window.FERRAMENTAS = "+JSON.stringify(itensSrc.ferramentas)+";\nwindow.FERR_INFO = "+JSON.stringify(info)+";\nwindow.ITENS = "+JSON.stringify(itensSrc.itens)+";\nwindow.VARIANTES = "+JSON.stringify(variantesApp)+";\n";
+/* imagem do item base (opcional): img/itens/base/<id>.png */
+const itensApp = itensSrc.itens.map(it=>fs.existsSync(path.join(raiz,"img/itens/base",it.id+".png")) ? {...it, img:`img/itens/base/${it.id}.png`} : it);
+const outItens = cab+"window.FERRAMENTAS = "+JSON.stringify(itensSrc.ferramentas)+";\nwindow.FERR_INFO = "+JSON.stringify(info)+";\nwindow.ITENS = "+JSON.stringify(itensApp)+";\nwindow.VARIANTES = "+JSON.stringify(variantesApp)+";\n";
 const outCri = cab+"window.AVENTURA = "+JSON.stringify({id:aventura.id,titulo:aventura.titulo})+";\nwindow.CRIATURAS = "+JSON.stringify(criaturas)+";\n";
 if(soConferir){
   const lerOu = p=>{ try{ return fs.readFileSync(p,"utf8"); }catch(e){ return null; } };

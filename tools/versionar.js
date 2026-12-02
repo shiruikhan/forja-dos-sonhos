@@ -16,7 +16,9 @@ const ESTATICOS = ["favicon.svg", "manifest.json", "img/icon-192.png", "img/icon
    a lista IMGS_ITENS do sw.js é reescrita aqui */
 const IMGS_ITENS = (()=>{ try{
   const usadas = fs.readFileSync(path.join(raiz,"data/itens.js"),"utf8");
-  return fs.readdirSync(path.join(raiz,"img/itens")).filter(f=>/\.png$/i.test(f)).sort().map(f=>"img/itens/"+f).filter(p=>usadas.includes(`"${p}"`));
+  return ["img/itens","img/itens/base"].flatMap(d=>{
+    try{ return fs.readdirSync(path.join(raiz,d)).filter(f=>/\.png$/i.test(f)).sort().map(f=>d+"/"+f); }catch(e){ return []; }
+  }).filter(p=>usadas.includes(`"${p}"`));
 }catch(e){ return []; } })();
 
 const ler = p=>fs.readFileSync(path.join(raiz,p));
