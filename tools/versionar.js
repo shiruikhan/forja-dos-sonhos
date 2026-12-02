@@ -17,7 +17,7 @@ const ESTATICOS = ["favicon.svg", "manifest.json", "img/icon-192.png", "img/icon
 const IMGS_ITENS = (()=>{ try{
   const usadas = fs.readFileSync(path.join(raiz,"data/itens.js"),"utf8");
   return ["img/itens","img/itens/base","img/itens/var"].flatMap(d=>{
-    try{ return fs.readdirSync(path.join(raiz,d)).filter(f=>/\.png$/i.test(f)).sort().map(f=>d+"/"+f); }catch(e){ return []; }
+    try{ return fs.readdirSync(path.join(raiz,d)).filter(f=>/\.(png|webp)$/i.test(f)).sort().map(f=>d+"/"+f); }catch(e){ return []; }
   }).filter(p=>usadas.includes(`"${p}"`));
 }catch(e){ return []; } })();
 
