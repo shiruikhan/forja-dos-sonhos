@@ -1,8 +1,8 @@
-const CACHE = "forja-0741afb9";
-const IMGS_ITENS = ["./img/itens/acido-ankheg.png", "./img/itens/antitoxina-acida.png", "./img/itens/antitoxina-duradoura.png", "./img/itens/arma-matriarca.png", "./img/itens/armadura-asa-manticora.png", "./img/itens/armadura-nucleo-ar.png", "./img/itens/arpeu-mimico.png", "./img/itens/cura-divisivel.png", "./img/itens/cura-sanguinea.png", "./img/itens/espinho-manticora.png", "./img/itens/estrepes-mimico.png", "./img/itens/foco-espinho-manticora.png", "./img/itens/foco-vento-contido.png", "./img/itens/joia-espinho-manticora.png", "./img/itens/joia-vento-contido.png", "./img/itens/kit-stirge.png", "./img/itens/mandibula-ankheg.png", "./img/itens/municao-espinho-manticora.png", "./img/itens/oleo-gosma.png", "./img/itens/roupas-vento-contido.png", "./img/itens/tenda-asa-manticora.png", "./img/itens/veneno-entorpecente.png", "./img/itens/veneno-matriarca.png"];   /* GERADO por tools/versionar.js a partir de img/itens */
+const CACHE = "forja-e91b6b35";
+const IMGS_ITENS = ["./img/itens/acido-ankheg.png", "./img/itens/antitoxina-acida.png", "./img/itens/antitoxina-duradoura.png", "./img/itens/armadura-asa-manticora.png", "./img/itens/arpeu-mimico.png", "./img/itens/cura-divisivel.png", "./img/itens/cura-sanguinea.png", "./img/itens/estrepes-mimico.png", "./img/itens/kit-stirge.png", "./img/itens/oleo-gosma.png", "./img/itens/parte-espinho-manticora.png", "./img/itens/parte-glandula-matriarca.png", "./img/itens/parte-mandibulas-ankheg.png", "./img/itens/parte-nucleo-ar.png", "./img/itens/roupas-vento-contido.png", "./img/itens/tenda-asa-manticora.png", "./img/itens/veneno-entorpecente.png", "./img/itens/veneno-matriarca.png"];   /* GERADO por tools/versionar.js a partir de img/itens */
 const ASSETS = [...IMGS_ITENS,
   "./", "./index.html", "./css/style.css?v=2aa42dc2", "./js/forja.js?v=39bc01a9", "./js/app.js?v=c9cefe49",
-  "./data/itens.js?v=c5a04398", "./data/criaturas.js?v=12c44d0f", "./favicon.svg", "./manifest.json",
+  "./data/itens.js?v=37c83d4a", "./data/criaturas.js?v=12c44d0f", "./favicon.svg", "./manifest.json",
   "./img/icon-192.png", "./img/icon-512.png", "./img/icon-512-maskable.png", "./img/apple-touch-icon.png"
 ];
 self.addEventListener("install", e=>{

@@ -31,12 +31,19 @@ for(const v of (itensSrc.variantes||[])){
   if(!v.baseIds && !v.baseCat) erros.push(`variante ${v.id}: sem baseIds nem baseCat`);
   if(v.exige&&v.exige.parte&&!Object.values(partes).some(p=>(p.r||[]).some(x=>x[0]===v.exige.parte)))
     erros.push(`variante ${v.id}: parte rara "${v.exige.parte}" não existe em partes.json`);
+  if(v.img && !fs.existsSync(path.join(raiz,v.img))) erros.push(`variante ${v.id}: imagem "${v.img}" não existe`);
 }
 /* receitas cuja parte rara vem de criatura ainda não liberada ficam fora do app (evita spoiler) */
 const raraLiberada = nome=>lib.liberadas.some(id=>partes[id]&&(partes[id].r||[]).some(x=>x[0]===nome));
 const variantesApp = (itensSrc.variantes||[]).filter(v=>!(v.exige&&v.exige.parte)||raraLiberada(v.exige.parte))
-  /* imagem opcional: img/itens/<id>.png (fica no cache offline via tools/versionar.js) */
-  .map(v=>fs.existsSync(path.join(raiz,"img/itens",v.id+".png")) ? {...v, img:`img/itens/${v.id}.png`} : v);
+  /* imagem opcional (fica no cache offline via tools/versionar.js):
+       "img" em data/itens.json  -> imagem compartilhada, usada por receitas que valem para vários tipos de item
+                                    (mostra o material, ex. img/itens/parte-nucleo-ar.png, e não um item específico)
+       senão img/itens/<id>.png   -> imagem própria, para receita de um item só */
+  .map(v=>{
+    if(v.img) return v;
+    return fs.existsSync(path.join(raiz,"img/itens",v.id+".png")) ? {...v, img:`img/itens/${v.id}.png`} : v;
+  });
 /* ferramentas: cada uma precisa de letra única (usada em partes.json) e atributo */
 const info = itensSrc.ferramentasInfo||{}; const letrasUsadas = new Set(["x"]);
 for(const id of Object.keys(itensSrc.ferramentas)){
