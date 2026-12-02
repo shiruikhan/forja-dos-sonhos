@@ -200,7 +200,7 @@ function listaMateriais(){
   CAT_ORDEM.forEach(cat=>{
     const arr = vis.filter(m=>m.cat===cat); if(!arr.length) return;
     h += `<div class="grp"><div class="grp-head"><span>${CAT_GRUPO[cat]}</span><span class="n">${arr.reduce((s,m)=>s+m.qtd,0)}</span></div>`+
-      arr.map(m=>`<div class="row ${S.sel.materiais===m.k?"sel":""}" data-act="sel" tabindex="0" role="button" data-id="${esc(m.k)}"><span class="dot ${esc(m.cat)}"></span><div class="main"><span class="nm">${esc(m.nome)}</span><span class="meta">${esc(m.donos?m.donos.map(d=>`${d[0]} ${d[1]}`).join(" · "):descMaterial(m))}</span></div><span class="qtd">${esc(m.qtd)}</span></div>`).join("")+`</div>`;
+      arr.map(m=>`<div class="row ${S.sel.materiais===m.k?"sel":""}" data-act="sel" tabindex="0" role="button" data-id="${esc(m.k)}">${marca(m)}<div class="main"><span class="nm">${esc(m.nome)}</span><span class="meta">${esc(m.donos?m.donos.map(d=>`${d[0]} ${d[1]}`).join(" · "):descMaterial(m))}</span></div><span class="qtd">${esc(m.qtd)}</span></div>`).join("")+`</div>`;
   });
   return h;
 }
@@ -228,6 +228,18 @@ function renderLista(){
 const variantesDe = it=>VARIANTES.filter(v=>F.varianteServe(v,it));
 const varAtual = it=>variantesDe(it).find(v=>v.id===S.varSel)||null;
 const nomeVar = (v,it)=>v.nome.replace("{base}",it.nome);
+/* ---------- ilustrações ----------
+   A arte vem da versão escolhida (v.img) ou do próprio item (it.img). O espaço da placa só existe quando
+   alguma versão do item tem arte: assim trocar de versão não faz o cabeçalho pular. */
+const GLIFO = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 11h17.5c2.2 0 4.2-1 5.5-2.6V13c0 2.6-2 4.6-4.6 4.6h-3.1l1.6 4.4H20l-1.4-4.4h-4.2l-1.4 4.4H9.6l1.6-4.4C8 17.6 5.6 15 5 11z" fill="currentColor"/><path d="M10.5 22h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>`;
+const placa = (src,alt)=> src
+  ? `<figure class="placa"><img src="${esc(src)}" alt="${esc(alt)}" width="200" height="200" decoding="async"></figure>`
+  : `<figure class="placa vazia" aria-hidden="true">${GLIFO}</figure>`;
+/* partes raras: a imagem vem das receitas que exigem a parte (arquivos parte-*.png) */
+const IMG_PARTE = {};
+VARIANTES.forEach(v=>{ if(v.exige&&v.exige.parte&&v.img&&/\/parte-/.test(v.img)) IMG_PARTE[v.exige.parte]=v.img; });
+const imgMat = m=>m.cat==="rara"?(IMG_PARTE[m.nome]||""):"";
+const marca = m=>{ const s=imgMat(m); return `<span class="thumb ${esc(m.cat)}">${s?`<img src="${esc(s)}" alt="" width="40" height="40" loading="lazy" decoding="async">`:`<span class="dot ${esc(m.cat)}"></span>`}</span>`; };
 const acharParte = nome=>S.inv.find(m=>m.cat==="rara"&&m.nome===nome);
 function acharEssencia(cat,qtd){
   const ordem = cat==="concentrada"?["concentrada"]:["essencia","concentrada"];   // a Concentrada pode ocupar o lugar de uma comum
@@ -265,6 +277,7 @@ function detalheForja(){
   const mats = S.inv.filter(elegivel);
   let aviso = "";
   const cd = F.cdFabricacao(it.custo), vs = variantesDe(it), va = varAtual(it), rq = requisitos(it,va), bloqueia = nivel<1||!rq.ok;
+  const arte = (va&&va.img)||it.img||"", temArte = !!(it.img||vs.some(v=>v.img));
   if(nivel===0) aviso = `<div class="aviso">Você marcou que não tem ${esc(FERR[it.ferramenta])}. Para fabricar é preciso ter a ferramenta. Os números abaixo servem para planejar.</div>`;
   else if(nivel===1) aviso = `<div class="aviso">Sem proficiência você fabrica, mas no fim do trabalho faz <b>um teste de ${HAB_FERR[it.ferramenta]} com desvantagem</b> (sem bônus de proficiência) contra <b>CD ${cd}</b>. Se falhar, o tempo e a matéria-prima em dinheiro se perdem, mas as partes de criatura voltam para a bolsa.</div>`;
   const emUso = usos.reduce((s,u)=>s+u.qtd,0);
@@ -272,9 +285,14 @@ function detalheForja(){
   const subTempo = [r.tempoFinal!==r.tempoBase?`<s>${diasTxt(r.tempoBase)}</s>`:"", `qualidade <b>${r.qualidade.nome}</b>`, S.ajud?`${S.ajud} ajudante${S.ajud>1?"s":""}`:""].filter(Boolean).join(", ");
   return `<article class="detail">
     <div class="detail-bar"><button type="button" data-act="voltar">← Voltar</button></div>
-    <div class="eyebrow">${esc(it.cat)}, com <b>${esc(FERR[it.ferramenta])}</b></div>
-    <h2>${esc(it.nome)}</h2>
-    ${it.info?`<p class="info">${esc(it.info)}</p>`:""}
+    <header class="cabeca ${temArte?"com-arte":""}">
+      <div class="cabeca-txt">
+        <div class="eyebrow">${esc(it.cat)}, com <b>${esc(FERR[it.ferramenta])}</b></div>
+        <h2>${esc(it.nome)}</h2>
+        ${it.info?`<p class="info">${esc(it.info)}</p>`:""}
+      </div>
+      ${temArte?placa(arte,va?nomeVar(va,it):it.nome):""}
+    </header>
     <dl class="props">
       <dt>Preço de compra</dt><dd>${F.formatarMoeda(it.custo)}</dd>
       <dt>Matéria-prima</dt><dd>${F.formatarMoeda(r.custoBase)}</dd>
@@ -283,12 +301,12 @@ function detalheForja(){
     </dl>
     ${aviso}
     ${vs.length?`<h3>Versão</h3><div class="chaves" role="group" aria-label="Versão do item"><button type="button" aria-pressed="${!va}" data-act="var" data-id="">Item comum</button>${vs.map(v=>`<button type="button" aria-pressed="${!!(va&&va.id===v.id)}" data-act="var" data-id="${v.id}">${esc(nomeVar(v,it))}</button>`).join("")}</div>`:""}
-    ${va?`<div class="efeito-var">${va.img?`<img class="var-img" src="${esc(va.img)}" alt="" width="96" height="96" loading="lazy">`:""}<p class="info efeito"><b>${esc(nomeVar(va,it))}.</b> ${esc(va.efeito)}</p></div>`:""}
+    ${va?`<p class="info efeito"><b>${esc(nomeVar(va,it))}.</b> ${esc(va.efeito)}</p>`:""}
     ${rq.linhas.length?`<h3>Requisitos</h3>${rq.linhas.map(l=>`<div class="mat-row"><div class="nome"><b>${esc(l.txt)}</b></div><span class="mini ${l.ok?"ok":"no"}">${l.ok?"tenho":"falta"}</span></div>`).join("")}${(va&&va.tipo==="aprimorada")?`<div class="acoes"><button type="button" class="detailbtn" data-act="receita" data-id="${va.id}" aria-pressed="${S.rec.includes(va.id)}">${S.rec.includes(va.id)?"Tenho a receita ✓ (tocar para desmarcar)":"Marcar que tenho a receita"}</button></div>`:""}`:""}
     <h3>Materiais da bolsa ${mats.length?`<small>${emUso?`${emUso} em uso`:"nenhum em uso"}</small>`:""}</h3>
     ${mats.length? mats.map(m=>{
         const q = qUso(m), ok = combina(m,it.ferramenta), mn = minUso(m);
-        return `<div class="mat-row ${q>0?"usado":""}"><span class="dot ${esc(m.cat)}"></span><div class="nome"><b>${esc(m.nome)}</b><span class="sub">${esc(descMaterial(m))}${m.u?(ok?`<span class="mini ok">combina</span>`:`<span class="mini no">confira com o Mestre</span>`):""}</span></div>
+        return `<div class="mat-row ${q>0?"usado":""}">${marca(m)}<div class="nome"><b>${esc(m.nome)}</b><span class="sub">${esc(descMaterial(m))}${m.u?(ok?`<span class="mini ok">combina</span>`:`<span class="mini no">confira com o Mestre</span>`):""}</span></div>
           <span class="passo"><button type="button" data-act="uso" data-k="${esc(m.k)}" data-d="-1" ${q<=mn?"disabled":""} aria-label="Usar uma a menos: ${esc(m.nome)}">−</button><span class="v" aria-live="polite">${q}</span><span class="de">/ ${m.qtd}</span><button type="button" data-act="uso" data-k="${esc(m.k)}" data-d="1" ${q>=m.qtd?"disabled":""} aria-label="Usar uma a mais: ${esc(m.nome)}">+</button></span></div>`;
       }).join("") : `<p class="nota">Você ainda não tem partes nem materiais. Registre uma coleta ou adicione um material.</p>`}
     <div class="mat-row ${S.ajud?"usado":""}"><div class="nome"><b>Ajudantes</b><span class="sub">O tempo é dividido pelo número de trabalhadores. Normalmente só 1 ajudante; mais, só se o Mestre permitir.</span></div>
@@ -345,8 +363,13 @@ function detalheMateriais(){
   const v = valorVenda(m);
   const dono = ro ? (m.donos ? m.donos.map(d=>`${esc(d[0])} (${d[1]})`).join(", ") : esc(PJ_NOME[S.ver])) : "";
   return `<article class="detail"><div class="detail-bar"><button type="button" data-act="voltar">← Voltar</button></div>
-    <div class="eyebrow">${esc(CAT_NOME[m.cat])}${ro?` · bolsa ${S.ver==="grupo"?"do grupo":"de "+esc(PJ_NOME[S.ver])}`:""}</div><h2>${esc(m.nome)}</h2>
-    <div class="badges">${m.nd!=null?`<span class="badge">ND ${esc(ndTxt(m.nd))}</span>`:""}${tags(m.u)}</div>
+    <header class="cabeca ${imgMat(m)?"com-arte":""}">
+      <div class="cabeca-txt">
+        <div class="eyebrow">${esc(CAT_NOME[m.cat])}${ro?` · bolsa ${S.ver==="grupo"?"do grupo":"de "+esc(PJ_NOME[S.ver])}`:""}</div><h2>${esc(m.nome)}</h2>
+        <div class="badges">${m.nd!=null?`<span class="badge">ND ${esc(ndTxt(m.nd))}</span>`:""}${tags(m.u)}</div>
+      </div>
+      ${imgMat(m)?placa(imgMat(m),m.nome):""}
+    </header>
     <dl class="props">
       <dt>Quantidade</dt><dd>${m.qtd}</dd>
       ${ro?`<dt>Com</dt><dd>${dono}</dd>`:""}

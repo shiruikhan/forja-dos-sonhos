@@ -148,9 +148,43 @@ h1,h2,h3{font-weight:500}
 .detail .info{margin:0 0 22px;font-size:16.5px;color:var(--fuligem);max-width:62ch}
 .detail .info.efeito{color:var(--estanho);border-left:2px solid var(--latao);padding:2px 0 2px 14px;margin-top:14px}
 .detail .info.efeito b{color:var(--latao);font-weight:500}
-.detail .efeito-var{display:flex;gap:14px;align-items:flex-start}
-.detail .efeito-var .info.efeito{flex:1}
-.detail .var-img{flex:none;width:96px;height:96px;margin-top:14px;border-radius:var(--raio-g);border:1px solid var(--junta);background:var(--ferro);object-fit:cover}
+/* cabeçalho: texto à esquerda, placa com a ilustração à direita (só quando há arte) */
+.cabeca{display:block;margin-bottom:22px}
+.cabeca .info{margin-bottom:0}
+.cabeca .badges{margin-bottom:0}
+.cabeca.com-arte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 32px;align-items:end}
+.cabeca.com-arte h2{font-size:40px}
+.cabeca-txt{min-width:0}
+/* placa: moldura de latão em volta da arte (200 px nativos: não passa disso para não borrar) */
+.placa{position:relative;margin:0;width:184px;aspect-ratio:1;flex:none;padding:5px;border-radius:var(--raio-g);
+  background:linear-gradient(155deg,#4a4536,#2b2a24 55%,#3a3222);border:1px solid #4a4536;
+  box-shadow:0 16px 30px -16px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,220,160,.1)}
+.placa img{display:block;width:100%;height:100%;border-radius:6px;object-fit:cover;background:var(--ferro)}
+.placa.vazia{display:grid;place-items:center;padding:0;background:var(--chapa);border:1px dashed var(--junta);box-shadow:none;color:var(--junta)}
+.placa.vazia svg{width:42%;height:auto}
+/* a placa responde à largura do painel de detalhe (não à da janela): encolhe, depois sobe para cima do título */
+.detail-pane{container-type:inline-size}
+@container (max-width:640px){
+  .cabeca.com-arte{gap:0 20px}
+  .cabeca.com-arte h2{font-size:34px}
+  .placa{width:132px;padding:4px}
+}
+@container (max-width:440px){
+  .cabeca.com-arte{gap:0 14px;align-items:start}
+  .cabeca.com-arte h2{font-size:30px}
+  .placa{width:96px}
+}
+@container (max-width:330px){
+  .cabeca.com-arte{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:14px}
+  .placa{width:120px}
+}
+/* miniatura de material: moldura na cor da categoria; sem arte, só o ponto da categoria */
+.thumb{--c:var(--junta);flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;overflow:hidden}
+.thumb:has(img){border:2px solid var(--c);background:var(--ferro)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.thumb.comum{--c:var(--verdete)} .thumb.rara{--c:var(--latao)} .thumb.regiao{--c:var(--regiao)}
+.thumb.essencia{--c:var(--essencia)} .thumb.concentrada{--c:var(--concentrada)}
+.mat-row .thumb{width:36px;height:36px}
 .detail h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 8px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;color:var(--estanho);
   border-bottom:1px solid var(--junta);padding-bottom:6px}
 .detail h3 small{font-family:var(--sans);font-style:normal;font-size:13px;color:var(--fuligem)}

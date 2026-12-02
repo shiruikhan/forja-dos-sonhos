@@ -1,7 +1,7 @@
-const CACHE = "forja-181bba2c";
+const CACHE = "forja-4368f596";
 const IMGS_ITENS = ["./img/itens/acido-ankheg.png", "./img/itens/antitoxina-acida.png", "./img/itens/antitoxina-duradoura.png", "./img/itens/antitoxina-potente.png", "./img/itens/armadura-asa-manticora.png", "./img/itens/arpeu-mimico.png", "./img/itens/cantil-essencia.png", "./img/itens/corda-essencia.png", "./img/itens/cura-divisivel.png", "./img/itens/cura-sanguinea.png", "./img/itens/estrepes-mimico.png", "./img/itens/fogo-persistente.png", "./img/itens/kit-stirge.png", "./img/itens/municao-essencia.png", "./img/itens/oleo-gosma.png", "./img/itens/parte-espinho-manticora.png", "./img/itens/parte-glandula-matriarca.png", "./img/itens/parte-mandibulas-ankheg.png", "./img/itens/parte-nucleo-ar.png", "./img/itens/racoes-revigorantes.png", "./img/itens/roupas-vento-contido.png", "./img/itens/tenda-asa-manticora.png", "./img/itens/tocha-eterna.png", "./img/itens/vela-essencia.png", "./img/itens/veneno-entorpecente.png", "./img/itens/veneno-espectral.png", "./img/itens/veneno-matriarca.png"];   /* GERADO por tools/versionar.js a partir de img/itens */
 const ASSETS = [...IMGS_ITENS,
-  "./", "./index.html", "./css/style.css?v=2aa42dc2", "./js/forja.js?v=39bc01a9", "./js/app.js?v=c9cefe49",
+  "./", "./index.html", "./css/style.css?v=3b144ff5", "./js/forja.js?v=39bc01a9", "./js/app.js?v=faa6b4ef",
   "./data/itens.js?v=afef030a", "./data/criaturas.js?v=12c44d0f", "./favicon.svg", "./manifest.json",
   "./img/icon-192.png", "./img/icon-512.png", "./img/icon-512-maskable.png", "./img/apple-touch-icon.png"
 ];
