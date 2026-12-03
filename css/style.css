@@ -350,7 +350,7 @@ h1,h2,h3{font-weight:500}
 .c-pt small{display:block;font-family:var(--sans);font-size:1.7mm;margin-top:.3mm}
 .carta:has(.c-pt) .c-flavor{padding-right:11mm}
 .c-rodape{display:flex;align-items:center;gap:1.4mm;height:5mm;padding:0 1mm;color:#f3ead6;font-family:var(--sans);font-size:1.85mm;line-height:1.15}
-.c-rodape .c-selo{flex:none;width:6.2mm;height:6.2mm;margin-top:-1.6mm;filter:drop-shadow(0 .3mm .4mm rgba(0,0,0,.6))}
+.c-rodape .c-selo{flex:none;width:7.6mm;height:7.6mm;margin:-1.4mm 0 -1.2mm -.6mm;border-radius:50%;object-fit:cover;filter:drop-shadow(0 .4mm .5mm rgba(0,0,0,.7))}
 .c-autor{flex:1;min-width:0;text-shadow:0 .2mm .3mm rgba(0,0,0,.7)}
 .c-autor small{font-size:1.6mm;opacity:.85}
 .c-marca-app{font-family:var(--serif);font-style:italic;font-size:1.6mm;opacity:.8;text-shadow:0 .2mm .3mm rgba(0,0,0,.7)}
@@ -371,7 +371,7 @@ h1,h2,h3{font-weight:500}
 .cd-selos{display:flex;gap:6px;flex-wrap:wrap}
 .cd-selos button{background:transparent;border:2px solid transparent;border-radius:50%;padding:2px;line-height:0}
 .cd-selos button[aria-pressed=true]{border-color:var(--latao)}
-.cd-selo{width:34px;height:34px}
+.cd-selo{display:block;width:40px;height:40px;border-radius:50%;object-fit:cover}
 .cd-acoes{display:flex;gap:10px}
 #cartaPrint{display:none}
 @media (max-width:820px){ .cd-previa{zoom:1.2} .cd-corpo{padding:16px;gap:16px} .cd-ctl{width:100%} }

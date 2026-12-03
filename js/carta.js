@@ -6,17 +6,18 @@
 const F = window.FORJA, FERR = window.FERRAMENTAS || {};
 const esc = s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-/* ---------- marcas dos forjadores (selo de cera: cor + símbolo, viewBox 24×24) ---------- */
+/* ---------- marcas dos forjadores: selo de cera de cada personagem (img/marcas/<id>.webp, gerado no ComfyUI
+   e ampliado com 4x-UltraSharp antes de reduzir); "cera" é a cor de reserva enquanto a imagem não carrega ---------- */
 const MARCAS = {
-  heskan: { nome:"Heskan", cera:"#8b2e24", glifo:`<path d="M6.5 7.5h8l2 2.2-2 2.3h-8z" fill="currentColor"/><path d="M10 12v7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M17.5 5.5l1.2 1.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>` },
-  noi:    { nome:"Nói",    cera:"#2f4d6b", glifo:`<path d="M12 4.5l5.5 5.5-5.5 5.5-5.5-5.5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 13.4l-3 5.6M15.4 13.4l3 5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>` },
-  athens: { nome:"Athens", cera:"#55602c", glifo:`<circle cx="8.6" cy="10.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15.4" cy="10.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12.5l-1.4 2.6h2.8z" fill="currentColor"/><path d="M5.5 6.5l3 1.5M18.5 6.5l-3 1.5M8 18.5c2.5 1.4 5.5 1.4 8 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>` },
-  lyrien: { nome:"Lyrien", cera:"#2f6652", glifo:`<path d="M12 4c4.6 3.4 5.6 9.4 0 15.6C6.4 13.4 7.4 7.4 12 4z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5v13M12 11l2.6-2M12 14.5l-2.6-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>` },
-  lucius: { nome:"Lucius", cera:"#9a6f12", glifo:`<circle cx="12" cy="12" r="3.6" fill="currentColor"/><path d="M12 4v2.6M12 17.4V20M4 12h2.6M17.4 12H20M6.3 6.3l1.9 1.9M15.8 15.8l1.9 1.9M17.7 6.3l-1.9 1.9M8.2 15.8l-1.9 1.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>` },
-  fenna:  { nome:"Fenna",  cera:"#673a6b", glifo:`<path d="M17.5 4.5C11 6 7 11 6.5 19.5 12 16 16.5 11.5 17.5 4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 19.5L14 9M9.2 13.6l2.8.4M11 11l2.6.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>` }
+  heskan: { nome:"Heskan", cera:"#8b2e24", sobre:"Draconato vermelho, feiticeiro do caos: cabeça de dragão" },
+  noi:    { nome:"Nói",    cera:"#b5561c", sobre:"Golias de fogo, bárbaro fanático: pico em chamas" },
+  athens: { nome:"Athens", cera:"#6b1d1d", sobre:"Humano, bárbaro berserker: machados cruzados" },
+  lyrien: { nome:"Lyrien", cera:"#2f6652", sobre:"Elfo silvestre, bardo da bravura: alaúde e espada" },
+  lucius: { nome:"Lucius", cera:"#b08a2a", sobre:"Humano, clérigo da vida: sol radiante" },
+  fenna:  { nome:"Fenna",  cera:"#5a2f6b", sobre:"Pequenina, ladina: adaga e lua crescente" }
 };
 const selo = (id,cls)=>{ const m = MARCAS[id]; if(!m) return "";
-  return `<svg class="${cls||"c-selo"}" viewBox="0 0 24 24" aria-hidden="true" style="--cera:${m.cera}"><circle cx="12" cy="12" r="11.2" fill="var(--cera)"/><circle cx="12" cy="12" r="9.6" fill="none" stroke="rgba(255,240,210,.55)" stroke-width=".7" stroke-dasharray="1.2 .9"/><g color="#f6e8c8">${m.glifo}</g></svg>`; };
+  return `<img class="${cls||"c-selo"}" src="img/marcas/${id}.webp" alt="" style="background:${m.cera}">`; };
 
 /* ---------- flavor text: vem de data/itens.json (versão especial, senão o item); a categoria é só reserva ---------- */
 const FLAVOR_CAT = {
@@ -105,7 +106,7 @@ function montar(){
       <h2>Carta do item</h2>
       <p class="cd-nota">Tamanho real: 63 × 88 mm (carta de jogo). Para cortar, imprima em escala 100%.</p>
       <label>Forjado por<select id="cdPj"><option value="">Sem marca do forjador</option>${Object.entries(MARCAS).map(([id,m])=>`<option value="${id}">${esc(m.nome)}</option>`).join("")}</select></label>
-      <div class="cd-selos" aria-hidden="true">${Object.keys(MARCAS).map(id=>`<button type="button" data-pj="${id}" title="${esc(MARCAS[id].nome)}">${selo(id,"cd-selo")}</button>`).join("")}</div>
+      <div class="cd-selos" aria-hidden="true">${Object.keys(MARCAS).map(id=>`<button type="button" data-pj="${id}" title="${esc(MARCAS[id].nome+" — "+MARCAS[id].sobre)}">${selo(id,"cd-selo")}</button>`).join("")}</div>
       <label>Texto de ambientação<textarea id="cdFlavor" rows="3" maxlength="180"></textarea></label>
       <label>Cópias<input type="number" id="cdQtd" min="1" max="9" value="1"></label>
       <div class="cd-acoes"><button type="button" class="detailbtn pri" id="cdImprimir">Imprimir</button><button type="submit" class="detailbtn sec">Fechar</button></div>

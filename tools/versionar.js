@@ -11,7 +11,8 @@ const raiz = path.join(__dirname, "..");
 /* arquivos com ?v= no index.html e no sw.js */
 const VERSIONADOS = ["css/style.css", "js/forja.js", "js/carta.js", "js/app.js", "data/itens.js", "data/criaturas.js"];
 /* demais arquivos do app em cache no service worker (entram no nome do CACHE) */
-const ESTATICOS = ["favicon.svg", "manifest.json", "img/icon-192.png", "img/icon-512.png", "img/icon-512-maskable.png", "img/apple-touch-icon.png"];
+const ESTATICOS = ["favicon.svg", "manifest.json", "img/icon-192.png", "img/icon-512.png", "img/icon-512-maskable.png", "img/apple-touch-icon.png",
+  ...["heskan","noi","athens","lyrien","lucius","fenna"].map(id=>`img/marcas/${id}.webp`)];   /* selos dos forjadores (carta impressa) */
 /* imagens dos itens (img/itens/*.png) usadas pelo app (citadas em data/itens.js; receitas não liberadas ficam de fora):
    a lista IMGS_ITENS do sw.js é reescrita aqui */
 const IMGS_ITENS = (()=>{ try{
