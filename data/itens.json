@@ -1187,7 +1187,8 @@
    "exige": {
     "parte": "Espinhos da Cauda de Mantícora"
    },
-   "efeito": "+1 nas jogadas de ataque e de dano contra criaturas voadoras."
+   "efeito": "+1 nas jogadas de ataque e de dano contra criaturas voadoras.",
+   "img": "img/itens/parte-espinhos-manticora.webp"
   },
   {
    "id": "antitoxina-acida",
@@ -1199,7 +1200,8 @@
    "exige": {
     "parte": "Glândula de Ácido de Ankheg"
    },
-   "efeito": "Além do efeito normal, resistência a dano ácido por 1 hora."
+   "efeito": "Além do efeito normal, resistência a dano ácido por 1 hora.",
+   "img": "img/itens/parte-glandula-acido-ankheg.webp"
   },
   {
    "id": "antitoxina-torpor",
@@ -1222,7 +1224,8 @@
    "exige": {
     "parte": "Mandíbulas de Ankheg"
    },
-   "efeito": "Uma vez por Descanso Curto, ao acertar, causa 1d4 de dano ácido extra."
+   "efeito": "Uma vez por Descanso Curto, ao acertar, causa 1d4 de dano ácido extra.",
+   "img": "img/itens/parte-mandibulas-ankheg.webp"
   },
   {
    "id": "cura-divisivel",
@@ -1234,7 +1237,8 @@
    "exige": {
     "parte": "Núcleo de Gosma"
    },
-   "efeito": "Pode ser dividida em duas doses. Cada dose cura 1d4 + 1 pontos de vida."
+   "efeito": "Pode ser dividida em duas doses. Cada dose cura 1d4 + 1 pontos de vida.",
+   "img": "img/itens/parte-nucleo-gosma.webp"
   },
   {
    "id": "arpeu-mimico",
@@ -1246,7 +1250,8 @@
    "exige": {
     "parte": "Cola de Mímico"
    },
-   "efeito": "O gancho adere a qualquer superfície sólida, sem teste para fixar. Soltá-lo exige uma Ação Bônus de quem o lançou."
+   "efeito": "O gancho adere a qualquer superfície sólida, sem teste para fixar. Soltá-lo exige uma Ação Bônus de quem o lançou.",
+   "img": "img/itens/parte-cola-mimico.webp"
   },
   {
    "id": "armadura-nucleo-ar",
@@ -1256,7 +1261,8 @@
    "exige": {
     "parte": "Núcleo de Ar"
    },
-   "efeito": "Uma vez por Descanso Longo, ao cair, quem a veste pode usar a Reação para descer só 18 metros por rodada e não sofrer dano da queda."
+   "efeito": "Uma vez por Descanso Longo, ao cair, quem a veste pode usar a Reação para descer só 18 metros por rodada e não sofrer dano da queda.",
+   "img": "img/itens/parte-nucleo-ar.webp"
   },
   {
    "id": "antitoxina-duradoura",
@@ -1268,7 +1274,8 @@
    "exige": {
     "parte": "Glândula de Veneno de Aranha"
    },
-   "efeito": "O efeito dura 8 horas em vez de 1."
+   "efeito": "O efeito dura 8 horas em vez de 1.",
+   "img": "img/itens/parte-glandula-veneno-aranha.webp"
   },
   {
    "id": "arma-matriarca",
@@ -1279,7 +1286,8 @@
    "exige": {
     "parte": "Glândula de Veneno da Matriarca"
    },
-   "efeito": "Uma vez por Descanso Longo, ao acertar, o alvo faz uma salvaguarda de Constituição CD 13 ou fica Envenenado até o fim do próximo turno dele."
+   "efeito": "Uma vez por Descanso Longo, ao acertar, o alvo faz uma salvaguarda de Constituição CD 13 ou fica Envenenado até o fim do próximo turno dele.",
+   "img": "img/itens/parte-glandula-matriarca.webp"
   },
   {
    "id": "arma-trovejante",
@@ -1349,7 +1357,8 @@
    "exige": {
     "parte": "Glândula de Stirge"
    },
-   "efeito": "Cura 1d4 pontos de vida extras."
+   "efeito": "Cura 1d4 pontos de vida extras.",
+   "img": "img/itens/parte-glandula-stirge.webp"
   },
   {
    "id": "antitoxina-glacial",
@@ -1361,7 +1370,8 @@
    "exige": {
     "parte": "Glândula do Sopro Gélido"
    },
-   "efeito": "Além do efeito normal, resistência a dano de frio por 1 hora."
+   "efeito": "Além do efeito normal, resistência a dano de frio por 1 hora.",
+   "img": "img/itens/parte-glandula-sopro-gelido.webp"
   },
   {
    "id": "cura-draconica",
@@ -1373,7 +1383,8 @@
    "exige": {
     "parte": "Sangue de Dragão Branco"
    },
-   "efeito": "Além da cura, quem bebe ignora os efeitos de frio extremo por 24 horas."
+   "efeito": "Além da cura, quem bebe ignora os efeitos de frio extremo por 24 horas.",
+   "img": "img/itens/parte-sangue-dragao-branco.webp"
   },
   {
    "id": "armadura-coracao-gelo",
@@ -1383,7 +1394,8 @@
    "exige": {
     "parte": "Coração de Gelo"
    },
-   "efeito": "Quem a veste tem resistência a dano de frio."
+   "efeito": "Quem a veste tem resistência a dano de frio.",
+   "img": "img/itens/parte-coracao-gelo.webp"
   },
   {
    "id": "garra-caranguejo",
@@ -1418,7 +1430,8 @@
    "exige": {
     "parte": "Asa de Mantícora"
    },
-   "efeito": "Quem a veste dobra a distância dos saltos em altura e em distância, e desconta 3 metros da altura ao calcular dano de queda."
+   "efeito": "Quem a veste dobra a distância dos saltos em altura e em distância, e desconta 3 metros da altura ao calcular dano de queda.",
+   "img": "img/itens/parte-asa-manticora.webp"
   },
   {
    "id": "racoes-figado-tubarao",
@@ -1503,7 +1516,8 @@
    "exige": {
     "parte": "Glândula de Ácido de Ankheg"
    },
-   "efeito": "Se acertar, o alvo sofre mais 1d4 de dano ácido no início do próximo turno dele. Derramado no chão, derrete o gelo e a neve de um quadrado de 1,5 m, que deixa de ser terreno difícil."
+   "efeito": "Se acertar, o alvo sofre mais 1d4 de dano ácido no início do próximo turno dele. Derramado no chão, derrete o gelo e a neve de um quadrado de 1,5 m, que deixa de ser terreno difícil.",
+   "img": "img/itens/parte-glandula-acido-ankheg.webp"
   },
   {
    "id": "veneno-entorpecente",
@@ -1515,7 +1529,8 @@
    "exige": {
     "parte": "Glândula de Veneno de Aranha"
    },
-   "efeito": "Além do efeito normal, a primeira criatura atingida faz uma salvaguarda de Constituição CD 11 ou fica Envenenada até o fim do próximo turno dela."
+   "efeito": "Além do efeito normal, a primeira criatura atingida faz uma salvaguarda de Constituição CD 11 ou fica Envenenada até o fim do próximo turno dela.",
+   "img": "img/itens/parte-glandula-veneno-aranha.webp"
   },
   {
    "id": "veneno-matriarca",
@@ -1527,7 +1542,8 @@
    "exige": {
     "parte": "Glândula de Veneno da Matriarca"
    },
-   "efeito": "O revestimento dura 10 minutos em vez de 1 e o dano extra passa a 1d6 venenoso."
+   "efeito": "O revestimento dura 10 minutos em vez de 1 e o dano extra passa a 1d6 venenoso.",
+   "img": "img/itens/parte-glandula-matriarca.webp"
   },
   {
    "id": "oleo-gosma",
@@ -1539,7 +1555,8 @@
    "exige": {
     "parte": "Núcleo de Gosma"
    },
-   "efeito": "Com uma Ação, unta uma criatura. Por 1 hora, ela tem Vantagem em testes para escapar da condição Agarrado e de contenção por teias ou redes."
+   "efeito": "Com uma Ação, unta uma criatura. Por 1 hora, ela tem Vantagem em testes para escapar da condição Agarrado e de contenção por teias ou redes.",
+   "img": "img/itens/parte-nucleo-gosma.webp"
   },
   {
    "id": "estrepes-mimico",
@@ -1551,7 +1568,8 @@
    "exige": {
     "parte": "Cola de Mímico"
    },
-   "efeito": "Além do efeito normal, quem sofrer dano dos estrepes fica com deslocamento 0 até o fim do turno dele."
+   "efeito": "Além do efeito normal, quem sofrer dano dos estrepes fica com deslocamento 0 até o fim do turno dele.",
+   "img": "img/itens/parte-cola-mimico.webp"
   },
   {
    "id": "roupas-vento-contido",
@@ -1563,7 +1581,8 @@
    "exige": {
     "parte": "Núcleo de Ar"
    },
-   "efeito": "Quem as veste tem Vantagem em salvaguardas para não ser empurrado ou derrubado (Caído) por vento, inclusive rajadas de asas."
+   "efeito": "Quem as veste tem Vantagem em salvaguardas para não ser empurrado ou derrubado (Caído) por vento, inclusive rajadas de asas.",
+   "img": "img/itens/parte-nucleo-ar.webp"
   },
   {
    "id": "municao-espinho-manticora",
@@ -1573,7 +1592,8 @@
    "exige": {
     "parte": "Espinhos da Cauda de Mantícora"
    },
-   "efeito": "Disparadas contra uma criatura voadora, o alcance normal da arma dobra."
+   "efeito": "Disparadas contra uma criatura voadora, o alcance normal da arma dobra.",
+   "img": "img/itens/parte-espinhos-manticora.webp"
   },
   {
    "id": "tenda-asa-manticora",
@@ -1585,7 +1605,8 @@
    "exige": {
     "parte": "Asa de Mantícora"
    },
-   "efeito": "Não cede a vento forte nem a neve. Por dentro conta como local aquecido para a regra de frio extremo, para até duas criaturas Médias."
+   "efeito": "Não cede a vento forte nem a neve. Por dentro conta como local aquecido para a regra de frio extremo, para até duas criaturas Médias.",
+   "img": "img/itens/parte-asa-manticora.webp"
   },
   {
    "id": "kit-stirge",
@@ -1597,7 +1618,8 @@
    "exige": {
     "parte": "Glândula de Stirge"
    },
-   "efeito": "Ao estabilizar uma criatura com 0 pontos de vida usando o kit, ela recupera 1 ponto de vida."
+   "efeito": "Ao estabilizar uma criatura com 0 pontos de vida usando o kit, ela recupera 1 ponto de vida.",
+   "img": "img/itens/parte-glandula-stirge.webp"
   },
   {
    "id": "arma-presa-glacial",
@@ -1608,7 +1630,8 @@
    "exige": {
     "parte": "Presas Glaciais"
    },
-   "efeito": "Uma vez por Descanso Curto, ao acertar, causa 2d6 de dano gélido extra e o deslocamento do alvo cai 3 m até o fim do próximo turno dele."
+   "efeito": "Uma vez por Descanso Curto, ao acertar, causa 2d6 de dano gélido extra e o deslocamento do alvo cai 3 m até o fim do próximo turno dele.",
+   "img": "img/itens/parte-presas-glaciais.webp"
   },
   {
    "id": "foco-olho-pico",
@@ -1624,7 +1647,8 @@
    "exige": {
     "parte": "Olho do Senhor do Pico"
    },
-   "efeito": "Uma vez por Descanso Longo, com uma Ação Bônus, você ganha Percepção às Cegas de 3 m por 1 minuto e enxerga normalmente através de neve e névoa."
+   "efeito": "Uma vez por Descanso Longo, com uma Ação Bônus, você ganha Percepção às Cegas de 3 m por 1 minuto e enxerga normalmente através de neve e névoa.",
+   "img": "img/itens/parte-olho-pico.webp"
   },
   {
    "id": "foco-coracao-gelo",
@@ -1640,7 +1664,8 @@
    "exige": {
     "parte": "Coração de Gelo"
    },
-   "efeito": "Uma vez por Descanso Longo, ao causar dano gélido com uma magia, some 1d6 a uma das jogadas de dano. Quem o carrega ignora os efeitos de frio extremo."
+   "efeito": "Uma vez por Descanso Longo, ao causar dano gélido com uma magia, some 1d6 a uma das jogadas de dano. Quem o carrega ignora os efeitos de frio extremo.",
+   "img": "img/itens/parte-coracao-gelo.webp"
   },
   {
    "id": "foco-vento-contido",
@@ -1659,7 +1684,8 @@
    "exige": {
     "parte": "Núcleo de Ar"
    },
-   "efeito": "Uma vez por Descanso Longo, quando você ou uma criatura que você veja a até 9 m começa a cair, você pode usar a Reação: ela desce só 18 metros por rodada e não sofre dano da queda."
+   "efeito": "Uma vez por Descanso Longo, quando você ou uma criatura que você veja a até 9 m começa a cair, você pode usar a Reação: ela desce só 18 metros por rodada e não sofre dano da queda.",
+   "img": "img/itens/parte-nucleo-ar.webp"
   },
   {
    "id": "foco-espinho-manticora",
@@ -1675,7 +1701,8 @@
    "exige": {
     "parte": "Espinhos da Cauda de Mantícora"
    },
-   "efeito": "+1 nas jogadas de ataque de magia contra criaturas voadoras."
+   "efeito": "+1 nas jogadas de ataque de magia contra criaturas voadoras.",
+   "img": "img/itens/parte-espinhos-manticora.webp"
   },
   {
    "id": "foco-faiscante",
@@ -1949,7 +1976,8 @@
    "exige": {
     "parte": "Espinhos da Cauda de Mantícora"
    },
-   "efeito": "Uma vez por Descanso Curto, quando uma criatura a até 1,5 m acerta quem a usa com um ataque corpo a corpo, ele pode usar a Reação para causar 1d6 de dano perfurante nela."
+   "efeito": "Uma vez por Descanso Curto, quando uma criatura a até 1,5 m acerta quem a usa com um ataque corpo a corpo, ele pode usar a Reação para causar 1d6 de dano perfurante nela.",
+   "img": "img/itens/parte-espinhos-manticora.webp"
   },
   {
    "id": "joia-vento-contido",
@@ -1964,7 +1992,8 @@
    "exige": {
     "parte": "Núcleo de Ar"
    },
-   "efeito": "Quem a usa conta como uma categoria de tamanho maior para empurrar, arrastar ou erguer, e o vento não lhe impõe Desvantagem. Uma vez por Descanso Longo, com uma Ação Bônus, ganha Deslocamento de 3 m extra e não provoca Ataques de Oportunidade até o fim do turno."
+   "efeito": "Quem a usa conta como uma categoria de tamanho maior para empurrar, arrastar ou erguer, e o vento não lhe impõe Desvantagem. Uma vez por Descanso Longo, com uma Ação Bônus, ganha Deslocamento de 3 m extra e não provoca Ataques de Oportunidade até o fim do turno.",
+   "img": "img/itens/parte-nucleo-ar.webp"
   },
   {
    "id": "joia-coracao-gelo",
@@ -1979,7 +2008,8 @@
    "exige": {
     "parte": "Coração de Gelo"
    },
-   "efeito": "Quem a usa ignora os efeitos de frio extremo. Uma vez por Descanso Longo, ao sofrer dano gélido, pode usar a Reação para reduzir esse dano à metade."
+   "efeito": "Quem a usa ignora os efeitos de frio extremo. Uma vez por Descanso Longo, ao sofrer dano gélido, pode usar a Reação para reduzir esse dano à metade.",
+   "img": "img/itens/parte-coracao-gelo.webp"
   },
   {
    "id": "tiara-olho-pico",
@@ -1992,7 +2022,8 @@
    "exige": {
     "parte": "Olho do Senhor do Pico"
    },
-   "efeito": "Quem a usa ganha Visão no Escuro de 18 m (ou soma 9 m à que já tem) e enxerga normalmente através de neve e névoa. Uma vez por Descanso Longo, pode conjurar Ver o Invisível sem componentes."
+   "efeito": "Quem a usa ganha Visão no Escuro de 18 m (ou soma 9 m à que já tem) e enxerga normalmente através de neve e névoa. Uma vez por Descanso Longo, pode conjurar Ver o Invisível sem componentes.",
+   "img": "img/itens/parte-olho-pico.webp"
   },
   {
    "id": "colar-presas-glaciais",
@@ -2006,7 +2037,8 @@
    "exige": {
     "parte": "Presas Glaciais"
    },
-   "efeito": "Vantagem em testes de Carisma (Intimidação). Uma vez por Descanso Longo, com uma Ação Bônus, por 1 minuto os ataques com arma de quem a usa causam 1d4 de dano gélido extra."
+   "efeito": "Vantagem em testes de Carisma (Intimidação). Uma vez por Descanso Longo, com uma Ação Bônus, por 1 minuto os ataques com arma de quem a usa causam 1d4 de dano gélido extra.",
+   "img": "img/itens/parte-presas-glaciais.webp"
   }
  ],
  "ferramentasInfo": {
