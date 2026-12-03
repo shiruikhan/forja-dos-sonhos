@@ -1,0 +1,190 @@
+{
+ "_nota": "Ícones gerados com ControlNet union SDXL (scribble) a partir de tools/esbocos/<id>.png. d = descrição, neg = negativos extras, tall = 768x1280, seed = deslocamento da semente escolhida na curadoria. Usado por tools/gerar-icones.py",
+ "foice": {
+  "d": "a sickle, farming tool with one curved crescent iron blade and a short wooden grip, weapon only, still life",
+  "neg": "scythe, girl, figurine, warrior, statue, floor, scene, landscape",
+  "seed": 1000
+ },
+ "machadinha": {
+  "d": "a hatchet, small axe with one single steel blade and a short wooden shaft, weapon only, still life",
+  "neg": "double-headed, double bladed, girl, figurine, warrior, statue, floor, scene, landscape",
+  "seed": 1000
+ },
+ "machado-de-batalha": {
+  "d": "a bearded battle axe, one broad steel blade on one side of a long wooden shaft with leather grip, weapon only, still life",
+  "neg": "double-headed, double bladed, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "picareta-de-guerra": {
+  "d": "a war pick, military pickaxe weapon with one long pointed steel spike and a small hammer face, wooden shaft, weapon only, still life",
+  "neg": "crescent, mace, scythe, girl, figurine, warrior, statue, floor, scene, landscape",
+  "seed": 1000
+ },
+ "azagaia": {
+  "d": "a javelin, short light throwing spear with a leaf-shaped steel head and a leather grip on a wooden shaft, weapon only, upright",
+  "neg": "girl, figurine, warrior, statue, floor, scene, landscape",
+  "tall": true,
+  "seed": 2000
+ },
+ "lanca-de-montaria": {
+  "d": "a knight's jousting lance, long tapered wooden lance with a steel cone hand guard and a steel tip, weapon only, upright",
+  "neg": "flag, banner, girl, figurine, warrior, statue, floor, scene, landscape",
+  "tall": true,
+  "seed": 1000
+ },
+ "clava-carpinteiro": {
+  "d": "a plain wooden club, thick rough-hewn cudgel of dark oak, weapon only, still life",
+  "neg": "spikes, metal, baseball bat, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "clava-grande-entalhador": {
+  "d": "a great club, huge heavy two-handed wooden club studded with iron spikes, weapon only, still life",
+  "neg": "baseball bat, girl, figurine, warrior, statue, floor, scene, landscape",
+  "seed": 1000
+ },
+ "besta-de-mao-entalhador": {
+  "d": "a hand crossbow, small one-handed pistol crossbow with a wooden stock and a steel bow, weapon only, side view, still life",
+  "neg": "table, girl, figurine, warrior, statue, floor, scene, landscape",
+  "seed": 1000
+ },
+ "virotes-20-entalhador": {
+  "d": "a bundle of crossbow bolts tied with a leather strap, short thick wooden bolts with steel tips and feather fletching, still life",
+  "neg": "bow, girl, figurine, warrior, statue, floor, scene, landscape",
+  "seed": 1000
+ },
+ "agulhas-50-entalhador": {
+  "d": "a small leather pouch filled with thin steel blowgun needles sticking out, still life",
+  "neg": "plant, vase, flowers, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "balas-funda": {
+  "d": "a small pile of round iron sling bullets in a shallow leather tray, still life",
+  "neg": "girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "estacas-de-ferro": {
+  "d": "a bundle of iron spikes, long forged iron pitons tied with a leather strap, still life",
+  "neg": "fence, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "pe-de-cabra": {
+  "d": "a single iron crowbar with a curved hooked end, still life",
+  "neg": "cane, candy cane, walking stick, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "arco-curto-entalhador": {
+  "d": "a recurve shortbow made of carved dark wood with a leather-wrapped grip and a thin taut bowstring, upright, weapon only, still life",
+  "neg": "blade, sword, knife, machete, arrow, girl, figurine, warrior, statue, floor, scene, landscape",
+  "tall": true
+ },
+ "funda-coureiro": {
+  "d": "a leather sling weapon, two long thin leather cords joined by a small leather cradle, with a round river stone beside it, laid out in a V shape, still life",
+  "neg": "bag, purse, satchel, shoulder strap, buckle, backpack, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "grampos-de-escalada-ferreiro": {
+  "d": "two plain iron climbing pitons, flat forged dark iron spikes with a round eye ring at the top, rough blacksmith work, still life",
+  "neg": "gold, serrated, ornate, sword, dagger, spikes, girl, figurine, warrior, statue, floor, scene, landscape",
+  "seed": 1000
+ },
+ "aljava-coureiro": {
+  "d": "a leather quiver full of arrows with feather fletching, still life",
+  "neg": "bow, girl, figurine, warrior, statue, floor, scene, landscape",
+  "tall": true,
+  "seed": 1000
+ },
+ "casaco-de-peles-coureiro": {
+  "d": "a thick fur coat with a fur collar, long sleeves, brown leather and fur, displayed on a wooden armor stand, headless stand, no person",
+  "neg": "girl, figurine, warrior, statue, floor, scene, landscape",
+  "tall": true
+ },
+ "armadura-de-talas": {
+  "d": "a splint armor, vertical iron strips riveted on a leather backing, breastplate shape, displayed on a wooden armor stand, headless stand, no person",
+  "neg": "girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "arpeu": {
+  "d": "a grappling hook, a single iron climbing hook with three curved steel prongs and a ring at the top, still life",
+  "neg": "anchor, ship, tripod, rope, chain, stand, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "kit-de-afiacao": {
+  "d": "a grey rectangular whetstone sharpening stone with a small bottle of oil and a small linen rag, still life",
+  "neg": "table, wooden table, desk, scroll, paper, potion, candle, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "apito-de-osso-entalhador": {
+  "d": "a small whistle carved from a bone, with a mouthpiece and a hole, on a cord, still life",
+  "neg": "flute, bones, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "oculos-de-fenda-entalhador": {
+  "d": "wooden snow goggles, a carved wooden band with two narrow horizontal eye slits and a leather strap, still life",
+  "neg": "glasses lenses, mask, face, girl, figurine, warrior, statue, floor, scene, landscape",
+  "seed": 1000
+ },
+ "foco-arcano-cristal-joalheiro": {
+  "d": "a single elongated glowing blue quartz crystal arcane focus, magical gem, still life",
+  "neg": "hand, cluster, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "foco-arcano-orbe-joalheiro": {
+  "d": "a glowing purple crystal orb on a small golden stand, arcane focus, still life",
+  "neg": "claws, hand, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "simbolo-sagrado-emblema-joalheiro": {
+  "d": "a golden holy symbol pendant, small shield-shaped emblem with a cross, hanging on a chain, still life",
+  "neg": "text, letters, banner, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "brincos-joalheiro": {
+  "d": "a pair of gold drop earrings with green emerald pendants, jewelry, still life",
+  "neg": "emblem, star, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "balas-arma-de-fogo": {
+  "d": "a small wooden bowl filled with round dark grey lead balls, still life",
+  "neg": "gun, musket, rifle, pistol, firearm, barrel, sword, weapon, coins, pouch, table, girl, figurine, warrior, statue, floor, scene, landscape",
+  "seed": 1000
+ },
+ "algibeira-coureiro": {
+  "d": "a small brown leather coin purse with a flap and a brass button, single object on its own, still life",
+  "neg": "belt, waist, person, torso, pants, skirt, apron, clothes, wearing, body, backpack, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "cota-de-aneis": {
+  "d": "a ring mail armor shirt made of large interlocking iron rings, metal ring mesh, displayed on a wooden armor stand, headless stand, no person",
+  "neg": "leather, plate, breastplate, smooth, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "escada-carpinteiro": {
+  "d": "a simple wooden ladder, two rails and rungs, standing upright, still life",
+  "neg": "wall, room, door, girl, figurine, warrior, statue, floor, scene, landscape",
+  "tall": true
+ },
+ "raquetes-de-neve-carpinteiro": {
+  "d": "a pair of wooden snowshoes with woven rawhide lacing, still life",
+  "neg": "tennis racket, feet, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "treno-leve-carpinteiro": {
+  "d": "a light wooden sled with curved runners and a pull rope, side view, still life",
+  "neg": "snow, horse, carriage, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "cobertor-tecelao": {
+  "d": "a folded thick wool blanket, stacked folds, still life",
+  "neg": "bed, girl, figurine, warrior, statue, floor, scene, landscape",
+  "seed": 1000
+ },
+ "corda-tecelao": {
+  "d": "a coiled hemp rope, still life",
+  "neg": "snake, girl, figurine, warrior, statue, floor, scene, landscape",
+  "seed": 1000
+ },
+ "roupas-finas-tecelao": {
+  "d": "a fine purple noble doublet coat with gold embroidery, displayed on a wooden armor stand, headless stand, no person",
+  "neg": "girl, figurine, warrior, statue, floor, scene, landscape",
+  "tall": true
+ },
+ "tenda-tecelao": {
+  "d": "a small canvas camping tent, single object, still life",
+  "neg": "forest, trees, campfire, ground, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "anel-de-ouro-joalheiro": {
+  "d": "a single plain yellow gold ring band with one small red ruby set on top, three-quarter view, jewelry, still life",
+  "neg": "red band, enamel, medallion, coin, emblem, pendant, chain, girl, figurine, warrior, statue, floor, scene, landscape",
+  "seed": 1000
+ },
+ "anel-de-prata-joalheiro": {
+  "d": "a single plain polished silver ring band with one small blue sapphire set on top, three-quarter view, jewelry, still life",
+  "neg": "blue band, enamel, medallion, coin, emblem, pendant, chain, girl, figurine, warrior, statue, floor, scene, landscape"
+ },
+ "pulseira-joalheiro": {
+  "d": "a silver bangle bracelet set with small blue gems around it, empty center, three-quarter view, jewelry, still life",
+  "neg": "center medallion, amulet, coin, disc, emblem, crown, plate, girl, figurine, warrior, statue, floor, scene, landscape",
+  "seed": 1000
+ }
+}
