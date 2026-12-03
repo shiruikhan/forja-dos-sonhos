@@ -10,6 +10,8 @@ Página ──► Worker (Cloudflare, grátis) ──► API do GitHub ──►
 - `GET /bolsas`: as seis bolsas, numa única consulta.
 - `PUT /bolsas/<personagem>` com `{ sha, inv }`: grava um commit. Responde 409 se a bolsa mudou desde o `sha` enviado; a página então pergunta qual versão manter.
 - Só aceita as origens de `ORIGENS` (em `wrangler.toml`), exige o cabeçalho `X-Senha` e valida cada material (categoria, nome, ND, quantidade). Só escreve em `bolsas/*.json`.
+- Limita cada IP a 30 requisições por minuto (binding `LIMITE` em `wrangler.toml`). Passou disso, responde 429 antes de conferir a senha, o que impede testar senhas em sequência. O limite vale por IP, então a mesa inteira no mesmo Wi-Fi divide as 30; o uso normal fica bem abaixo.
+- O limite só atrasa quem tenta adivinhar a senha; a proteção de verdade é a senha. Use uma frase de três ou quatro palavras (ex.: `gelo azul na forja velha`) em vez de uma palavra só.
 
 ## Publicar pela primeira vez
 

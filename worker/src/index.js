@@ -4,7 +4,9 @@
 
    GET  /bolsas            -> { bolsas: { heskan:{inv,sha,atualizado}, ... } }
    PUT  /bolsas/<pj>       <- { sha, inv }   -> { sha, atualizado }   (409 se a bolsa mudou desde o sha enviado)
-   Cabeçalho obrigatório: X-Senha. */
+   Cabeçalho obrigatório: X-Senha.
+   Limite por IP (binding LIMITE, wrangler.toml): passou do limite -> 429, antes mesmo de conferir a senha,
+   para que ninguém fique testando senhas em sequência. */
 
 const PERSONAGENS = { heskan:"Heskan", noi:"Nói", athens:"Athens", lyrien:"Lyrien", lucius:"Lucius", fenna:"Fenna" };
 const CATS = ["comum","rara","regiao","essencia","concentrada"];
@@ -95,6 +97,12 @@ export default {
     const cors = corsDe(req, env);
     if(!cors) return new Response("Origem não permitida", { status:403 });
     if(req.method==="OPTIONS") return new Response(null, { status:204, headers:cors });
+    /* conta toda requisição (não só as erradas): se contasse só as falhas, a senha certa ainda passaria durante o bloqueio */
+    if(env.LIMITE){
+      const ip = req.headers.get("CF-Connecting-IP") || "sem-ip";
+      const { success } = await env.LIMITE.limit({ key:ip });
+      if(!success) return json({ erro:"limite" }, 429, { ...cors, "Retry-After":"60" });
+    }
     if(!(await senhaOk(req, env))) return json({ erro:"senha" }, 401, cors);
 
     const caminho = new URL(req.url).pathname.replace(/\/+$/,"");

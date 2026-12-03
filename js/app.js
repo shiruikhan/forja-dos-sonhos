@@ -643,7 +643,7 @@ const mesmaBolsa = (a,b)=>assinatura(a)===assinatura(b);
 const ST_TXT = {
   carregando:"Sincronizando…", enviando:"Salvando a bolsa…", pendente:"Alterações a salvar…",
   offline:"Sem conexão: as alterações ficam aqui e são salvas quando a conexão voltar.",
-  senha:"Informe a senha da mesa (pergunte ao Mestre).", erro:"Erro ao sincronizar. Toque para tentar de novo."
+  senha:"Informe a senha da mesa (pergunte ao Mestre).", limite:"Muitas tentativas seguidas. Aguarde um minuto e toque para tentar de novo.", erro:"Erro ao sincronizar. Toque para tentar de novo."
 };
 function renderSync(){
   const g = $("#gPj"); if(!g) return;
@@ -667,6 +667,7 @@ async function api(caminho, opts){
   const r = await fetch(SYNC_URL+caminho, Object.assign({ cache:"no-store", headers:{ "Content-Type":"application/json", "X-Senha":senha } }, opts||{}));
   let d = null; try{ d = await r.json(); }catch(e){}
   if(r.status===401){ Y.senhaMsg = "Senha incorreta. Confira com o Mestre e tente de novo."; estado("senha"); }
+  if(r.status===429){ Y.senhaMsg = "Muitas tentativas seguidas. Aguarde um minuto e tente de novo."; estado("limite"); }
   return { status:r.status, d };
 }
 function pedirSenha(){
@@ -703,7 +704,7 @@ async function puxar(){
   if(Y.st!=="ok" && Y.st!=="pendente") estado("carregando");
   try{
     const r = await api("/bolsas");
-    if(r.status===401) return false;
+    if(r.status===401 || r.status===429) return false;
     if(r.status!==200 || !r.d || !r.d.bolsas){ estado("erro"); return false; }
     const antes = Y.carregado ? PJS.map(([id])=>Y.grupo[id].sha).join()+"|"+assinatura(S.inv) : null;
     PJS.forEach(([id])=>{ const b = r.d.bolsas[id]||{}; Y.grupo[id] = { inv:limparInv(b.inv), sha:b.sha||null, atualizado:b.atualizado||null }; });
@@ -751,7 +752,7 @@ async function enviar(){
       estado(pendente()?"pendente":"ok");
     }
     else if(r.status===409) conflito = true;
-    else if(r.status!==401) estado("erro");
+    else if(r.status!==401 && r.status!==429) estado("erro");
   }catch(e){ estado("offline"); }
   Y.enviando = false;
   if(conflito){ await puxar(); return; }

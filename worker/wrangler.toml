@@ -8,6 +8,17 @@ RAMO = "main"
 # origens que podem chamar o Worker (o site publicado e o servidor local de testes)
 ORIGENS = "https://shiruikhan.github.io,http://localhost:5178,http://localhost:5179"
 
+# Limite por IP: 30 requisições por minuto (contando a mesa inteira, se todos estiverem no mesmo Wi-Fi).
+# O uso normal fica bem abaixo disso; quem tenta adivinhar a senha fica preso a 30 tentativas por minuto.
+# period só aceita 10 ou 60 (segundos). namespace_id é um número qualquer, único na conta.
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
 # Segredos (não ficam neste arquivo):
 #   npx wrangler secret put GITHUB_TOKEN   -> token fine-grained, só o repositório de dados, Contents: Read and write
 #   npx wrangler secret put SENHA_MESA     -> a senha simples que os jogadores digitam
