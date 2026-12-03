@@ -259,6 +259,12 @@ function requisitos(it,v){
   }
   return out;
 }
+/* regras do item para leitura: o "efeito" completo (com a Maestria das armas); nas armas, precedido do dano */
+function regrasItem(it){
+  if(!it.efeito) return it.info||"";
+  const dano = String(it.info||"").split(" · ")[0];
+  return /^\d+d\d+|^1 /.test(dano) ? dano+" · "+it.efeito : it.efeito;
+}
 function itemSel(){ return ITENS.find(i=>i.id===S.sel.forja)||null; }
 function minUso(m){ const it=itemSel(); if(!it) return 0; const v=varAtual(it), p=v&&v.exige&&v.exige.parte?acharParte(v.exige.parte):null; return p&&p.k===m.k?1:0; }
 const qUso = m=>Math.min(m.qtd,Math.max(S.uso[m.k]|0,minUso(m)));
@@ -291,7 +297,7 @@ function detalheForja(){
       <div class="cabeca-txt">
         <div class="eyebrow">${esc(it.cat)}, com <b>${esc(FERR[it.ferramenta])}</b></div>
         <h2>${esc(it.nome)}</h2>
-        ${it.info?`<p class="info">${esc(it.info)}</p>`:""}
+        ${regrasItem(it)?`<p class="info">${esc(regrasItem(it))}</p>`:""}
       </div>
       ${temArte?placa(arte,va?nomeVar(va,it):it.nome):""}
     </header>

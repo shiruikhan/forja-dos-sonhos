@@ -18,7 +18,9 @@
    "custo": 200,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d4 perfurante · Acuidade, Arremesso, Leve"
+   "info": "1d4 perfurante · Acuidade, Arremesso, Leve",
+   "efeito": "Acuidade, Arremesso (6/18 m), Leve. Maestria (Ágil): o ataque extra de Leve entra na ação Atacar, sem gastar a Ação Bônus (uma vez por turno).",
+   "flavor": "Pequena o bastante para caber na bota; afiada o bastante para não precisar de mais."
   },
   {
    "id": "azagaia",
@@ -26,7 +28,9 @@
    "custo": 50,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d6 perfurante · Arremesso"
+   "info": "1d6 perfurante · Arremesso",
+   "efeito": "Arremesso (9/36 m). Maestria (Lentidão): ao acertar e causar dano, o alvo perde 3 m de Deslocamento até o início do seu próximo turno.",
+   "flavor": "Leve na mão, pesada no destino."
   },
   {
    "id": "foice",
@@ -34,7 +38,9 @@
    "custo": 100,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d4 cortante · Leve"
+   "info": "1d4 cortante · Leve",
+   "efeito": "Leve. Maestria (Ágil): o ataque extra de Leve entra na ação Atacar, sem gastar a Ação Bônus (uma vez por turno).",
+   "flavor": "Feita para o trigo. O trigo nunca reclamou."
   },
   {
    "id": "lanca",
@@ -42,7 +48,9 @@
    "custo": 100,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d6 perfurante · Arremesso, Versátil (1d8)"
+   "info": "1d6 perfurante · Arremesso, Versátil (1d8)",
+   "efeito": "Arremesso (6/18 m), Versátil (1d8 com as duas mãos). Maestria (Enfraquecer): ao acertar, o alvo tem Desvantagem no próximo ataque dele antes do início do seu próximo turno.",
+   "flavor": "A arma mais antiga do mundo ainda não saiu de moda."
   },
   {
    "id": "maca",
@@ -50,7 +58,9 @@
    "custo": 500,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d6 contundente"
+   "info": "1d6 contundente",
+   "efeito": "Sem propriedades especiais. Maestria (Enfraquecer): ao acertar, o alvo tem Desvantagem no próximo ataque dele antes do início do seu próximo turno.",
+   "flavor": "Não precisa de fio. Só de convicção."
   },
   {
    "id": "machadinha",
@@ -58,7 +68,9 @@
    "custo": 500,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d6 cortante · Arremesso, Leve"
+   "info": "1d6 cortante · Arremesso, Leve",
+   "efeito": "Arremesso (6/18 m), Leve. Maestria (Irritar): ao acertar e causar dano, Vantagem no seu próximo ataque contra o alvo até o fim do seu próximo turno.",
+   "flavor": "Racha lenha de dia e escudo de goblin à noite."
   },
   {
    "id": "martelo-leve",
@@ -66,7 +78,9 @@
    "custo": 200,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d4 contundente · Arremesso, Leve"
+   "info": "1d4 contundente · Arremesso, Leve",
+   "efeito": "Arremesso (6/18 m), Leve. Maestria (Ágil): o ataque extra de Leve entra na ação Atacar, sem gastar a Ação Bônus (uma vez por turno).",
+   "flavor": "O mesmo martelo que prega a ferradura prega a lição."
   },
   {
    "id": "alabarda",
@@ -74,7 +88,9 @@
    "custo": 2000,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d10 cortante · Duas Mãos, Extensão, Pesada"
+   "info": "1d10 cortante · Duas Mãos, Extensão, Pesada",
+   "efeito": "Duas Mãos, Extensão, Pesada. Maestria (Trespassar): ao acertar, ataque também outra criatura a até 1,5 m da primeira e ao seu alcance, sem somar o modificador ao dano (uma vez por turno).",
+   "flavor": "Machado, lança e gancho: a resposta da infantaria a tudo o que corre na sua direção."
   },
   {
    "id": "cimitarra",
@@ -82,7 +98,9 @@
    "custo": 2500,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d6 cortante · Acuidade, Leve"
+   "info": "1d6 cortante · Acuidade, Leve",
+   "efeito": "Acuidade, Leve. Maestria (Ágil): o ataque extra de Leve entra na ação Atacar, sem gastar a Ação Bônus (uma vez por turno).",
+   "flavor": "Curva como o vento do deserto, e igualmente fora de lugar na neve."
   },
   {
    "id": "espada-curta",
@@ -90,7 +108,9 @@
    "custo": 1000,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d6 perfurante · Acuidade, Leve"
+   "info": "1d6 perfurante · Acuidade, Leve",
+   "efeito": "Acuidade, Leve. Maestria (Irritar): ao acertar e causar dano, Vantagem no seu próximo ataque contra o alvo até o fim do seu próximo turno.",
+   "flavor": "Para quem prefere estar perto o bastante para ver o medo."
   },
   {
    "id": "espada-grande",
@@ -98,7 +118,9 @@
    "custo": 5000,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "2d6 cortante · Duas Mãos, Pesada"
+   "info": "2d6 cortante · Duas Mãos, Pesada",
+   "efeito": "Duas Mãos, Pesada. Maestria (Raspar): se errar, ainda causa dano igual ao modificador de atributo do ataque.",
+   "flavor": "Pesa como uma promessa feita diante do altar."
   },
   {
    "id": "espada-longa",
@@ -106,7 +128,9 @@
    "custo": 1500,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d8 cortante · Versátil (1d10)"
+   "info": "1d8 cortante · Versátil (1d10)",
+   "efeito": "Versátil (1d10 com as duas mãos). Maestria (Enfraquecer): ao acertar, o alvo tem Desvantagem no próximo ataque dele antes do início do seu próximo turno.",
+   "flavor": "A lâmina dos heróis das baladas. As baladas esquecem o peso."
   },
   {
    "id": "glaive",
@@ -114,7 +138,9 @@
    "custo": 2000,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d10 cortante · Duas Mãos, Extensão, Pesada"
+   "info": "1d10 cortante · Duas Mãos, Extensão, Pesada",
+   "efeito": "Duas Mãos, Extensão, Pesada. Maestria (Raspar): se errar, ainda causa dano igual ao modificador de atributo do ataque.",
+   "flavor": "Mantém o inimigo longe e a conversa curta."
   },
   {
    "id": "lanca-de-montaria",
@@ -122,7 +148,9 @@
    "custo": 1000,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d10 perfurante · Duas Mãos (a menos que montado), Extensão, Pesada"
+   "info": "1d10 perfurante · Duas Mãos (a menos que montado), Extensão, Pesada",
+   "efeito": "Duas Mãos (a menos que você esteja montado), Extensão, Pesada. Maestria (Derrubar): ao acertar, o alvo faz uma salvaguarda de Constituição (CD 8 + mod. do atributo + proficiência) ou fica Caído.",
+   "flavor": "No galope, ela não é uma arma. É uma avalanche."
   },
   {
    "id": "lanca-longa",
@@ -130,7 +158,9 @@
    "custo": 500,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d10 perfurante · Duas Mãos, Extensão, Pesada"
+   "info": "1d10 perfurante · Duas Mãos, Extensão, Pesada",
+   "efeito": "Duas Mãos, Extensão, Pesada. Maestria (Empurrar): ao acertar, empurra o alvo (Grande ou menor) até 3 m para longe de você.",
+   "flavor": "Três metros de freixo entre você e os dentes do problema."
   },
   {
    "id": "maca-estrela",
@@ -138,7 +168,9 @@
    "custo": 1500,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d8 perfurante"
+   "info": "1d8 perfurante",
+   "efeito": "Sem propriedades especiais. Maestria (Enfraquecer): ao acertar, o alvo tem Desvantagem no próximo ataque dele antes do início do seu próximo turno.",
+   "flavor": "Os espinhos garantem que ninguém esqueça o encontro."
   },
   {
    "id": "machado-de-batalha",
@@ -146,7 +178,9 @@
    "custo": 1000,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d8 cortante · Versátil (1d10)"
+   "info": "1d8 cortante · Versátil (1d10)",
+   "efeito": "Versátil (1d10 com as duas mãos). Maestria (Derrubar): ao acertar, o alvo faz uma salvaguarda de Constituição (CD 8 + mod. do atributo + proficiência) ou fica Caído.",
+   "flavor": "Barbas de anão e machados de batalha: ambos melhoram com o tempo."
   },
   {
    "id": "machado-grande",
@@ -154,7 +188,9 @@
    "custo": 3000,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d12 cortante · Duas Mãos, Pesada"
+   "info": "1d12 cortante · Duas Mãos, Pesada",
+   "efeito": "Duas Mãos, Pesada. Maestria (Trespassar): ao acertar, ataque também outra criatura a até 1,5 m da primeira e ao seu alcance, sem somar o modificador ao dano (uma vez por turno).",
+   "flavor": "Não existe pergunta que ele não responda num golpe só."
   },
   {
    "id": "malho",
@@ -162,7 +198,9 @@
    "custo": 1000,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "2d6 contundente · Duas Mãos, Pesada"
+   "info": "2d6 contundente · Duas Mãos, Pesada",
+   "efeito": "Duas Mãos, Pesada. Maestria (Derrubar): ao acertar, o alvo faz uma salvaguarda de Constituição (CD 8 + mod. do atributo + proficiência) ou fica Caído.",
+   "flavor": "Feito para quebrar pedra. Armadura é só pedra mais macia."
   },
   {
    "id": "mangual",
@@ -170,7 +208,9 @@
    "custo": 1000,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d8 contundente"
+   "info": "1d8 contundente",
+   "efeito": "Sem propriedades especiais. Maestria (Enfraquecer): ao acertar, o alvo tem Desvantagem no próximo ataque dele antes do início do seu próximo turno.",
+   "flavor": "A corrente torna o golpe imprevisível, inclusive para quem o dá."
   },
   {
    "id": "martelo-de-guerra",
@@ -178,7 +218,9 @@
    "custo": 1500,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d8 contundente · Versátil (1d10)"
+   "info": "1d8 contundente · Versátil (1d10)",
+   "efeito": "Versátil (1d10 com as duas mãos). Maestria (Empurrar): ao acertar, empurra o alvo (Grande ou menor) até 3 m para longe de você.",
+   "flavor": "Cada golpe soa como a bigorna que o criou."
   },
   {
    "id": "picareta-de-guerra",
@@ -186,7 +228,9 @@
    "custo": 500,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d8 perfurante · Versátil (1d10)"
+   "info": "1d8 perfurante · Versátil (1d10)",
+   "efeito": "Versátil (1d10 com as duas mãos). Maestria (Enfraquecer): ao acertar, o alvo tem Desvantagem no próximo ataque dele antes do início do seu próximo turno.",
+   "flavor": "Abre caminho em minas, muralhas e armaduras de placas."
   },
   {
    "id": "rapieira",
@@ -194,7 +238,9 @@
    "custo": 2500,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d8 perfurante · Acuidade"
+   "info": "1d8 perfurante · Acuidade",
+   "efeito": "Acuidade. Maestria (Irritar): ao acertar e causar dano, Vantagem no seu próximo ataque contra o alvo até o fim do seu próximo turno.",
+   "flavor": "Elegante, precisa e profundamente ofensiva."
   },
   {
    "id": "tridente",
@@ -202,7 +248,9 @@
    "custo": 500,
    "cat": "Armas corpo a corpo",
    "ferramenta": "ferreiro",
-   "info": "1d8 perfurante · Arremesso, Versátil (1d10)"
+   "info": "1d8 perfurante · Arremesso, Versátil (1d10)",
+   "efeito": "Arremesso (6/18 m), Versátil (1d10 com as duas mãos). Maestria (Derrubar): ao acertar, o alvo faz uma salvaguarda de Constituição (CD 8 + mod. do atributo + proficiência) ou fica Caído.",
+   "flavor": "Três pontas, porque uma só nunca bastou para o mar."
   },
   {
    "id": "cota-de-malha-parcial",
@@ -210,7 +258,9 @@
    "custo": 5000,
    "cat": "Armaduras",
    "ferramenta": "ferreiro",
-   "info": "Média · CA 13 + Des (máx. 2)"
+   "info": "Média · CA 13 + Des (máx. 2)",
+   "efeito": "Média. CA 13 + modificador de Destreza (máx. 2). Vestir: 5 minutos; tirar: 1 minuto.",
+   "flavor": "Anéis de ferro sob a túnica: ninguém vê, todo mundo sente."
   },
   {
    "id": "loriga-de-escamas",
@@ -218,7 +268,9 @@
    "custo": 5000,
    "cat": "Armaduras",
    "ferramenta": "ferreiro",
-   "info": "Média · CA 14 + Des (máx. 2) · Desvantagem em Furtividade"
+   "info": "Média · CA 14 + Des (máx. 2) · Desvantagem em Furtividade",
+   "efeito": "Média. CA 14 + modificador de Destreza (máx. 2). Desvantagem em testes de Destreza (Furtividade). Vestir: 5 minutos; tirar: 1 minuto.",
+   "flavor": "Escamas de aço sobrepostas, como as de um dragão que aprendeu humildade."
   },
   {
    "id": "couraca-peitoral",
@@ -226,7 +278,9 @@
    "custo": 40000,
    "cat": "Armaduras",
    "ferramenta": "ferreiro",
-   "info": "Média · CA 14 + Des (máx. 2)"
+   "info": "Média · CA 14 + Des (máx. 2)",
+   "efeito": "Média. CA 14 + modificador de Destreza (máx. 2). Vestir: 5 minutos; tirar: 1 minuto.",
+   "flavor": "Protege o coração. O resto é com você."
   },
   {
    "id": "placas-parcial",
@@ -234,7 +288,9 @@
    "custo": 75000,
    "cat": "Armaduras",
    "ferramenta": "ferreiro",
-   "info": "Média · CA 15 + Des (máx. 2) · Desvantagem em Furtividade"
+   "info": "Média · CA 15 + Des (máx. 2) · Desvantagem em Furtividade",
+   "efeito": "Média. CA 15 + modificador de Destreza (máx. 2). Desvantagem em testes de Destreza (Furtividade). Vestir: 5 minutos; tirar: 1 minuto.",
+   "flavor": "Metade de uma fortaleza, o dobro da agilidade."
   },
   {
    "id": "cota-de-aneis",
@@ -242,7 +298,9 @@
    "custo": 3000,
    "cat": "Armaduras",
    "ferramenta": "ferreiro",
-   "info": "Pesada · CA 14 · Desvantagem em Furtividade"
+   "info": "Pesada · CA 14 · Desvantagem em Furtividade",
+   "efeito": "Pesada. CA 14. Desvantagem em testes de Destreza (Furtividade). Vestir: 10 minutos; tirar: 5 minutos.",
+   "flavor": "Anéis costurados no couro: velha, barulhenta e confiável."
   },
   {
    "id": "cota-de-malha",
@@ -250,7 +308,9 @@
    "custo": 7500,
    "cat": "Armaduras",
    "ferramenta": "ferreiro",
-   "info": "Pesada · CA 16 · For 13 · Desvantagem em Furtividade"
+   "info": "Pesada · CA 16 · For 13 · Desvantagem em Furtividade",
+   "efeito": "Pesada. CA 16. Exige Força 13: sem ela, o Deslocamento cai 3 m. Desvantagem em testes de Destreza (Furtividade). Vestir: 10 minutos; tirar: 5 minutos.",
+   "flavor": "Dez mil anéis, e uma noite sem dormir para cada mil."
   },
   {
    "id": "armadura-de-talas",
@@ -258,7 +318,9 @@
    "custo": 20000,
    "cat": "Armaduras",
    "ferramenta": "ferreiro",
-   "info": "Pesada · CA 17 · For 15 · Desvantagem em Furtividade"
+   "info": "Pesada · CA 17 · For 15 · Desvantagem em Furtividade",
+   "efeito": "Pesada. CA 17. Exige Força 15: sem ela, o Deslocamento cai 3 m. Desvantagem em testes de Destreza (Furtividade). Vestir: 10 minutos; tirar: 5 minutos.",
+   "flavor": "Tiras de metal sobre couro: a muralha que anda."
   },
   {
    "id": "armadura-de-placas",
@@ -266,7 +328,9 @@
    "custo": 150000,
    "cat": "Armaduras",
    "ferramenta": "ferreiro",
-   "info": "Pesada · CA 18 · For 15 · Desvantagem em Furtividade"
+   "info": "Pesada · CA 18 · For 15 · Desvantagem em Furtividade",
+   "efeito": "Pesada. CA 18. Exige Força 15: sem ela, o Deslocamento cai 3 m. Desvantagem em testes de Destreza (Furtividade). Vestir: 10 minutos; tirar: 5 minutos.",
+   "flavor": "Feita sob medida. Quem a veste vira a medida de todos os outros."
   },
   {
    "id": "arpeu",
@@ -274,7 +338,9 @@
    "custo": 200,
    "cat": "Equipamento de ferro",
    "ferramenta": "ferreiro",
-   "info": ""
+   "info": "",
+   "efeito": "Ação Utilizar: lance o gancho num parapeito, beiral ou outro apoio a até 15 m e faça um teste de Destreza (Acrobacia) CD 13; se passar, ele se prende. Com uma corda amarrada, dá para escalar.",
+   "flavor": "Três garras de ferro e uma boa dose de otimismo."
   },
   {
    "id": "balas-arma-de-fogo",
@@ -282,7 +348,9 @@
    "custo": 300,
    "cat": "Equipamento de ferro",
    "ferramenta": "ferreiro",
-   "info": ""
+   "info": "",
+   "efeito": "10 balas de chumbo para armas de fogo. Depois da luta, gaste 1 minuto para recuperar metade da munição disparada.",
+   "flavor": "Chumbo fundido em molde: barulho, fumaça e um argumento difícil de rebater."
   },
   {
    "id": "balas-funda",
@@ -290,7 +358,9 @@
    "custo": 4,
    "cat": "Equipamento de ferro",
    "ferramenta": "ferreiro",
-   "info": ""
+   "info": "",
+   "efeito": "20 balas de ferro para funda. Depois da luta, gaste 1 minuto para recuperar metade da munição disparada.",
+   "flavor": "Mais redondas que pedra de rio, e bem mais doloridas."
   },
   {
    "id": "balde",
@@ -298,7 +368,9 @@
    "custo": 5,
    "cat": "Equipamento de ferro",
    "ferramenta": "ferreiro",
-   "info": ""
+   "info": "",
+   "efeito": "Comporta até 12 litros de líquido.",
+   "flavor": "Água do poço, neve derretida ou cerveja da taverna: ele não julga."
   },
   {
    "id": "corrente",
@@ -306,7 +378,9 @@
    "custo": 500,
    "cat": "Equipamento de ferro",
    "ferramenta": "ferreiro",
-   "info": ""
+   "info": "",
+   "efeito": "Ação Utilizar: com um teste de Força (Atletismo) CD 13, enrola a corrente numa criatura a até 1,5 m que esteja Agarrada, Incapacitada ou Contida. Com as pernas presas, ela fica Contida até escapar com uma ação e um teste de Destreza (Acrobacia) CD 18. Romper a corrente: Força (Atletismo) CD 20.",
+   "flavor": "Elos forjados para segurar o que não quer ser segurado."
   },
   {
    "id": "esferas-de-metal",
@@ -314,7 +388,9 @@
    "custo": 100,
    "cat": "Equipamento de ferro",
    "ferramenta": "ferreiro",
-   "info": ""
+   "info": "",
+   "efeito": "Ação Utilizar: espalha as esferas num quadrado de 3 m a até 3 m de você. Quem entra na área pela primeira vez num turno faz uma salvaguarda de Destreza CD 10 ou fica Caído. Recolhê-las leva 10 minutos.",
+   "flavor": "Mil passos certeiros terminam numa esfera de aço."
   },
   {
    "id": "estacas-de-ferro",
@@ -322,7 +398,9 @@
    "custo": 100,
    "cat": "Equipamento de ferro",
    "ferramenta": "ferreiro",
-   "info": ""
+   "info": "",
+   "efeito": "Feixe com 10. Ação Utilizar: com um objeto rombudo, crava uma estaca em madeira, terra ou fenda de rocha para travar uma porta ou ancorar uma corda.",
+   "flavor": "Onde a estaca entra, a montanha não discute."
   },
   {
    "id": "estrepes",
@@ -330,7 +408,9 @@
    "custo": 100,
    "cat": "Equipamento de ferro",
    "ferramenta": "ferreiro",
-   "info": ""
+   "info": "",
+   "efeito": "Ação Utilizar: espalha os estrepes num quadrado de 1,5 m a até 1,5 m de você. Quem entra na área faz uma salvaguarda de Destreza CD 15 ou sofre 1 de dano perfurante e fica com Deslocamento 0 até o início do próximo turno dele. Recolhê-los leva 10 minutos.",
+   "flavor": "Pequenos, pontudos e sempre com a ponta errada para cima."
   },
   {
    "id": "panela-de-ferro",
@@ -338,7 +418,9 @@
    "custo": 200,
    "cat": "Equipamento de ferro",
    "ferramenta": "ferreiro",
-   "info": ""
+   "info": "",
+   "efeito": "Comporta até 4 litros.",
+   "flavor": "Já cozinhou ensopado para mercenários, mineiros e um anão muito exigente."
   },
   {
    "id": "pe-de-cabra",
@@ -346,7 +428,9 @@
    "custo": 200,
    "cat": "Equipamento de ferro",
    "ferramenta": "ferreiro",
-   "info": ""
+   "info": "",
+   "efeito": "Vantagem em testes de Força quando a alavanca ajuda, como forçar portas, baús e tampas.",
+   "flavor": "A chave universal dos ladrões honestos."
   },
   {
    "id": "kit-de-afiacao",
@@ -354,7 +438,8 @@
    "custo": 1000,
    "cat": "Equipamento de ferro",
    "ferramenta": "ferreiro",
-   "info": "Pedra de amolar, óleo e lima. Com 10 minutos de trabalho, afia uma arma que cause dano cortante ou perfurante: +1 nas jogadas de dano dela pelos próximos 3 combates. Gasta-se ao usar"
+   "info": "Pedra de amolar, óleo e lima. Com 10 minutos de trabalho, afia uma arma que cause dano cortante ou perfurante: +1 nas jogadas de dano dela pelos próximos 3 combates. Gasta-se ao usar",
+   "flavor": "Fio novo, coragem nova."
   },
   {
    "id": "cravos-para-botas-ferreiro",
@@ -362,7 +447,8 @@
    "custo": 500,
    "cat": "Equipamento de ferro",
    "ferramenta": "ferreiro",
-   "info": "Presos às botas: neve e gelo não contam como Terreno Difícil, e Vantagem nos testes e salvaguardas para não cair Derrubado no gelo"
+   "info": "Presos às botas: neve e gelo não contam como Terreno Difícil, e Vantagem nos testes e salvaguardas para não cair Derrubado no gelo",
+   "flavor": "Morda o gelo antes que o gelo morda você."
   },
   {
    "id": "contrapeso-de-arma-ferreiro",
@@ -370,7 +456,8 @@
    "custo": 1000,
    "cat": "Equipamento de ferro",
    "ferramenta": "ferreiro",
-   "info": "Com 10 minutos de trabalho, ajusta uma arma que cause dano contundente: +1 nas jogadas de dano dela pelos próximos 3 combates. Gasta-se ao usar"
+   "info": "Com 10 minutos de trabalho, ajusta uma arma que cause dano contundente: +1 nas jogadas de dano dela pelos próximos 3 combates. Gasta-se ao usar",
+   "flavor": "O equilíbrio certo transforma um golpe bom num golpe inesquecível."
   },
   {
    "id": "grampos-de-escalada-ferreiro",
@@ -378,7 +465,8 @@
    "custo": 500,
    "cat": "Equipamento de ferro",
    "ferramenta": "ferreiro",
-   "info": "Vantagem em testes de Força (Atletismo) para escalar gelo ou rocha"
+   "info": "Vantagem em testes de Força (Atletismo) para escalar gelo ou rocha",
+   "flavor": "Para quando a montanha decide que você não deve subir."
   },
   {
    "id": "antitoxina",
@@ -386,7 +474,9 @@
    "custo": 5000,
    "cat": "Ervas e poções",
    "ferramenta": "herbalismo",
-   "info": "Vantagem em salvaguardas contra Envenenado"
+   "info": "Vantagem em salvaguardas contra Envenenado",
+   "efeito": "Ação Bônus: beba para ter Vantagem por 1 hora nas salvaguardas para evitar ou encerrar a condição Envenenado.",
+   "flavor": "Amarga como fel. Doce como estar vivo amanhã."
   },
   {
    "id": "kit-curandeiro",
@@ -394,7 +484,9 @@
    "custo": 500,
    "cat": "Ervas e poções",
    "ferramenta": "herbalismo",
-   "info": "10 usos"
+   "info": "10 usos",
+   "efeito": "10 usos. Ação Utilizar: gaste um uso para estabilizar uma criatura Inconsciente com 0 pontos de vida, sem teste de Sabedoria (Medicina).",
+   "flavor": "Linho limpo, agulha curva e mãos que não tremem."
   },
   {
    "id": "pocao-de-cura",
@@ -403,6 +495,8 @@
    "cat": "Ervas e poções",
    "ferramenta": "herbalismo",
    "info": "Regra do PHB: 25 PO de matéria-prima e 1 dia de trabalho",
+   "efeito": "Ação Bônus: beba ou dê a uma criatura a até 1,5 m de você. Ela recupera 2d4 + 2 pontos de vida.",
+   "flavor": "Vermelha como brasa e morna mesmo no frio. Tem gosto de canela e ferro.",
    "regra": "pocao-cura"
   },
   {
@@ -411,7 +505,9 @@
    "custo": 1,
    "cat": "Ervas e poções",
    "ferramenta": "herbalismo",
-   "info": ""
+   "info": "",
+   "efeito": "Por 1 hora, emite Luz Plena num raio de 1,5 m e Meia-luz por mais 1,5 m.",
+   "flavor": "Uma chama pequena contra a noite inteira."
   },
   {
    "id": "cha-de-raiz-quente-herbalismo",
@@ -419,7 +515,8 @@
    "custo": 500,
    "cat": "Ervas e poções",
    "ferramenta": "herbalismo",
-   "info": "Bebido durante um Descanso Curto, remove 1 nível de Exaustão causado pelo frio. Uma vez por dia por criatura"
+   "info": "Bebido durante um Descanso Curto, remove 1 nível de Exaustão causado pelo frio. Uma vez por dia por criatura",
+   "flavor": "Gengibre-da-neve e casca de bétula: aquece de dentro para fora."
   },
   {
    "id": "unguento-queimadura-frio-herbalismo",
@@ -427,7 +524,8 @@
    "custo": 1000,
    "cat": "Ervas e poções",
    "ferramenta": "herbalismo",
-   "info": "Ação Utilizar: a criatura recupera 1d4 PV, ou 2d4 se o dano que sofreu desde o último descanso foi gélido. Uma dose"
+   "info": "Ação Utilizar: a criatura recupera 1d4 PV, ou 2d4 se o dano que sofreu desde o último descanso foi gélido. Uma dose",
+   "flavor": "Cheira a resina e menta. A pele agradece."
   },
   {
    "id": "racoes",
@@ -435,7 +533,9 @@
    "custo": 50,
    "cat": "Provisões",
    "ferramenta": "cozinheiro",
-   "info": "Comida para 1 dia"
+   "info": "Comida para 1 dia",
+   "efeito": "Comida seca para 1 dia: carne-seca, frutas secas, biscoito duro e nozes.",
+   "flavor": "Ninguém lembra do gosto. Todos lembram de quando acabou."
   },
   {
    "id": "caldo-concentrado-cozinheiro",
@@ -443,7 +543,8 @@
    "custo": 100,
    "cat": "Provisões",
    "ferramenta": "cozinheiro",
-   "info": "Refeição quente que não precisa de fogo. Quem come ganha PV temporários iguais ao seu bônus de proficiência, por 1 hora"
+   "info": "Refeição quente que não precisa de fogo. Quem come ganha PV temporários iguais ao seu bônus de proficiência, por 1 hora",
+   "flavor": "Ferve a neve, junta o tablete, e o mundo fica um pouco menos frio."
   },
   {
    "id": "pocao-concentracao-1",
@@ -454,6 +555,7 @@
    "cat": "Poções de Concentração",
    "ferramenta": "herbalismo",
    "info": "Restaura 1 espaço de magia gasto de até 1º nível. Só funciona se ainda houver espaços livres ao beber; não restaura mais de 1 espaço.",
+   "flavor": "Azul-pálida, com gosto de manhã clara.",
    "exige": {
     "essencia": "essencia",
     "qtd": 1
@@ -468,6 +570,7 @@
    "cat": "Poções de Concentração",
    "ferramenta": "herbalismo",
    "info": "Restaura 1 espaço de magia gasto de até 2º nível. Só funciona se ainda houver espaços livres ao beber; não restaura mais de 1 espaço.",
+   "flavor": "Um brilho prateado gira no fundo do frasco.",
    "exige": {
     "essencia": "concentrada",
     "qtd": 1
@@ -482,6 +585,7 @@
    "cat": "Poções de Concentração",
    "ferramenta": "herbalismo",
    "info": "Restaura 1 espaço de magia gasto de até 3º nível. Só funciona se ainda houver espaços livres ao beber; não restaura mais de 1 espaço.",
+   "flavor": "Densa como mercúrio; zumbe baixinho quando destampada.",
    "exige": {
     "essencia": "concentrada",
     "qtd": 2
@@ -493,7 +597,9 @@
    "custo": 1000,
    "cat": "Armaduras",
    "ferramenta": "coureiro",
-   "info": "Leve · CA 11 + Des"
+   "info": "Leve · CA 11 + Des",
+   "efeito": "Leve. CA 11 + modificador de Destreza. Vestir: 1 minuto; tirar: 1 minuto.",
+   "flavor": "Couro fervido em cera e óleo: dobra, mas não cede."
   },
   {
    "id": "couro-batido-coureiro",
@@ -501,7 +607,9 @@
    "custo": 4500,
    "cat": "Armaduras",
    "ferramenta": "coureiro",
-   "info": "Leve · CA 12 + Des"
+   "info": "Leve · CA 12 + Des",
+   "efeito": "Leve. CA 12 + modificador de Destreza. Vestir: 1 minuto; tirar: 1 minuto.",
+   "flavor": "Rebites de ferro em couro grosso: leveza com dentes."
   },
   {
    "id": "gibao-de-peles-coureiro",
@@ -509,7 +617,9 @@
    "custo": 1000,
    "cat": "Armaduras",
    "ferramenta": "coureiro",
-   "info": "Média · CA 12 + Des (máx. 2)"
+   "info": "Média · CA 12 + Des (máx. 2)",
+   "efeito": "Média. CA 12 + modificador de Destreza (máx. 2). Vestir: 5 minutos; tirar: 1 minuto.",
+   "flavor": "Pele de urso por fora, calor de lareira por dentro."
   },
   {
    "id": "chicote-coureiro",
@@ -517,7 +627,9 @@
    "custo": 200,
    "cat": "Armas corpo a corpo",
    "ferramenta": "coureiro",
-   "info": "1d4 cortante · Acuidade, Extensão"
+   "info": "1d4 cortante · Acuidade, Extensão",
+   "efeito": "Acuidade, Extensão. Maestria (Lentidão): ao acertar e causar dano, o alvo perde 3 m de Deslocamento até o início do seu próximo turno.",
+   "flavor": "Estala como trovão e alcança mais longe do que parece."
   },
   {
    "id": "funda-coureiro",
@@ -525,56 +637,72 @@
    "custo": 10,
    "cat": "Armas à distância",
    "ferramenta": "coureiro",
-   "info": "1d4 contundente · Munição (alcance 9/36; Bala)"
+   "info": "1d4 contundente · Munição (alcance 9/36; Bala)",
+   "efeito": "Munição (alcance 9/36 m; Bala). Maestria (Lentidão): ao acertar e causar dano, o alvo perde 3 m de Deslocamento até o início do seu próximo turno.",
+   "flavor": "Gigantes já caíram por menos."
   },
   {
    "id": "algibeira-coureiro",
    "nome": "Algibeira",
    "custo": 50,
    "cat": "Couro e bolsas",
-   "ferramenta": "coureiro"
+   "ferramenta": "coureiro",
+   "efeito": "Comporta até 3 kg.",
+   "flavor": "Moedas, um dente de lobo e um amuleto da sorte que nunca funcionou."
   },
   {
    "id": "aljava-coureiro",
    "nome": "Aljava",
    "custo": 100,
    "cat": "Couro e bolsas",
-   "ferramenta": "coureiro"
+   "ferramenta": "coureiro",
+   "efeito": "Comporta até 20 flechas.",
+   "flavor": "Ao alcance da mão, no ritmo da respiração."
   },
   {
    "id": "cantil-coureiro",
    "nome": "Cantil",
    "custo": 20,
    "cat": "Couro e bolsas",
-   "ferramenta": "coureiro"
+   "ferramenta": "coureiro",
+   "efeito": "Comporta 2 litros de líquido.",
+   "flavor": "A primeira coisa que se enche e a última que se esquece."
   },
   {
    "id": "estojo-de-mapa-ou-pergaminho-coureiro",
    "nome": "Estojo de Mapa ou Pergaminho",
    "custo": 100,
    "cat": "Couro e bolsas",
-   "ferramenta": "coureiro"
+   "ferramenta": "coureiro",
+   "efeito": "Comporta até 10 folhas de papel ou 5 de pergaminho.",
+   "flavor": "Onde os mapas dormem secos, mesmo na nevasca."
   },
   {
    "id": "estojo-de-virotes-de-besta-coureiro",
    "nome": "Estojo de Virotes de Besta",
    "custo": 100,
    "cat": "Couro e bolsas",
-   "ferramenta": "coureiro"
+   "ferramenta": "coureiro",
+   "efeito": "Comporta até 20 virotes.",
+   "flavor": "Virotes em fila, como soldados esperando a ordem."
   },
   {
    "id": "mochila-coureiro",
    "nome": "Mochila",
    "custo": 200,
    "cat": "Couro e bolsas",
-   "ferramenta": "coureiro"
+   "ferramenta": "coureiro",
+   "efeito": "Comporta até 15 kg.",
+   "flavor": "Tudo o que você tem, nas suas costas, ladeira acima."
   },
   {
    "id": "pergaminho-coureiro",
    "nome": "Pergaminho",
    "custo": 10,
    "cat": "Couro e bolsas",
-   "ferramenta": "coureiro"
+   "ferramenta": "coureiro",
+   "efeito": "Uma folha; cabe cerca de 250 palavras escritas à mão.",
+   "flavor": "Pele curtida até virar promessa escrita."
   },
   {
    "id": "casaco-de-peles-coureiro",
@@ -582,7 +710,8 @@
    "custo": 1000,
    "cat": "Couro e bolsas",
    "ferramenta": "coureiro",
-   "info": "Conta como roupa de clima frio: quem o veste passa automaticamente na salvaguarda contra frio extremo"
+   "info": "Conta como roupa de clima frio: quem o veste passa automaticamente na salvaguarda contra frio extremo",
+   "flavor": "Pele de lobo do inverno: o vento bate e desiste."
   },
   {
    "id": "graxa-de-couro-coureiro",
@@ -590,7 +719,8 @@
    "custo": 200,
    "cat": "Couro e bolsas",
    "ferramenta": "coureiro",
-   "info": "Impermeabiliza uma armadura de couro, botas ou mochila por uma semana: o que está dentro não molha nem congela"
+   "info": "Impermeabiliza uma armadura de couro, botas ou mochila por uma semana: o que está dentro não molha nem congela",
+   "flavor": "Cheiro de sebo e cera: o cheiro de botas secas."
   },
   {
    "id": "correias-de-ancoragem-coureiro",
@@ -598,7 +728,8 @@
    "custo": 500,
    "cat": "Couro e bolsas",
    "ferramenta": "coureiro",
-   "info": "Vantagem em testes e salvaguardas contra ser empurrado ou derrubado por vento forte ou pelo ataque de asas de uma criatura"
+   "info": "Vantagem em testes e salvaguardas contra ser empurrado ou derrubado por vento forte ou pelo ataque de asas de uma criatura",
+   "flavor": "Presas ao chão, presas ao cinto, presas à vida."
   },
   {
    "id": "acido-alquimista",
@@ -606,7 +737,9 @@
    "custo": 2500,
    "cat": "Alquimia",
    "ferramenta": "alquimista",
-   "info": "Frasco arremessável: substitui um ataque"
+   "info": "Frasco arremessável: substitui um ataque",
+   "efeito": "Substitui um ataque da ação Atacar: arremesse o frasco numa criatura ou objeto a até 6 m. O alvo faz uma salvaguarda de Destreza (CD 8 + mod. de Destreza + bônus de proficiência) ou sofre 2d6 de dano ácido.",
+   "flavor": "Não toque na rolha. Aliás, nem olhe muito para ela."
   },
   {
    "id": "fogo-alquimico-alquimista",
@@ -614,7 +747,9 @@
    "custo": 5000,
    "cat": "Alquimia",
    "ferramenta": "alquimista",
-   "info": "Frasco arremessável: substitui um ataque"
+   "info": "Frasco arremessável: substitui um ataque",
+   "efeito": "Substitui um ataque da ação Atacar: arremesse o frasco numa criatura ou objeto a até 6 m. O alvo faz uma salvaguarda de Destreza (CD 8 + mod. de Destreza + bônus de proficiência) ou sofre 1d4 de dano ígneo e fica Em Chamas.",
+   "flavor": "Fogo líquido: acende ao contato com o ar e com o arrependimento."
   },
   {
    "id": "oleo-alquimista",
@@ -622,28 +757,36 @@
    "custo": 10,
    "cat": "Alquimia",
    "ferramenta": "alquimista",
-   "info": "Cobre criatura, objeto ou área; serve de combustível"
+   "info": "Cobre criatura, objeto ou área; serve de combustível",
+   "efeito": "Substitui um ataque: arremesse a até 6 m; o alvo faz uma salvaguarda de Destreza (CD 8 + mod. de Destreza + bônus de proficiência) ou fica encharcado e sofre 5 de dano ígneo extra se receber dano ígneo antes de o óleo secar (1 minuto). Ação Utilizar: derrame num quadrado de 1,5 m; aceso, queima por 2 rodadas e causa 5 de dano ígneo a quem entra ou termina o turno ali. Abastece uma lamparina por 6 horas.",
+   "flavor": "Escorrega, mancha e queima. Às vezes, tudo ao mesmo tempo."
   },
   {
    "id": "bolsa-de-componentes-alquimista",
    "nome": "Bolsa de Componentes",
    "custo": 2500,
    "cat": "Alquimia",
-   "ferramenta": "alquimista"
+   "ferramenta": "alquimista",
+   "efeito": "Bolsa à prova d'água com compartimentos para os componentes materiais sem custo das suas magias.",
+   "flavor": "Asa de morcego, pó de prata, um grilo seco. Nada fora do lugar."
   },
   {
    "id": "papel-alquimista",
    "nome": "Papel",
    "custo": 20,
    "cat": "Alquimia",
-   "ferramenta": "alquimista"
+   "ferramenta": "alquimista",
+   "efeito": "Uma folha; cabe cerca de 250 palavras escritas à mão.",
+   "flavor": "Fino como neve recém-caída, e igualmente fácil de manchar."
   },
   {
    "id": "perfume-alquimista",
    "nome": "Perfume",
    "custo": 500,
    "cat": "Alquimia",
-   "ferramenta": "alquimista"
+   "ferramenta": "alquimista",
+   "efeito": "Frasco de fragrância fina, com algumas doses.",
+   "flavor": "Lavanda e almíscar: o cheiro de quem nunca dormiu num estábulo."
   },
   {
    "id": "sal-de-degelo-alquimista",
@@ -651,7 +794,8 @@
    "custo": 500,
    "cat": "Alquimia",
    "ferramenta": "alquimista",
-   "info": "Ação Utilizar: derrete o gelo num quadrado de 3 m, que deixa de ser Terreno Difícil até o fim da cena"
+   "info": "Ação Utilizar: derrete o gelo num quadrado de 3 m, que deixa de ser Terreno Difícil até o fim da cena",
+   "flavor": "Espalhe, espere, e a estrada volta a ser estrada."
   },
   {
    "id": "po-de-pederneira-alquimista",
@@ -659,7 +803,8 @@
    "custo": 200,
    "cat": "Alquimia",
    "ferramenta": "alquimista",
-   "info": "Acende fogo com uma Ação Bônus, mesmo com vento ou lenha úmida. 5 usos"
+   "info": "Acende fogo com uma Ação Bônus, mesmo com vento ou lenha úmida. 5 usos",
+   "flavor": "Uma pitada, uma faísca, e a fogueira nasce mesmo na tempestade."
   },
   {
    "id": "oleo-termico-alquimista",
@@ -667,7 +812,8 @@
    "custo": 1000,
    "cat": "Alquimia",
    "ferramenta": "alquimista",
-   "info": "Passado na pele, por 8 horas quem o usa passa automaticamente nas salvaguardas contra frio extremo, como com roupas de clima frio"
+   "info": "Passado na pele, por 8 horas quem o usa passa automaticamente nas salvaguardas contra frio extremo, como com roupas de clima frio",
+   "flavor": "Arde por um instante, aquece pelo dia inteiro."
   },
   {
    "id": "cajado-entalhador",
@@ -675,7 +821,9 @@
    "custo": 20,
    "cat": "Armas corpo a corpo",
    "ferramenta": "entalhador",
-   "info": "1d6 contundente · Versátil (1d8)"
+   "info": "1d6 contundente · Versátil (1d8)",
+   "efeito": "Versátil (1d8 com as duas mãos). Maestria (Derrubar): ao acertar, o alvo faz uma salvaguarda de Constituição (CD 8 + mod. do atributo + proficiência) ou fica Caído.",
+   "flavor": "Entalhado com marcas de trilha: apoia o passo e quebra o joelho alheio."
   },
   {
    "id": "clava-entalhador",
@@ -683,7 +831,9 @@
    "custo": 10,
    "cat": "Armas corpo a corpo",
    "ferramenta": "entalhador",
-   "info": "1d4 contundente · Leve"
+   "info": "1d4 contundente · Leve",
+   "efeito": "Leve. Maestria (Lentidão): ao acertar e causar dano, o alvo perde 3 m de Deslocamento até o início do seu próximo turno.",
+   "flavor": "O argumento mais antigo das tavernas."
   },
   {
    "id": "clava-grande-entalhador",
@@ -691,7 +841,9 @@
    "custo": 20,
    "cat": "Armas corpo a corpo",
    "ferramenta": "entalhador",
-   "info": "1d8 contundente · Duas Mãos"
+   "info": "1d8 contundente · Duas Mãos",
+   "efeito": "Duas Mãos. Maestria (Empurrar): ao acertar, empurra o alvo (Grande ou menor) até 3 m para longe de você.",
+   "flavor": "Simples, pesada e absolutamente convincente."
   },
   {
    "id": "dardo-entalhador",
@@ -699,7 +851,9 @@
    "custo": 5,
    "cat": "Armas à distância",
    "ferramenta": "entalhador",
-   "info": "1d4 perfurante · Acuidade, Arremesso (alcance 6/18)"
+   "info": "1d4 perfurante · Acuidade, Arremesso (alcance 6/18)",
+   "efeito": "Acuidade, Arremesso (6/18 m). Maestria (Irritar): ao acertar e causar dano, Vantagem no seu próximo ataque contra o alvo até o fim do seu próximo turno.",
+   "flavor": "Pequeno, silencioso e sempre em maior número."
   },
   {
    "id": "arco-curto-entalhador",
@@ -707,7 +861,9 @@
    "custo": 2500,
    "cat": "Armas à distância",
    "ferramenta": "entalhador",
-   "info": "1d6 perfurante · Duas Mãos, Munição (alcance 24/96; Flecha)"
+   "info": "1d6 perfurante · Duas Mãos, Munição (alcance 24/96; Flecha)",
+   "efeito": "Duas Mãos, Munição (alcance 24/96 m; Flecha). Maestria (Irritar): ao acertar e causar dano, Vantagem no seu próximo ataque contra o alvo até o fim do seu próximo turno.",
+   "flavor": "Rápido de puxar, fácil de levar pela mata."
   },
   {
    "id": "arco-longo-entalhador",
@@ -715,7 +871,9 @@
    "custo": 5000,
    "cat": "Armas à distância",
    "ferramenta": "entalhador",
-   "info": "1d8 perfurante · Duas Mãos, Munição (alcance 45/180; Flecha)"
+   "info": "1d8 perfurante · Duas Mãos, Munição (alcance 45/180; Flecha), Pesada",
+   "efeito": "Duas Mãos, Munição (alcance 45/180 m; Flecha), Pesada. Maestria (Lentidão): ao acertar e causar dano, o alvo perde 3 m de Deslocamento até o início do seu próximo turno.",
+   "flavor": "Teixo curado por três invernos: a corda canta antes de o alvo cair."
   },
   {
    "id": "besta-leve-entalhador",
@@ -723,7 +881,9 @@
    "custo": 2500,
    "cat": "Armas à distância",
    "ferramenta": "entalhador",
-   "info": "1d8 perfurante · Duas Mãos, Munição (alcance 24/96; Virote)"
+   "info": "1d8 perfurante · Duas Mãos, Munição (alcance 24/96; Virote), Recarga",
+   "efeito": "Duas Mãos, Munição (alcance 24/96 m; Virote), Recarga. Maestria (Lentidão): ao acertar e causar dano, o alvo perde 3 m de Deslocamento até o início do seu próximo turno.",
+   "flavor": "Com ela nas mãos, qualquer camponês vira soldado."
   },
   {
    "id": "besta-de-mao-entalhador",
@@ -731,7 +891,9 @@
    "custo": 7500,
    "cat": "Armas à distância",
    "ferramenta": "entalhador",
-   "info": "1d6 perfurante · Leve, Munição (alcance 9/36; Virote), Recarga"
+   "info": "1d6 perfurante · Leve, Munição (alcance 9/36; Virote), Recarga",
+   "efeito": "Leve, Munição (alcance 9/36 m; Virote), Recarga. Maestria (Irritar): ao acertar e causar dano, Vantagem no seu próximo ataque contra o alvo até o fim do seu próximo turno.",
+   "flavor": "Cabe sob a capa. Cabe numa conversa tensa."
   },
   {
    "id": "besta-pesada-entalhador",
@@ -739,7 +901,9 @@
    "custo": 5000,
    "cat": "Armas à distância",
    "ferramenta": "entalhador",
-   "info": "1d10 perfurante · Duas Mãos, Munição (alcance 30/120; Virote)"
+   "info": "1d10 perfurante · Duas Mãos, Munição (alcance 30/120; Virote), Pesada, Recarga",
+   "efeito": "Duas Mãos, Munição (alcance 30/120 m; Virote), Pesada, Recarga. Maestria (Empurrar): ao acertar, empurra o alvo (Grande ou menor) até 3 m para longe de você.",
+   "flavor": "Demora a carregar. O alvo não demora a cair."
   },
   {
    "id": "zarabatana-entalhador",
@@ -747,35 +911,45 @@
    "custo": 1000,
    "cat": "Armas à distância",
    "ferramenta": "entalhador",
-   "info": "1 perfurante · Munição (alcance 7,5/30; Agulha), Recarga"
+   "info": "1 perfurante · Munição (alcance 7,5/30; Agulha), Recarga",
+   "efeito": "Munição (alcance 7,5/30 m; Agulha), Recarga. Maestria (Irritar): ao acertar e causar dano, Vantagem no seu próximo ataque contra o alvo até o fim do seu próximo turno.",
+   "flavor": "Um sopro, uma picada, um silêncio."
   },
   {
    "id": "flechas-20-entalhador",
    "nome": "Flechas (20)",
    "custo": 100,
    "cat": "Munição",
-   "ferramenta": "entalhador"
+   "ferramenta": "entalhador",
+   "efeito": "20 flechas para arco. Depois da luta, gaste 1 minuto para recuperar metade da munição disparada.",
+   "flavor": "Penas de ganso cinzento e pontas de ferro batido: vinte chances."
   },
   {
    "id": "virotes-20-entalhador",
    "nome": "Virotes (20)",
    "custo": 100,
    "cat": "Munição",
-   "ferramenta": "entalhador"
+   "ferramenta": "entalhador",
+   "efeito": "20 virotes para besta. Depois da luta, gaste 1 minuto para recuperar metade da munição disparada.",
+   "flavor": "Curtos, grossos e teimosos como quem os dispara."
   },
   {
    "id": "agulhas-50-entalhador",
    "nome": "Agulhas de Zarabatana (50)",
    "custo": 100,
    "cat": "Munição",
-   "ferramenta": "entalhador"
+   "ferramenta": "entalhador",
+   "efeito": "50 agulhas para zarabatana. Depois da luta, gaste 1 minuto para recuperar metade da munição disparada.",
+   "flavor": "Finas como espinho de pinheiro, e quase tão fáceis de perder."
   },
   {
    "id": "caneta-tinteiro-entalhador",
    "nome": "Caneta Tinteiro",
    "custo": 2,
    "cat": "Equipamento diverso",
-   "ferramenta": "entalhador"
+   "ferramenta": "entalhador",
+   "efeito": "Com tinta, serve para escrever ou desenhar.",
+   "flavor": "Mais afiada que muita espada, segundo os escribas."
   },
   {
    "id": "apito-de-osso-entalhador",
@@ -783,7 +957,8 @@
    "custo": 100,
    "cat": "Equipamento diverso",
    "ferramenta": "entalhador",
-   "info": "Som agudo ouvido a até 600 m, mesmo em nevasca"
+   "info": "Som agudo ouvido a até 600 m, mesmo em nevasca",
+   "flavor": "Osso de alce oco: um grito que atravessa a nevasca."
   },
   {
    "id": "oculos-de-fenda-entalhador",
@@ -791,161 +966,206 @@
    "custo": 500,
    "cat": "Equipamento diverso",
    "ferramenta": "entalhador",
-   "info": "Evita a cegueira da neve: sem Desvantagem em Sabedoria (Percepção) à luz do dia sobre a neve"
+   "info": "Evita a cegueira da neve: sem Desvantagem em Sabedoria (Percepção) à luz do dia sobre a neve",
+   "flavor": "Osso entalhado com uma fenda estreita: o truque dos caçadores do norte."
   },
   {
    "id": "foco-arcano-cajado-entalhador",
    "nome": "Foco Arcano: Cajado",
    "custo": 500,
    "cat": "Focos e símbolos",
-   "ferramenta": "entalhador"
+   "ferramenta": "entalhador",
+   "efeito": "Foco de conjuração para Feiticeiros, Bruxos e Magos: substitui os componentes materiais sem custo indicado. Também serve de bordão (1d6 contundente, Versátil 1d8).",
+   "flavor": "Madeira viva entalhada com runas que ninguém ensinou ao artesão."
   },
   {
    "id": "foco-arcano-cetro-entalhador",
    "nome": "Foco Arcano: Cetro",
    "custo": 1000,
    "cat": "Focos e símbolos",
-   "ferramenta": "entalhador"
+   "ferramenta": "entalhador",
+   "efeito": "Foco de conjuração para Feiticeiros, Bruxos e Magos: substitui os componentes materiais sem custo indicado.",
+   "flavor": "Madeira escura e polida: a magia gosta de ter onde se apoiar."
   },
   {
    "id": "foco-arcano-cristal-entalhador",
    "nome": "Foco Arcano: Cristal",
    "custo": 1000,
    "cat": "Focos e símbolos",
-   "ferramenta": "entalhador"
+   "ferramenta": "entalhador",
+   "efeito": "Foco de conjuração para Feiticeiros, Bruxos e Magos: substitui os componentes materiais sem custo indicado.",
+   "flavor": "Cristal de rocha preso em raízes entalhadas, frio ao toque."
   },
   {
    "id": "foco-arcano-orbe-entalhador",
    "nome": "Foco Arcano: Orbe",
    "custo": 2000,
    "cat": "Focos e símbolos",
-   "ferramenta": "entalhador"
+   "ferramenta": "entalhador",
+   "efeito": "Foco de conjuração para Feiticeiros, Bruxos e Magos: substitui os componentes materiais sem custo indicado.",
+   "flavor": "Uma esfera de madeira polida que parece mais pesada por dentro."
   },
   {
    "id": "foco-arcano-varinha-entalhador",
    "nome": "Foco Arcano: Varinha",
    "custo": 1000,
    "cat": "Focos e símbolos",
-   "ferramenta": "entalhador"
+   "ferramenta": "entalhador",
+   "efeito": "Foco de conjuração para Feiticeiros, Bruxos e Magos: substitui os componentes materiais sem custo indicado.",
+   "flavor": "Uma vara reta de teixo, cortada na lua nova."
   },
   {
    "id": "foco-druidico-cajado-de-madeira-entalhador",
    "nome": "Foco Druídico: Cajado de madeira",
    "custo": 500,
    "cat": "Focos e símbolos",
-   "ferramenta": "entalhador"
+   "ferramenta": "entalhador",
+   "efeito": "Foco de conjuração para Druidas e Patrulheiros: substitui os componentes materiais sem custo indicado. Também serve de bordão (1d6 contundente, Versátil 1d8).",
+   "flavor": "Galho caído de um carvalho antigo. Ainda brota na primavera."
   },
   {
    "id": "foco-druidico-ramo-de-visco-entalhador",
    "nome": "Foco Druídico: Ramo de visco",
    "custo": 100,
    "cat": "Focos e símbolos",
-   "ferramenta": "entalhador"
+   "ferramenta": "entalhador",
+   "efeito": "Foco de conjuração para Druidas e Patrulheiros: substitui os componentes materiais sem custo indicado.",
+   "flavor": "Colhido com foice de ouro, diz a tradição. Ou de bronze, se o ouro faltou."
   },
   {
    "id": "foco-druidico-varinha-de-teixo-entalhador",
    "nome": "Foco Druídico: Varinha de teixo",
    "custo": 1000,
    "cat": "Focos e símbolos",
-   "ferramenta": "entalhador"
+   "ferramenta": "entalhador",
+   "efeito": "Foco de conjuração para Druidas e Patrulheiros: substitui os componentes materiais sem custo indicado.",
+   "flavor": "Teixo: a árvore que guarda os mortos e lembra os vivos."
   },
   {
    "id": "foco-arcano-cajado-joalheiro",
    "nome": "Foco Arcano: Cajado",
    "custo": 500,
    "cat": "Focos e símbolos",
-   "ferramenta": "joalheiro"
+   "ferramenta": "joalheiro",
+   "efeito": "Foco de conjuração para Feiticeiros, Bruxos e Magos: substitui os componentes materiais sem custo indicado. Também serve de bordão (1d6 contundente, Versátil 1d8).",
+   "flavor": "Freixo coroado de prata, com uma pedra que pisca quando ninguém olha."
   },
   {
    "id": "foco-arcano-cetro-joalheiro",
    "nome": "Foco Arcano: Cetro",
    "custo": 1000,
    "cat": "Focos e símbolos",
-   "ferramenta": "joalheiro"
+   "ferramenta": "joalheiro",
+   "efeito": "Foco de conjuração para Feiticeiros, Bruxos e Magos: substitui os componentes materiais sem custo indicado.",
+   "flavor": "Ouro, gema e arrogância em partes iguais."
   },
   {
    "id": "foco-arcano-cristal-joalheiro",
    "nome": "Foco Arcano: Cristal",
    "custo": 1000,
    "cat": "Focos e símbolos",
-   "ferramenta": "joalheiro"
+   "ferramenta": "joalheiro",
+   "efeito": "Foco de conjuração para Feiticeiros, Bruxos e Magos: substitui os componentes materiais sem custo indicado.",
+   "flavor": "Lapidado em facetas que dobram a luz, e a vontade."
   },
   {
    "id": "foco-arcano-orbe-joalheiro",
    "nome": "Foco Arcano: Orbe",
    "custo": 2000,
    "cat": "Focos e símbolos",
-   "ferramenta": "joalheiro"
+   "ferramenta": "joalheiro",
+   "efeito": "Foco de conjuração para Feiticeiros, Bruxos e Magos: substitui os componentes materiais sem custo indicado.",
+   "flavor": "Vidro e prata; dentro dele, uma névoa que nunca assenta."
   },
   {
    "id": "foco-arcano-varinha-joalheiro",
    "nome": "Foco Arcano: Varinha",
    "custo": 1000,
    "cat": "Focos e símbolos",
-   "ferramenta": "joalheiro"
+   "ferramenta": "joalheiro",
+   "efeito": "Foco de conjuração para Feiticeiros, Bruxos e Magos: substitui os componentes materiais sem custo indicado.",
+   "flavor": "Fina, incrustada e perigosa num giro de pulso."
   },
   {
    "id": "simbolo-sagrado-amuleto-joalheiro",
    "nome": "Símbolo Sagrado: Amuleto",
    "custo": 500,
    "cat": "Focos e símbolos",
-   "ferramenta": "joalheiro"
+   "ferramenta": "joalheiro",
+   "efeito": "Foco de conjuração para Clérigos e Paladinos: substitui os componentes materiais sem custo indicado. Funciona empunhado ou usado à vista.",
+   "flavor": "Frio contra o peito, quente quando a fé é chamada."
   },
   {
    "id": "simbolo-sagrado-emblema-joalheiro",
    "nome": "Símbolo Sagrado: Emblema",
    "custo": 500,
    "cat": "Focos e símbolos",
-   "ferramenta": "joalheiro"
+   "ferramenta": "joalheiro",
+   "efeito": "Foco de conjuração para Clérigos e Paladinos: substitui os componentes materiais sem custo indicado. Funciona gravado ou bordado num escudo ou num tecido à vista.",
+   "flavor": "Pintado no escudo, para que o inimigo saiba a quem está desafiando."
   },
   {
    "id": "simbolo-sagrado-relicario-joalheiro",
    "nome": "Símbolo Sagrado: Relicário",
    "custo": 500,
    "cat": "Focos e símbolos",
-   "ferramenta": "joalheiro"
+   "ferramenta": "joalheiro",
+   "efeito": "Foco de conjuração para Clérigos e Paladinos: substitui os componentes materiais sem custo indicado. Funciona empunhado.",
+   "flavor": "Um fragmento de algo santo, guardado em prata e silêncio."
   },
   {
    "id": "ariete-portavel-carpinteiro",
    "nome": "Aríete Portável",
    "custo": 400,
    "cat": "Madeira e construção",
-   "ferramenta": "carpinteiro"
+   "ferramenta": "carpinteiro",
+   "efeito": "+4 nos testes de Força para arrombar portas. Outra criatura que ajude a segurar o aríete dá Vantagem no teste.",
+   "flavor": "Toc, toc. Ninguém precisa responder."
   },
   {
    "id": "baliza-carpinteiro",
    "nome": "Baliza",
    "custo": 5,
    "cat": "Madeira e construção",
-   "ferramenta": "carpinteiro"
+   "ferramenta": "carpinteiro",
+   "efeito": "Vara de 3 m: alcança coisas a até 3 m. Num teste de Força (Atletismo) para salto em altura ou em distância, apoiar-se nela dá Vantagem.",
+   "flavor": "Para cutucar o que você não quer tocar com a mão."
   },
   {
    "id": "barril-carpinteiro",
    "nome": "Barril",
    "custo": 200,
    "cat": "Madeira e construção",
-   "ferramenta": "carpinteiro"
+   "ferramenta": "carpinteiro",
+   "efeito": "Comporta até 150 litros de líquido.",
+   "flavor": "Cerveja, salmoura ou um halfling escondido. Nunca se sabe."
   },
   {
    "id": "bau-carpinteiro",
    "nome": "Baú",
    "custo": 500,
    "cat": "Madeira e construção",
-   "ferramenta": "carpinteiro"
+   "ferramenta": "carpinteiro",
+   "efeito": "Comporta até 150 kg.",
+   "flavor": "Fechadura de ferro, tampa de carvalho e segredos de sobra."
   },
   {
    "id": "escada-carpinteiro",
    "nome": "Escada",
    "custo": 10,
    "cat": "Madeira e construção",
-   "ferramenta": "carpinteiro"
+   "ferramenta": "carpinteiro",
+   "efeito": "3 m de altura. Subir ou descer por ela conta como escalar.",
+   "flavor": "Às vezes, a melhor magia é um degrau de cada vez."
   },
   {
    "id": "tocha-carpinteiro",
    "nome": "Tocha",
    "custo": 1,
    "cat": "Madeira e construção",
-   "ferramenta": "carpinteiro"
+   "ferramenta": "carpinteiro",
+   "efeito": "Queima por 1 hora: Luz Plena num raio de 6 m e Meia-luz por mais 6 m. Na ação Atacar, pode golpear com ela como arma simples corpo a corpo; ao acertar, causa 1 de dano ígneo.",
+   "flavor": "Breu e piche num galho de pinho: a fronteira entre o acampamento e a escuridão."
   },
   {
    "id": "raquetes-de-neve-carpinteiro",
@@ -953,7 +1173,8 @@
    "custo": 500,
    "cat": "Madeira e construção",
    "ferramenta": "carpinteiro",
-   "info": "Calçadas por cima das botas: deslocamento normal em neve funda"
+   "info": "Calçadas por cima das botas: deslocamento normal em neve funda",
+   "flavor": "Pés grandes como os de um yeti, e tão firmes quanto."
   },
   {
    "id": "treno-leve-carpinteiro",
@@ -961,7 +1182,8 @@
    "custo": 2000,
    "cat": "Madeira e construção",
    "ferramenta": "carpinteiro",
-   "info": "Na neve ou no gelo, quem o puxa carrega o dobro da carga normal"
+   "info": "Na neve ou no gelo, quem o puxa carrega o dobro da carga normal",
+   "flavor": "Desliza onde as carroças atolam."
   },
   {
    "id": "cajado-carpinteiro",
@@ -969,7 +1191,9 @@
    "custo": 20,
    "cat": "Armas corpo a corpo",
    "ferramenta": "carpinteiro",
-   "info": "1d6 contundente · Versátil (1d8)"
+   "info": "1d6 contundente · Versátil (1d8)",
+   "efeito": "Versátil (1d8 com as duas mãos). Maestria (Derrubar): ao acertar, o alvo faz uma salvaguarda de Constituição (CD 8 + mod. do atributo + proficiência) ou fica Caído.",
+   "flavor": "Bom bordão para a trilha, melhor ainda para a briga."
   },
   {
    "id": "clava-carpinteiro",
@@ -977,7 +1201,9 @@
    "custo": 10,
    "cat": "Armas corpo a corpo",
    "ferramenta": "carpinteiro",
-   "info": "1d4 contundente · Leve"
+   "info": "1d4 contundente · Leve",
+   "efeito": "Leve. Maestria (Lentidão): ao acertar e causar dano, o alvo perde 3 m de Deslocamento até o início do seu próximo turno.",
+   "flavor": "Um galho com ambições."
   },
   {
    "id": "clava-grande-carpinteiro",
@@ -985,7 +1211,9 @@
    "custo": 20,
    "cat": "Armas corpo a corpo",
    "ferramenta": "carpinteiro",
-   "info": "1d8 contundente · Duas Mãos"
+   "info": "1d8 contundente · Duas Mãos",
+   "efeito": "Duas Mãos. Maestria (Empurrar): ao acertar, empurra o alvo (Grande ou menor) até 3 m para longe de você.",
+   "flavor": "Um tronco bem escolhido vale por uma muralha."
   },
   {
    "id": "armadura-acolchoada-tecelao",
@@ -993,84 +1221,108 @@
    "custo": 500,
    "cat": "Armaduras",
    "ferramenta": "tecelao",
-   "info": "Leve · CA 11 + Des · Desvantagem em Furtividade"
+   "info": "Leve · CA 11 + Des · Desvantagem em Furtividade",
+   "efeito": "Leve. CA 11 + modificador de Destreza. Desvantagem em testes de Destreza (Furtividade). Vestir: 1 minuto; tirar: 1 minuto.",
+   "flavor": "Camadas e camadas de pano: quente no inverno, sufocante no resto do ano."
   },
   {
    "id": "cesta-tecelao",
    "nome": "Cesta",
    "custo": 40,
    "cat": "Tecidos e roupas",
-   "ferramenta": "tecelao"
+   "ferramenta": "tecelao",
+   "efeito": "Comporta até 20 kg.",
+   "flavor": "Vime trançado à beira do fogo, nas noites longas."
   },
   {
    "id": "cobertor-tecelao",
    "nome": "Cobertor",
    "custo": 50,
    "cat": "Tecidos e roupas",
-   "ferramenta": "tecelao"
+   "ferramenta": "tecelao",
+   "efeito": "Enrolado nele, você tem Vantagem nas salvaguardas contra frio extremo.",
+   "flavor": "Lã cinza e grossa: o abraço que a montanha não dá."
   },
   {
    "id": "corda-tecelao",
    "nome": "Corda",
    "custo": 100,
    "cat": "Tecidos e roupas",
-   "ferramenta": "tecelao"
+   "ferramenta": "tecelao",
+   "efeito": "15 m. Ação Utilizar: dá um nó com um teste de Destreza (Prestidigitação) CD 10. Pode amarrar uma criatura Agarrada, Incapacitada ou Contida; com as pernas presas, ela fica Contida até escapar com uma ação e um teste de Destreza (Acrobacia) CD 15. Romper: Força (Atletismo) CD 20.",
+   "flavor": "Cânhamo trançado: a melhor amiga de quem escala e de quem cai."
   },
   {
    "id": "cordao-tecelao",
    "nome": "Cordão",
    "custo": 10,
    "cat": "Tecidos e roupas",
-   "ferramenta": "tecelao"
+   "ferramenta": "tecelao",
+   "efeito": "3 m. Ação Utilizar: dá um nó.",
+   "flavor": "Amarra pacotes, sacos e, numa emergência, sapatos."
   },
   {
    "id": "rede-tecelao",
    "nome": "Rede",
    "custo": 100,
    "cat": "Tecidos e roupas",
-   "ferramenta": "tecelao"
+   "ferramenta": "tecelao",
+   "efeito": "Substitui um ataque da ação Atacar: arremesse a rede numa criatura a até 4,5 m. Ela faz uma salvaguarda de Destreza (CD 8 + mod. de Destreza + bônus de proficiência) ou fica Contida (criaturas Enormes ou maiores passam automaticamente). Para soltá-la: uma ação e um teste de Força (Atletismo) CD 10, feito por ela ou por alguém a até 1,5 m; ou destruir a rede (CA 10, 5 PV).",
+   "flavor": "Para pescar peixes, pássaros e, de vez em quando, kobolds."
   },
   {
    "id": "saco-de-dormir-tecelao",
    "nome": "Saco de Dormir",
    "custo": 100,
    "cat": "Tecidos e roupas",
-   "ferramenta": "tecelao"
+   "ferramenta": "tecelao",
+   "efeito": "Para uma criatura Pequena ou Média. Dentro dele, você passa automaticamente nas salvaguardas contra frio extremo.",
+   "flavor": "Quatro camadas entre você e o chão congelado."
   },
   {
    "id": "tenda-tecelao",
    "nome": "Tenda",
    "custo": 200,
    "cat": "Tecidos e roupas",
-   "ferramenta": "tecelao"
+   "ferramenta": "tecelao",
+   "efeito": "Abriga até duas criaturas Pequenas ou Médias.",
+   "flavor": "Lona encerada e estacas firmes: um lar que se dobra."
   },
   {
    "id": "tunica-tecelao",
    "nome": "Túnica",
    "custo": 100,
    "cat": "Tecidos e roupas",
-   "ferramenta": "tecelao"
+   "ferramenta": "tecelao",
+   "efeito": "Veste de ofício ou cerimônia. Alguns eventos e lugares só admitem quem usa túnica com certas cores ou símbolos.",
+   "flavor": "Pano simples para quem tem a cabeça em coisas maiores."
   },
   {
    "id": "roupas-de-viagem-tecelao",
    "nome": "Roupas de Viagem",
    "custo": 200,
    "cat": "Tecidos e roupas",
-   "ferramenta": "tecelao"
+   "ferramenta": "tecelao",
+   "efeito": "Roupas resistentes, feitas para viajar em qualquer ambiente.",
+   "flavor": "Remendadas em três reinos, e ainda inteiras."
   },
   {
    "id": "roupas-finas-tecelao",
    "nome": "Roupas Finas",
    "custo": 1500,
    "cat": "Tecidos e roupas",
-   "ferramenta": "tecelao"
+   "ferramenta": "tecelao",
+   "efeito": "Tecidos caros e corte elegante. Alguns eventos e lugares só admitem quem se veste assim.",
+   "flavor": "Seda, brocado e a confiança de quem nunca paga a conta."
   },
   {
    "id": "saco-tecelao",
    "nome": "Saco",
    "custo": 1,
    "cat": "Tecidos e roupas",
-   "ferramenta": "tecelao"
+   "ferramenta": "tecelao",
+   "efeito": "Comporta até 15 kg.",
+   "flavor": "Batatas, pilhagem ou um gato muito irritado."
   },
   {
    "id": "roupas-de-clima-frio-tecelao",
@@ -1078,7 +1330,8 @@
    "custo": 1000,
    "cat": "Tecidos e roupas",
    "ferramenta": "tecelao",
-   "info": "Lã grossa, luvas e capuz forrado. Quem as veste passa automaticamente na salvaguarda contra frio extremo"
+   "info": "Lã grossa, luvas e capuz forrado. Quem as veste passa automaticamente na salvaguarda contra frio extremo",
+   "flavor": "Lã de carneiro das montanhas, costurada em dobro."
   },
   {
    "id": "manto-camuflado-de-neve-tecelao",
@@ -1086,7 +1339,8 @@
    "custo": 1500,
    "cat": "Tecidos e roupas",
    "ferramenta": "tecelao",
-   "info": "Vantagem em testes de Destreza (Furtividade) em ambiente nevado"
+   "info": "Vantagem em testes de Destreza (Furtividade) em ambiente nevado",
+   "flavor": "Branco sobre branco: até os corvos perdem você de vista."
   },
   {
    "id": "veu-de-neve-tecelao",
@@ -1094,7 +1348,8 @@
    "custo": 200,
    "cat": "Tecidos e roupas",
    "ferramenta": "tecelao",
-   "info": "Evita a cegueira da neve: sem Desvantagem em Sabedoria (Percepção) à luz do dia sobre a neve"
+   "info": "Evita a cegueira da neve: sem Desvantagem em Sabedoria (Percepção) à luz do dia sobre a neve",
+   "flavor": "Gaze branca sobre os olhos: o sol da neve não cega mais ninguém."
   },
   {
    "id": "veneno-basico-veneno",
@@ -1102,7 +1357,8 @@
    "custo": 10000,
    "cat": "Venenos",
    "ferramenta": "veneno",
-   "info": "Ação Bônus: reveste uma arma ou até 3 munições; +1d4 de dano Venenoso por 1 minuto"
+   "info": "Ação Bônus: reveste uma arma ou até 3 munições. O primeiro acerto que causar dano cortante ou perfurante causa +1d4 de dano Venenoso; o veneno dura 1 minuto ou até causar esse dano",
+   "flavor": "Escuro, viscoso e com cheiro de amêndoa amarga."
   },
   {
    "id": "oleo-de-entorpecimento-veneno",
@@ -1110,7 +1366,8 @@
    "custo": 2500,
    "cat": "Venenos",
    "ferramenta": "veneno",
-   "info": "Ação Bônus: reveste uma arma por 1 minuto. O próximo acerto reduz o Deslocamento do alvo em 3 m até o fim do próximo turno dele"
+   "info": "Ação Bônus: reveste uma arma por 1 minuto. O próximo acerto reduz o Deslocamento do alvo em 3 m até o fim do próximo turno dele",
+   "flavor": "Frio na lâmina, pesado nas pernas de quem é cortado."
   },
   {
    "id": "anel-de-prata-joalheiro",
@@ -1118,7 +1375,8 @@
    "custo": 1000,
    "cat": "Joias",
    "ferramenta": "joalheiro",
-   "info": "Aro liso de prata; aceita uma pedra pequena"
+   "info": "Aro liso de prata; aceita uma pedra pequena",
+   "flavor": "Um aro simples, à espera de uma história."
   },
   {
    "id": "anel-de-ouro-joalheiro",
@@ -1126,7 +1384,8 @@
    "custo": 2500,
    "cat": "Joias",
    "ferramenta": "joalheiro",
-   "info": "Aro de ouro com engaste para uma gema"
+   "info": "Aro de ouro com engaste para uma gema",
+   "flavor": "O ouro não enferruja, não esquece e não perdoa."
   },
   {
    "id": "brincos-joalheiro",
@@ -1134,7 +1393,8 @@
    "custo": 1000,
    "cat": "Joias",
    "ferramenta": "joalheiro",
-   "info": "Argolas ou pingentes de prata"
+   "info": "Argolas ou pingentes de prata",
+   "flavor": "Tilintam baixinho a cada passo."
   },
   {
    "id": "broche-joalheiro",
@@ -1142,7 +1402,8 @@
    "custo": 1500,
    "cat": "Joias",
    "ferramenta": "joalheiro",
-   "info": "Prende capa ou manto; prata trabalhada"
+   "info": "Prende capa ou manto; prata trabalhada",
+   "flavor": "Segura a capa contra o vento e o orgulho contra a dúvida."
   },
   {
    "id": "pulseira-joalheiro",
@@ -1150,7 +1411,8 @@
    "custo": 1500,
    "cat": "Joias",
    "ferramenta": "joalheiro",
-   "info": "Elos de prata ou bracelete rígido"
+   "info": "Elos de prata ou bracelete rígido",
+   "flavor": "Elos que contam quantas batalhas já passaram."
   },
   {
    "id": "amuleto-joalheiro",
@@ -1158,7 +1420,8 @@
    "custo": 2500,
    "cat": "Joias",
    "ferramenta": "joalheiro",
-   "info": "Pingente em corrente, com relicário ou gema"
+   "info": "Pingente em corrente, com relicário ou gema",
+   "flavor": "Guardado junto ao peito, onde ficam as coisas importantes."
   },
   {
    "id": "colar-joalheiro",
@@ -1166,7 +1429,8 @@
    "custo": 2500,
    "cat": "Joias",
    "ferramenta": "joalheiro",
-   "info": "Corrente fina de ouro ou gargantilha"
+   "info": "Corrente fina de ouro ou gargantilha",
+   "flavor": "Fio de ouro que pesa mais na consciência que no pescoço."
   },
   {
    "id": "tiara-joalheiro",
@@ -1174,7 +1438,8 @@
    "custo": 5000,
    "cat": "Joias",
    "ferramenta": "joalheiro",
-   "info": "Diadema de prata com pedras engastadas"
+   "info": "Diadema de prata com pedras engastadas",
+   "flavor": "Não é coroa. Mas quem a usa caminha como se fosse."
   }
  ],
  "variantes": [
@@ -1188,6 +1453,7 @@
     "parte": "Espinhos da Cauda de Mantícora"
    },
    "efeito": "+1 nas jogadas de ataque e de dano contra criaturas voadoras.",
+   "flavor": "O espinho ainda lembra o céu, e odeia tudo o que voa.",
    "img": "img/itens/parte-espinhos-manticora.webp"
   },
   {
@@ -1201,6 +1467,7 @@
     "parte": "Glândula de Ácido de Ankheg"
    },
    "efeito": "Além do efeito normal, resistência a dano ácido por 1 hora.",
+   "flavor": "Arde na garganta como a mordida de um ankheg. Por isso funciona.",
    "img": "img/itens/parte-glandula-acido-ankheg.webp"
   },
   {
@@ -1213,7 +1480,8 @@
    "exige": {
     "parte": "Tentáculo Paralisante"
    },
-   "efeito": "Além do efeito normal, Vantagem em salvaguardas contra a condição Paralisado por 1 hora."
+   "efeito": "Além do efeito normal, Vantagem em salvaguardas contra a condição Paralisado por 1 hora.",
+   "flavor": "Um gole e os músculos lembram que ainda são seus."
   },
   {
    "id": "mandibula-ankheg",
@@ -1225,6 +1493,7 @@
     "parte": "Mandíbulas de Ankheg"
    },
    "efeito": "Uma vez por Descanso Curto, ao acertar, causa 1d4 de dano ácido extra.",
+   "flavor": "Moldada na mandíbula da fera; o ácido nunca secou de verdade.",
    "img": "img/itens/parte-mandibulas-ankheg.webp"
   },
   {
@@ -1238,6 +1507,7 @@
     "parte": "Núcleo de Gosma"
    },
    "efeito": "Pode ser dividida em duas doses. Cada dose cura 1d4 + 1 pontos de vida.",
+   "flavor": "Metade para você, metade para quem ficou para trás.",
    "img": "img/itens/parte-nucleo-gosma.webp"
   },
   {
@@ -1251,6 +1521,7 @@
     "parte": "Cola de Mímico"
    },
    "efeito": "O gancho adere a qualquer superfície sólida, sem teste para fixar. Soltá-lo exige uma Ação Bônus de quem o lançou.",
+   "flavor": "O mímico fingia ser um baú. Agora finge ser um bom amigo.",
    "img": "img/itens/parte-cola-mimico.webp"
   },
   {
@@ -1262,6 +1533,7 @@
     "parte": "Núcleo de Ar"
    },
    "efeito": "Uma vez por Descanso Longo, ao cair, quem a veste pode usar a Reação para descer só 18 metros por rodada e não sofrer dano da queda.",
+   "flavor": "O núcleo ainda sussurra com o vento. Às vezes, ele responde.",
    "img": "img/itens/parte-nucleo-ar.webp"
   },
   {
@@ -1275,6 +1547,7 @@
     "parte": "Glândula de Veneno de Aranha"
    },
    "efeito": "O efeito dura 8 horas em vez de 1.",
+   "flavor": "Feita para longas marchas e noites ainda mais longas.",
    "img": "img/itens/parte-glandula-veneno-aranha.webp"
   },
   {
@@ -1287,6 +1560,7 @@
     "parte": "Glândula de Veneno da Matriarca"
    },
    "efeito": "Uma vez por Descanso Longo, ao acertar, o alvo faz uma salvaguarda de Constituição CD 13 ou fica Envenenado até o fim do próximo turno dele.",
+   "flavor": "A matriarca morreu. O veneno dela, não.",
    "img": "img/itens/parte-glandula-matriarca.webp"
   },
   {
@@ -1298,7 +1572,8 @@
    "exige": {
     "parte": "Chifre Trovejante"
    },
-   "efeito": "Uma vez por Descanso Curto, ao acertar, causa 1d6 de dano trovejante extra. O estrondo é ouvido a 90 metros."
+   "efeito": "Uma vez por Descanso Curto, ao acertar, causa 1d6 de dano trovejante extra. O estrondo é ouvido a 90 metros.",
+   "flavor": "Cada golpe ecoa pelo vale como um aviso."
   },
   {
    "id": "antitoxina-trovao",
@@ -1310,7 +1585,8 @@
    "exige": {
     "parte": "Glândula do Trovão"
    },
-   "efeito": "Além do efeito normal, resistência a dano trovejante por 1 hora."
+   "efeito": "Além do efeito normal, resistência a dano trovejante por 1 hora.",
+   "flavor": "Os ouvidos zumbem, mas o estrondo não derruba mais ninguém."
   },
   {
    "id": "arma-tendao-ogro",
@@ -1321,7 +1597,8 @@
    "exige": {
     "parte": "Tendões de Ogro"
    },
-   "efeito": "Uma vez por Descanso Curto, ao acertar uma criatura Grande ou menor, você a empurra 3 metros."
+   "efeito": "Uma vez por Descanso Curto, ao acertar uma criatura Grande ou menor, você a empurra 3 metros.",
+   "flavor": "Tensa como o braço do ogro no último golpe."
   },
   {
    "id": "kit-seiva",
@@ -1333,7 +1610,8 @@
    "exige": {
     "parte": "Seiva Espessa"
    },
-   "efeito": "Ao estabilizar uma criatura com 0 pontos de vida usando o kit, ela recupera 1 ponto de vida."
+   "efeito": "Ao estabilizar uma criatura com 0 pontos de vida usando o kit, ela recupera 1 ponto de vida.",
+   "flavor": "Seiva espessa: fecha a ferida como resina fecha a casca."
   },
   {
    "id": "racoes-seiva",
@@ -1345,7 +1623,8 @@
    "exige": {
     "parte": "Seiva de Vinha"
    },
-   "efeito": "Quem as come não precisa beber água naquele dia."
+   "efeito": "Quem as come não precisa beber água naquele dia.",
+   "flavor": "Doces, pegajosas e com gosto de floresta depois da chuva."
   },
   {
    "id": "cura-sanguinea",
@@ -1358,6 +1637,7 @@
     "parte": "Glândula de Stirge"
    },
    "efeito": "Cura 1d4 pontos de vida extras.",
+   "flavor": "Vermelha demais para ser só ervas. Melhor não perguntar.",
    "img": "img/itens/parte-glandula-stirge.webp"
   },
   {
@@ -1371,6 +1651,7 @@
     "parte": "Glândula do Sopro Gélido"
    },
    "efeito": "Além do efeito normal, resistência a dano de frio por 1 hora.",
+   "flavor": "Destilada do sopro do dragão: o frio dele agora protege você.",
    "img": "img/itens/parte-glandula-sopro-gelido.webp"
   },
   {
@@ -1384,6 +1665,7 @@
     "parte": "Sangue de Dragão Branco"
    },
    "efeito": "Além da cura, quem bebe ignora os efeitos de frio extremo por 24 horas.",
+   "flavor": "Sangue de dragão branco: queima gelado e acende por dentro.",
    "img": "img/itens/parte-sangue-dragao-branco.webp"
   },
   {
@@ -1395,6 +1677,7 @@
     "parte": "Coração de Gelo"
    },
    "efeito": "Quem a veste tem resistência a dano de frio.",
+   "flavor": "O coração de Cryovain ainda bate frio no peito do metal.",
    "img": "img/itens/parte-coracao-gelo.webp"
   },
   {
@@ -1406,7 +1689,8 @@
    "exige": {
     "parte": "Garra de Caranguejo Gigante"
    },
-   "efeito": "Uma vez por Descanso Curto, ao acertar uma criatura Média ou menor, você pode deixá-la na condição Agarrado (CD de escape 13). Enquanto ela estiver Agarrada, você não ataca com esta arma."
+   "efeito": "Uma vez por Descanso Curto, ao acertar uma criatura Média ou menor, você pode deixá-la na condição Agarrado (CD de escape 13). Enquanto ela estiver Agarrada, você não ataca com esta arma.",
+   "flavor": "O que ela pega, não solta."
   },
   {
    "id": "garra-harpia",
@@ -1416,7 +1700,8 @@
    "exige": {
     "parte": "Garras de Harpia"
    },
-   "efeito": "Ao acertar uma criatura voadora, ela faz uma salvaguarda de Força CD 12. Se falhar, seu deslocamento de voo cai pela metade até o início do próximo turno dela."
+   "efeito": "Ao acertar uma criatura voadora, ela faz uma salvaguarda de Força CD 12. Se falhar, seu deslocamento de voo cai pela metade até o início do próximo turno dela.",
+   "flavor": "Rasga asas como a harpia rasgava canções."
   },
   {
    "id": "armadura-asa-manticora",
@@ -1431,6 +1716,7 @@
     "parte": "Asa de Mantícora"
    },
    "efeito": "Quem a veste dobra a distância dos saltos em altura e em distância, e desconta 3 metros da altura ao calcular dano de queda.",
+   "flavor": "Leve como asa, firme como couro: o chão parece mais perto.",
    "img": "img/itens/parte-asa-manticora.webp"
   },
   {
@@ -1443,7 +1729,8 @@
    "exige": {
     "parte": "Fígado de Tubarão"
    },
-   "efeito": "Quem as come prende a respiração pelo dobro do tempo normal e tem Vantagem em testes de Força (Atletismo) para nadar até o próximo Descanso Longo."
+   "efeito": "Quem as come prende a respiração pelo dobro do tempo normal e tem Vantagem em testes de Força (Atletismo) para nadar até o próximo Descanso Longo.",
+   "flavor": "Cheira a mar e a coragem para mergulhar nele."
   },
   {
    "id": "vela-essencia",
@@ -1456,7 +1743,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Queima por 1 hora, não apaga com vento nem água e ilumina 6 metros. Atacar criaturas Invisíveis a até 3 metros não impõe Desvantagem."
+   "efeito": "Queima por 1 hora, não apaga com vento nem água e ilumina 6 metros. Atacar criaturas Invisíveis a até 3 metros não impõe Desvantagem.",
+   "flavor": "Uma chama que não se curva ao vento nem deixa a sombra esconder nada."
   },
   {
    "id": "antitoxina-potente",
@@ -1469,7 +1757,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Além do efeito normal, resistência a dano venenoso por 1 hora."
+   "efeito": "Além do efeito normal, resistência a dano venenoso por 1 hora.",
+   "flavor": "Brilha fraco no frasco. Dizem que é a Essência rindo do veneno."
   },
   {
    "id": "racoes-revigorantes",
@@ -1482,7 +1771,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Quem as come durante um Descanso Curto ganha 5 pontos de vida temporários."
+   "efeito": "Quem as come durante um Descanso Curto ganha 5 pontos de vida temporários.",
+   "flavor": "Pão duro, carne-seca e uma faísca de magia no meio."
   },
   {
    "id": "arma-ungida",
@@ -1493,7 +1783,8 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Os ataques com ela contam como mágicos para vencer resistência e imunidade a dano de ataques não mágicos. Sem bônus de ataque ou dano."
+   "efeito": "Os ataques com ela contam como mágicos para vencer resistência e imunidade a dano de ataques não mágicos. Sem bônus de ataque ou dano.",
+   "flavor": "Tocada pela Essência, corta o que o aço comum só arranha."
   },
   {
    "id": "armadura-ungida",
@@ -1504,7 +1795,8 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao sofrer dano de uma magia, quem a veste reduz esse dano em 1d6."
+   "efeito": "Uma vez por Descanso Longo, ao sofrer dano de uma magia, quem a veste reduz esse dano em 1d6.",
+   "flavor": "Quando a magia vem, a Essência no metal se lembra de resistir."
   },
   {
    "id": "acido-ankheg",
@@ -1517,6 +1809,7 @@
     "parte": "Glândula de Ácido de Ankheg"
    },
    "efeito": "Se acertar, o alvo sofre mais 1d4 de dano ácido no início do próximo turno dele. Derramado no chão, derrete o gelo e a neve de um quadrado de 1,5 m, que deixa de ser terreno difícil.",
+   "flavor": "Derrete armadura, carne e, felizmente, gelo.",
    "img": "img/itens/parte-glandula-acido-ankheg.webp"
   },
   {
@@ -1530,6 +1823,7 @@
     "parte": "Glândula de Veneno de Aranha"
    },
    "efeito": "Além do efeito normal, a primeira criatura atingida faz uma salvaguarda de Constituição CD 11 ou fica Envenenada até o fim do próximo turno dela.",
+   "flavor": "A aranha não mata depressa. Ela espera.",
    "img": "img/itens/parte-glandula-veneno-aranha.webp"
   },
   {
@@ -1543,6 +1837,7 @@
     "parte": "Glândula de Veneno da Matriarca"
    },
    "efeito": "O revestimento dura 10 minutos em vez de 1 e o dano extra passa a 1d6 venenoso.",
+   "flavor": "Persistente como a teia que guardava os ovos dela.",
    "img": "img/itens/parte-glandula-matriarca.webp"
   },
   {
@@ -1556,6 +1851,7 @@
     "parte": "Núcleo de Gosma"
    },
    "efeito": "Com uma Ação, unta uma criatura. Por 1 hora, ela tem Vantagem em testes para escapar da condição Agarrado e de contenção por teias ou redes.",
+   "flavor": "Escorregadio, fedorento e absolutamente impossível de agarrar.",
    "img": "img/itens/parte-nucleo-gosma.webp"
   },
   {
@@ -1569,6 +1865,7 @@
     "parte": "Cola de Mímico"
    },
    "efeito": "Além do efeito normal, quem sofrer dano dos estrepes fica com deslocamento 0 até o fim do turno dele.",
+   "flavor": "Pisou? Ficou.",
    "img": "img/itens/parte-cola-mimico.webp"
   },
   {
@@ -1582,6 +1879,7 @@
     "parte": "Núcleo de Ar"
    },
    "efeito": "Quem as veste tem Vantagem em salvaguardas para não ser empurrado ou derrubado (Caído) por vento, inclusive rajadas de asas.",
+   "flavor": "O vento do pico sopra forte. Estas roupas sopram de volta.",
    "img": "img/itens/parte-nucleo-ar.webp"
   },
   {
@@ -1593,6 +1891,7 @@
     "parte": "Espinhos da Cauda de Mantícora"
    },
    "efeito": "Disparadas contra uma criatura voadora, o alcance normal da arma dobra.",
+   "flavor": "Voam mais longe quando sabem que a presa tem asas.",
    "img": "img/itens/parte-espinhos-manticora.webp"
   },
   {
@@ -1606,6 +1905,7 @@
     "parte": "Asa de Mantícora"
    },
    "efeito": "Não cede a vento forte nem a neve. Por dentro conta como local aquecido para a regra de frio extremo, para até duas criaturas Médias.",
+   "flavor": "Lá fora, a nevasca. Aqui dentro, só o crepitar da fogueira.",
    "img": "img/itens/parte-asa-manticora.webp"
   },
   {
@@ -1619,6 +1919,7 @@
     "parte": "Glândula de Stirge"
    },
    "efeito": "Ao estabilizar uma criatura com 0 pontos de vida usando o kit, ela recupera 1 ponto de vida.",
+   "flavor": "Quem diria que um bicho sugador de sangue ainda salvaria alguém.",
    "img": "img/itens/parte-glandula-stirge.webp"
   },
   {
@@ -1631,6 +1932,7 @@
     "parte": "Presas Glaciais"
    },
    "efeito": "Uma vez por Descanso Curto, ao acertar, causa 2d6 de dano gélido extra e o deslocamento do alvo cai 3 m até o fim do próximo turno dele.",
+   "flavor": "Arrancada da boca do Senhor do Pico; ainda morde como no último dia dele.",
    "img": "img/itens/parte-presas-glaciais.webp"
   },
   {
@@ -1648,6 +1950,7 @@
     "parte": "Olho do Senhor do Pico"
    },
    "efeito": "Uma vez por Descanso Longo, com uma Ação Bônus, você ganha Percepção às Cegas de 3 m por 1 minuto e enxerga normalmente através de neve e névoa.",
+   "flavor": "O olho que vigiava o vale inteiro agora vigia por você.",
    "img": "img/itens/parte-olho-pico.webp"
   },
   {
@@ -1665,6 +1968,7 @@
     "parte": "Coração de Gelo"
    },
    "efeito": "Uma vez por Descanso Longo, ao causar dano gélido com uma magia, some 1d6 a uma das jogadas de dano. Quem o carrega ignora os efeitos de frio extremo.",
+   "flavor": "Pulsa devagar, como o inverno que nunca termina.",
    "img": "img/itens/parte-coracao-gelo.webp"
   },
   {
@@ -1685,6 +1989,7 @@
     "parte": "Núcleo de Ar"
    },
    "efeito": "Uma vez por Descanso Longo, quando você ou uma criatura que você veja a até 9 m começa a cair, você pode usar a Reação: ela desce só 18 metros por rodada e não sofre dano da queda.",
+   "flavor": "Um sopro preso na pedra, pronto para amparar quem cai.",
    "img": "img/itens/parte-nucleo-ar.webp"
   },
   {
@@ -1702,6 +2007,7 @@
     "parte": "Espinhos da Cauda de Mantícora"
    },
    "efeito": "+1 nas jogadas de ataque de magia contra criaturas voadoras.",
+   "flavor": "A ponta vibra quando há asas no céu.",
    "img": "img/itens/parte-espinhos-manticora.webp"
   },
   {
@@ -1719,7 +2025,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Curto, ao causar dano com um truque, some 1d4 a uma das jogadas de dano. Com uma Ação Bônus, emite meia-luz em 3 m até você apagá-lo."
+   "efeito": "Uma vez por Descanso Curto, ao causar dano com um truque, some 1d4 a uma das jogadas de dano. Com uma Ação Bônus, emite meia-luz em 3 m até você apagá-lo.",
+   "flavor": "Pequenas faíscas, grande insistência."
   },
   {
    "id": "foco-ungido",
@@ -1736,7 +2043,8 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao conjurar uma magia, você pode somar 1d4 a uma jogada de ataque dela ou subtrair 1d4 da salvaguarda de um alvo contra ela."
+   "efeito": "Uma vez por Descanso Longo, ao conjurar uma magia, você pode somar 1d4 a uma jogada de ataque dela ou subtrair 1d4 da salvaguarda de um alvo contra ela.",
+   "flavor": "A Essência dobra a magia na direção certa."
   },
   {
    "id": "simbolo-ungido",
@@ -1751,7 +2059,8 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao conjurar uma magia que restaura pontos de vida, um alvo dela recupera pontos de vida extras iguais ao seu bônus de proficiência."
+   "efeito": "Uma vez por Descanso Longo, ao conjurar uma magia que restaura pontos de vida, um alvo dela recupera pontos de vida extras iguais ao seu bônus de proficiência.",
+   "flavor": "A fé cura. A Essência só lembra a fé de caprichar."
   },
   {
    "id": "cantil-essencia",
@@ -1764,7 +2073,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "A água dentro nunca congela e sai morna. Quem bebe dele durante uma hora de frio extremo tem Vantagem na salvaguarda daquela hora."
+   "efeito": "A água dentro nunca congela e sai morna. Quem bebe dele durante uma hora de frio extremo tem Vantagem na salvaguarda daquela hora.",
+   "flavor": "Água morna no alto da montanha: o maior tesouro de todos."
   },
   {
    "id": "fogo-persistente",
@@ -1777,7 +2087,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "O primeiro acerto causa 1d4 de dano ígneo extra, e as chamas derretem o gelo num raio de 1,5 m em volta do alvo."
+   "efeito": "O primeiro acerto causa 1d4 de dano ígneo extra, e as chamas derretem o gelo num raio de 1,5 m em volta do alvo.",
+   "flavor": "O dragão traz o inverno. Nós trouxemos o fogo."
   },
   {
    "id": "municao-essencia",
@@ -1791,7 +2102,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Cada disparo que acerta faz o alvo emitir meia-luz em 3 m e o impede de se beneficiar da condição Invisível até o fim do seu próximo turno."
+   "efeito": "Cada disparo que acerta faz o alvo emitir meia-luz em 3 m e o impede de se beneficiar da condição Invisível até o fim do seu próximo turno.",
+   "flavor": "Onde acerta, nada mais se esconde."
   },
   {
    "id": "amuleto-consagrado",
@@ -1806,7 +2118,8 @@
     "essencia": "essencia",
     "qtd": 2
    },
-   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda contra a condição Amedrontado, quem o carrega pode jogar de novo e usar o novo resultado."
+   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda contra a condição Amedrontado, quem o carrega pode jogar de novo e usar o novo resultado.",
+   "flavor": "Quando o medo chega, ele aquece no peito."
   },
   {
    "id": "tocha-eterna",
@@ -1819,7 +2132,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Queima por 8 horas e não apaga com vento, neve ou chuva. Criaturas a até 1,5 m dela contam como em local aquecido para a regra de frio extremo."
+   "efeito": "Queima por 8 horas e não apaga com vento, neve ou chuva. Criaturas a até 1,5 m dela contam como em local aquecido para a regra de frio extremo.",
+   "flavor": "Oito horas de luz e calor, mesmo sob a sombra branca do dragão."
   },
   {
    "id": "corda-essencia",
@@ -1832,7 +2146,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Não congela nem se rompe com o frio. Uma vez por dia, com uma Ação Bônus, uma ponta se amarra sozinha a um ponto firme a até 3 m."
+   "efeito": "Não congela nem se rompe com o frio. Uma vez por dia, com uma Ação Bônus, uma ponta se amarra sozinha a um ponto firme a até 3 m.",
+   "flavor": "Ela sabe onde se segurar. Melhor que muito aventureiro."
   },
   {
    "id": "veneno-espectral",
@@ -1845,7 +2160,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "O dano extra do revestimento é necrótico em vez de venenoso."
+   "efeito": "O dano extra do revestimento é necrótico em vez de venenoso.",
+   "flavor": "Não envenena o corpo. Apaga-o."
   },
   {
    "id": "estacas-essencia",
@@ -1858,7 +2174,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Cravam em gelo ou pedra com uma Ação Bônus, sem martelo. Quem está amarrado a uma delas tem Vantagem em salvaguardas para não ser empurrado."
+   "efeito": "Cravam em gelo ou pedra com uma Ação Bônus, sem martelo. Quem está amarrado a uma delas tem Vantagem em salvaguardas para não ser empurrado.",
+   "flavor": "Nem o vento da Espiral de Gelo as arranca."
   },
   {
    "id": "cura-fortificada",
@@ -1871,7 +2188,8 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Cura 4d4 + 4 pontos de vida em vez de 2d4 + 2."
+   "efeito": "Cura 4d4 + 4 pontos de vida em vez de 2d4 + 2.",
+   "flavor": "Densa, dourada e com gosto de segunda chance."
   },
   {
    "id": "joia-luzente",
@@ -1891,7 +2209,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Com uma Ação Bônus, a joia emite Luz Plena em 3 m e Meia-luz por mais 3 m, ou se apaga. A luz não esquenta nem derrete neve."
+   "efeito": "Com uma Ação Bônus, a joia emite Luz Plena em 3 m e Meia-luz por mais 3 m, ou se apaga. A luz não esquenta nem derrete neve.",
+   "flavor": "Uma luz fria que não derrete a neve nem a esperança."
   },
   {
    "id": "brincos-sussurrantes",
@@ -1904,7 +2223,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Quem os usa pode conjurar o truque Mensagem sem componentes. Se dois aliados usam brincos feitos do mesmo par, o alcance entre eles vira 1,5 km."
+   "efeito": "Quem os usa pode conjurar o truque Mensagem sem componentes. Se dois aliados usam brincos feitos do mesmo par, o alcance entre eles vira 1,5 km.",
+   "flavor": "Um sussurro de um lado, uma resposta do outro."
   },
   {
    "id": "joia-do-vigia",
@@ -1919,7 +2239,8 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao jogar Iniciativa, some 1d4 ao resultado. Quem o usa não fica Surpreso enquanto estiver acordado."
+   "efeito": "Uma vez por Descanso Longo, ao jogar Iniciativa, some 1d4 ao resultado. Quem o usa não fica Surpreso enquanto estiver acordado.",
+   "flavor": "Ela nunca dorme. Por isso você pode."
   },
   {
    "id": "joia-passo-firme",
@@ -1934,7 +2255,8 @@
     "essencia": "essencia",
     "qtd": 2
    },
-   "efeito": "Neve funda e gelo não contam como Terreno Difícil para quem a usa, e ele tem Vantagem nos testes e salvaguardas para não cair Derrubado em superfícies escorregadias."
+   "efeito": "Neve funda e gelo não contam como Terreno Difícil para quem a usa, e ele tem Vantagem nos testes e salvaguardas para não cair Derrubado em superfícies escorregadias.",
+   "flavor": "Gelo é só chão que ainda não aprendeu respeito."
   },
   {
    "id": "joia-ungida",
@@ -1950,7 +2272,8 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda, quem a usa some 1d4 ao resultado, podendo transformar a falha em sucesso."
+   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda, quem a usa some 1d4 ao resultado, podendo transformar a falha em sucesso.",
+   "flavor": "Quando tudo falha, ela pesa um pouco mais a seu favor."
   },
   {
    "id": "tiara-mente-clara",
@@ -1963,7 +2286,8 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda para manter Concentração, quem a usa pode jogar de novo e usar o novo resultado. Vantagem em salvaguardas contra a condição Enfeitiçado."
+   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda para manter Concentração, quem a usa pode jogar de novo e usar o novo resultado. Vantagem em salvaguardas contra a condição Enfeitiçado.",
+   "flavor": "O pensamento permanece, mesmo quando o mundo grita."
   },
   {
    "id": "joia-espinho-manticora",
@@ -1977,6 +2301,7 @@
     "parte": "Espinhos da Cauda de Mantícora"
    },
    "efeito": "Uma vez por Descanso Curto, quando uma criatura a até 1,5 m acerta quem a usa com um ataque corpo a corpo, ele pode usar a Reação para causar 1d6 de dano perfurante nela.",
+   "flavor": "Bonita de longe. Muito perigosa de perto.",
    "img": "img/itens/parte-espinhos-manticora.webp"
   },
   {
@@ -1993,6 +2318,7 @@
     "parte": "Núcleo de Ar"
    },
    "efeito": "Quem a usa conta como uma categoria de tamanho maior para empurrar, arrastar ou erguer, e o vento não lhe impõe Desvantagem. Uma vez por Descanso Longo, com uma Ação Bônus, ganha Deslocamento de 3 m extra e não provoca Ataques de Oportunidade até o fim do turno.",
+   "flavor": "O vento não empurra quem o carrega no pulso.",
    "img": "img/itens/parte-nucleo-ar.webp"
   },
   {
@@ -2009,6 +2335,7 @@
     "parte": "Coração de Gelo"
    },
    "efeito": "Quem a usa ignora os efeitos de frio extremo. Uma vez por Descanso Longo, ao sofrer dano gélido, pode usar a Reação para reduzir esse dano à metade.",
+   "flavor": "Um fragmento do coração do dragão: o frio não entra onde ele já mora.",
    "img": "img/itens/parte-coracao-gelo.webp"
   },
   {
@@ -2023,6 +2350,7 @@
     "parte": "Olho do Senhor do Pico"
    },
    "efeito": "Quem a usa ganha Visão no Escuro de 18 m (ou soma 9 m à que já tem) e enxerga normalmente através de neve e névoa. Uma vez por Descanso Longo, pode conjurar Ver o Invisível sem componentes.",
+   "flavor": "Vê através da nevasca, como o dragão via do alto do pico.",
    "img": "img/itens/parte-olho-pico.webp"
   },
   {
@@ -2038,6 +2366,7 @@
     "parte": "Presas Glaciais"
    },
    "efeito": "Vantagem em testes de Carisma (Intimidação). Uma vez por Descanso Longo, com uma Ação Bônus, por 1 minuto os ataques com arma de quem a usa causam 1d4 de dano gélido extra.",
+   "flavor": "Presas de dragão no pescoço: ninguém pergunta duas vezes.",
    "img": "img/itens/parte-presas-glaciais.webp"
   }
  ],

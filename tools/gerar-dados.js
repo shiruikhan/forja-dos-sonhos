@@ -29,6 +29,7 @@ for(const v of (itensSrc.variantes||[])){
   if(!v.id||!v.nome||!v.exige||!v.efeito) erros.push(`variante ${v.id}: campos obrigatórios ausentes`);
   for(const b of (v.baseIds||[])) if(!itensSrc.itens.some(i=>i.id===b)) erros.push(`variante ${v.id}: item base ${b} não existe`);
   if(!v.baseIds && !v.baseCat) erros.push(`variante ${v.id}: sem baseIds nem baseCat`);
+  if(!v.flavor) erros.push(`variante ${v.id}: falta "flavor" (texto de ambientação da carta)`);
   if(v.exige&&v.exige.parte&&!Object.values(partes).some(p=>(p.r||[]).some(x=>x[0]===v.exige.parte)))
     erros.push(`variante ${v.id}: parte rara "${v.exige.parte}" não existe em partes.json`);
   if(v.img && !fs.existsSync(path.join(raiz,v.img))) erros.push(`variante ${v.id}: imagem "${v.img}" não existe`);
@@ -63,6 +64,7 @@ for(const [cid,p] of Object.entries(partes))
 /* itens */
 const ids = new Set();
 for(const it of itensSrc.itens){
+  if(!it.flavor) erros.push(`item ${it.id}: falta "flavor" (texto de ambientação da carta)`);
   if(ids.has(it.id)) erros.push("item repetido: "+it.id); ids.add(it.id);
   if(!itensSrc.ferramentas[it.ferramenta]) erros.push(`item ${it.id}: ferramenta inválida`);
   if(!(it.custo>0)) erros.push(`item ${it.id}: custo inválido`);

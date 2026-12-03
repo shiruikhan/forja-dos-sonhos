@@ -18,55 +18,7 @@ const MARCAS = {
 const selo = (id,cls)=>{ const m = MARCAS[id]; if(!m) return "";
   return `<svg class="${cls||"c-selo"}" viewBox="0 0 24 24" aria-hidden="true" style="--cera:${m.cera}"><circle cx="12" cy="12" r="11.2" fill="var(--cera)"/><circle cx="12" cy="12" r="9.6" fill="none" stroke="rgba(255,240,210,.55)" stroke-width=".7" stroke-dasharray="1.2 .9"/><g color="#f6e8c8">${m.glifo}</g></svg>`; };
 
-/* ---------- flavor text: por versão especial e, sem versão, pela categoria do item ---------- */
-const FLAVOR_VAR = {
-  "espinho-manticora":"O espinho ainda lembra o céu, e odeia tudo o que voa.",
-  "antitoxina-acida":"Arde na garganta como a mordida de um ankheg. Por isso funciona.",
-  "mandibula-ankheg":"Moldada na mandíbula da fera; o ácido nunca secou de verdade.",
-  "cura-divisivel":"Metade para você, metade para quem ficou para trás.",
-  "arpeu-mimico":"O mímico fingia ser um baú. Agora finge ser um bom amigo.",
-  "armadura-nucleo-ar":"O núcleo ainda sussurra com o vento. Às vezes, ele responde.",
-  "antitoxina-duradoura":"Feita para longas marchas e noites ainda mais longas.",
-  "arma-matriarca":"A matriarca morreu. O veneno dela, não.",
-  "cura-sanguinea":"Vermelha demais para ser só ervas. Melhor não perguntar.",
-  "armadura-asa-manticora":"Leve como asa, firme como couro: o chão parece mais perto.",
-  "vela-essencia":"Uma chama que não se curva ao vento nem deixa a sombra esconder nada.",
-  "antitoxina-potente":"Brilha fraco no frasco. Dizem que é a Essência rindo do veneno.",
-  "racoes-revigorantes":"Pão duro, carne seca e uma faísca de magia no meio.",
-  "arma-ungida":"Tocada pela Essência, corta o que o aço comum só arranha.",
-  "armadura-ungida":"Quando a magia vem, a Essência no metal se lembra de resistir.",
-  "acido-ankheg":"Derrete armadura, carne e, felizmente, gelo.",
-  "veneno-entorpecente":"A aranha não mata depressa. Ela espera.",
-  "veneno-matriarca":"Persistente como a teia que guardava os ovos dela.",
-  "oleo-gosma":"Escorregadio, fedorento e absolutamente impossível de agarrar.",
-  "estrepes-mimico":"Pisou? Ficou.",
-  "roupas-vento-contido":"O vento do pico sopra forte. Estas roupas sopram de volta.",
-  "municao-espinho-manticora":"Voam mais longe quando sabem que a presa tem asas.",
-  "tenda-asa-manticora":"Lá fora, a nevasca. Aqui dentro, só o crepitar da fogueira.",
-  "kit-stirge":"Quem diria que um bicho sugador de sangue ainda salvaria alguém.",
-  "foco-vento-contido":"Um sopro preso no cristal, pronto para amparar quem cai.",
-  "foco-espinho-manticora":"A ponta vibra quando há asas no céu.",
-  "foco-faiscante":"Pequenas faíscas, grande insistência.",
-  "foco-ungido":"A Essência dobra a magia na direção certa.",
-  "simbolo-ungido":"A fé cura. A Essência só lembra a fé de caprichar.",
-  "cantil-essencia":"Água morna no alto da montanha: o maior tesouro de todos.",
-  "fogo-persistente":"O dragão traz o inverno. Nós trouxemos o fogo.",
-  "municao-essencia":"Onde acerta, nada mais se esconde.",
-  "amuleto-consagrado":"Quando o medo chega, ele aquece no peito.",
-  "tocha-eterna":"Oito horas de luz e calor, mesmo sob a sombra branca do dragão.",
-  "corda-essencia":"Ela sabe onde se segurar. Melhor que muito aventureiro.",
-  "veneno-espectral":"Não envenena o corpo. Apaga-o.",
-  "estacas-essencia":"Nem o vento da Espiral de Gelo as arranca.",
-  "cura-fortificada":"Densa, dourada e com gosto de segunda chance.",
-  "joia-luzente":"Uma luz fria que não derrete a neve nem a esperança.",
-  "brincos-sussurrantes":"Um sussurro de um lado, uma resposta do outro.",
-  "joia-do-vigia":"Ela nunca dorme. Por isso você pode.",
-  "joia-passo-firme":"Gelo é só chão que ainda não aprendeu respeito.",
-  "joia-ungida":"Quando tudo falha, ela pesa um pouco mais a seu favor.",
-  "tiara-mente-clara":"O pensamento permanece, mesmo quando o mundo grita.",
-  "joia-espinho-manticora":"Bonita de longe. Muito perigosa de perto.",
-  "joia-vento-contido":"O vento não empurra quem o carrega no pulso."
-};
+/* ---------- flavor text: vem de data/itens.json (versão especial, senão o item); a categoria é só reserva ---------- */
 const FLAVOR_CAT = {
   "Armas corpo a corpo":"Toda lâmina guarda a memória do martelo que a dobrou.",
   "Armaduras":"O aço não conhece o medo; quem o veste aprende com ele.",
@@ -85,14 +37,14 @@ const FLAVOR_CAT = {
   "Venenos":"Uma gota basta. Duas é desperdício.",
   "Joias":"Brilha como gelo ao sol, e é bem mais difícil de quebrar."
 };
-const flavorDe = (it,va)=>(va&&FLAVOR_VAR[va.id]) || FLAVOR_CAT[it.cat] || "Saiu da forja ainda quente, e já tem histórias para contar.";
+const flavorDe = (it,va)=>(va&&va.flavor) || it.flavor || FLAVOR_CAT[it.cat] || "Saiu da forja ainda quente, e já tem histórias para contar.";
 
 /* ---------- conteúdo ---------- */
 const nomeVar = (v,it)=>v.nome.replace("{base}",it.nome);
 const artaDe = (it,va)=>(va&&((va.imgs&&va.imgs[it.id])||(va.img&&!/\/parte-/.test(va.img)?va.img:"")))||it.img||"";
 /* caixa de destaque no canto (como o poder/resistência da carta): dano da arma ou CA da armadura */
 function destaque(info){
-  const d = String(info||"").match(/^(\d+d\d+(?:\s*\+\s*\d+)?)\s+(\S+)/);
+  const d = String(info||"").match(/^(\d+d\d+(?:\s*\+\s*\d+)?|\d+)\s+(\S+)/);
   if(d) return { v:d[1], s:d[2] };
   const ca = String(info||"").match(/CA\s*([+−-]?\s*\d+)/);
   if(ca) return { v:"CA "+ca[1].replace(/\s/g,""), s:"" };
@@ -101,9 +53,12 @@ function destaque(info){
 const RARIDADE = { "":"Comum", aprimorada:"Aprimorada", essencia:"de Essência" };
 function cartaHTML(o){
   const { it, va } = o, tipo = va?va.tipo:"", nome = va?nomeVar(va,it):it.nome, src = artaDe(it,va), dq = destaque(it.info);
-  const partes = String(it.info||"").split(" · "), dado = /^\d+d\d+/.test(partes[0]), d = dado ? partes.slice(1) : partes;
-  const regras = d.length&&d.join("").trim() ? `<p class="c-props">${d.map(esc).join(" · ")}</p>` : "";
-  const efeito = va ? `<p class="c-efeito">${esc(va.efeito)}</p>` : "";
+  const partes = String(it.info||"").split(" · "), dado = /^(\d+d\d+|\d+)\s/.test(partes[0]), d = dado ? partes.slice(1) : partes;
+  /* regras do item: "efeito" (texto completo, com a Maestria das armas); sem ele, o que sobra do info */
+  const negrito = t=>esc(t).replace(/(Maestria \([^)]*\):)/g,"<b>$1</b>");
+  const regras = it.efeito ? `<p class="c-props">${negrito(it.efeito)}</p>`
+    : d.length&&d.join("").trim() ? `<p class="c-props">${d.map(esc).join(" · ")}</p>` : "";
+  const efeito = va ? `<p class="c-efeito"><b>${esc(va.tipo==="essencia"?"Essência":"Aprimorada")}:</b> ${esc(va.efeito)}</p>` : "";
   const flavor = o.flavor!=null ? o.flavor : flavorDe(it,va);
   const m = MARCAS[o.pj], data = new Date(o.quando||Date.now()).toLocaleDateString("pt-BR");
   return `<div class="carta r-${tipo||"comum"}">
