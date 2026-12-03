@@ -186,5 +186,11 @@
   "d": "a silver bangle bracelet set with small blue gems around it, empty center, three-quarter view, jewelry, still life",
   "neg": "center medallion, amulet, coin, disc, emblem, crown, plate, girl, figurine, warrior, statue, floor, scene, landscape",
   "seed": 1000
- }
+ },
+ "besta-pesada-entalhador": {"d": "a large medieval heavy crossbow with a wide steel bow limb mounted crosswise at the front, taut bowstring, wooden stock and a winding crank at the back, weapon only, side view, still life", "neg": "gun, rifle, firearm, gun barrel, scope, modern, girl, woman, figurine, warrior, statue, floor, scene, landscape, doorway, room"},
+ "cantil-coureiro": {"d": "a medieval leather waterskin canteen, rounded bulging leather pouch with stitched seams, a wooden stopper in its neck and a leather shoulder strap, still life", "neg": "tube, scroll case, cylinder, glass bottle, belt, torso, clothes, wearing, body, girl, woman, figurine, warrior, statue, floor, scene, landscape, doorway, room"},
+ "corrente": {"d": "a heavy forged iron chain of large interlocking oval links lying in a wavy line, still life", "neg": "snake, scales, rope, girl, woman, figurine, warrior, statue, floor, scene, landscape, doorway, room"},
+ "esferas-de-metal": {"d": "a small open leather pouch spilling a handful of tiny shiny steel ball bearings, still life", "neg": "one big sphere, globe, gloves, hands, girl, woman, figurine, warrior, statue, floor, scene, landscape, doorway, room"},
+ "kit-curandeiro": {"d": "a brown leather healer's satchel bag with a buckled flap, rolled linen bandages and small glass vials sticking out of the top, still life", "neg": "red cross, cross symbol, plus sign, girl, woman, figurine, warrior, statue, floor, scene, landscape, doorway, room"},
+ "maca-estrela": {"d": "a morning star mace, a long wooden handle topped by a spiked iron ball, the whole weapon visible, weapon only, still life", "neg": "chain, flail, chess piece, robot, girl, woman, figurine, warrior, statue, floor, scene, landscape, doorway, room", "tall": true}
 }

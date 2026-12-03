@@ -41,17 +41,8 @@ def contorno(id_):
     m = (np.abs(arr - arr[5, 5]).sum(2) > 110).astype(np.uint8) * 255
     e = Image.fromarray(m).filter(ImageFilter.FIND_EDGES).filter(ImageFilter.MaxFilter(7)).convert("RGB")
     buf = io.BytesIO(); e.save(buf, "PNG"); b = uuid.uuid4().hex
-    body = (f'--{b}
-Content-Disposition: form-data; name="image"; filename="cn_{id_}.png"
-Content-Type: image/png
-
-').encode() + buf.getvalue() +            f'
---{b}
-Content-Disposition: form-data; name="overwrite"
-
-true
---{b}--
-'.encode()
+    body = (f'--{b}\r\nContent-Disposition: form-data; name="image"; filename="cn_{id_}.png"\r\nContent-Type: image/png\r\n\r\n').encode() + buf.getvalue() + \
+           f'\r\n--{b}\r\nContent-Disposition: form-data; name="overwrite"\r\n\r\ntrue\r\n--{b}--\r\n'.encode()
     r = urllib.request.Request(a.url + "/upload/image", data=body, headers={"Content-Type": f"multipart/form-data; boundary={b}"})
     return json.loads(urllib.request.urlopen(r).read())["name"]
 

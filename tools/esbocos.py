@@ -316,6 +316,40 @@ def _(d, im):
     for t in range(0, 360, 45):
         r = math.radians(t); x, y = 512 + 257 * math.cos(r), 570 + 115 * math.sin(r); ell(d, (x - 26, y - 26, x + 26, y + 26), (40, 90, 180))
 
+# ---------- refeitos na auditoria de imagens (2026-12-03) ----------
+@reg("besta-pesada-entalhador")
+def _(d, im):
+    rr(d, (170, 480, 800, 545), W_, 14); d.polygon([(170, 545), (300, 545), (280, 680), (180, 660)], fill=W_)
+    d.arc((660, 200, 860, 820), start=-90, end=90, fill=S_, width=34); d.line([(760, 205), (470, 510), (760, 815)], fill=C_, width=5)
+    rr(d, (130, 470, 175, 560), D_, 8); ell(d, (95, 420, 155, 480), D_); d.line([(125, 450), (125, 520)], fill=D_, width=14)
+    return 8
+@reg("cantil-coureiro")
+def _(d, im):
+    ell(d, (300, 400, 724, 860), L_); rr(d, (462, 290, 562, 430), L_, 20); rr(d, (472, 230, 552, 300), W_, 12)
+    d.arc((260, 180, 764, 700), start=200, end=340, fill=(90, 60, 35), width=18)
+@reg("corrente")
+def _(d, im):
+    pts = [(190 + i * 50, 520 + 150 * math.sin(i * 0.5)) for i in range(13)]
+    for i, (x, y) in enumerate(pts):
+        if i % 2: d.rounded_rectangle((x - 22, y - 60, x + 22, y + 60), radius=22, outline=D_, width=18)
+        else: d.ellipse((x - 70, y - 42, x + 70, y + 42), outline=S_, width=22)
+@reg("esferas-de-metal")
+def _(d, im):
+    d.polygon([(260, 380), (520, 360), (600, 640), (470, 720), (300, 700), (220, 600)], fill=L_); d.line([(250, 400), (540, 370)], fill=(90, 60, 35), width=16)
+    for x, y in ((560, 700), (620, 680), (600, 740), (670, 730), (650, 790), (720, 770), (700, 830), (760, 810), (540, 770), (610, 820)): ell(d, (x - 24, y - 24, x + 24, y + 24), S_)
+@reg("kit-curandeiro")
+def _(d, im):
+    rr(d, (280, 430, 744, 820), L_, 40); d.polygon([(280, 430), (744, 430), (700, 600), (324, 600)], fill=(100, 70, 45)); rr(d, (490, 560, 534, 640), G_, 6)
+    d.arc((300, 200, 724, 700), start=200, end=340, fill=(90, 60, 35), width=20)
+    for x in (330, 420): rr(d, (x, 330, x + 80, 440), C_, 30)
+    rr(d, (600, 300, 650, 440), (120, 160, 170), 14); rr(d, (660, 330, 700, 440), (120, 160, 170), 12)
+@reg("maca-estrela", True)
+def _(d, im):
+    rr(d, (366, 500, 402, 1180), W_, 14); rr(d, (356, 1000, 412, 1150), L_, 10); ell(d, (254, 260, 514, 520), D_)
+    for t in range(0, 360, 45):
+        r = math.radians(t); cx, cy = 384 + 130 * math.cos(r), 390 + 130 * math.sin(r); ex, ey = 384 + 200 * math.cos(r), 390 + 200 * math.sin(r)
+        d.polygon([(cx - 22 * math.sin(r), cy + 22 * math.cos(r)), (cx + 22 * math.sin(r), cy - 22 * math.cos(r)), (ex, ey)], fill=S_)
+
 if __name__ == "__main__":
     ids = sys.argv[1:] or list(R)
     for k in ids:
