@@ -315,3 +315,68 @@ h1,h2,h3{font-weight:500}
   .chaves{width:100%} .chaves button{flex:1 1 auto}
 }
 @media print{ .rail,.list-col,.detail-bar,.acoes{display:none} .app{display:block} .detail{padding:0} .bigorna{position:static;box-shadow:none} body{background:#fff;color:#000} }
+
+/* ==========================================================================
+   Carta do item (63 × 88 mm): moldura por raridade, arte, tipo, regras, flavor e selo do forjador
+   ========================================================================== */
+.carta{--aro:#8d8f88;--aro-esc:#4b4d47;--aro-claro:#c9cbc2;--caixa:#ece5d2;--tinta:#1b1a16;
+  width:63mm;height:88mm;padding:2.6mm;background:#0d0d0c;border-radius:3.2mm;color:var(--tinta);flex:none;
+  font-family:var(--serif);-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;page-break-inside:avoid}
+.carta.r-aprimorada{--aro:#c79a45;--aro-esc:#6d4f1c;--aro-claro:#ecd29a;--caixa:#f1e6cb}
+.carta.r-essencia{--aro:#9a78c8;--aro-esc:#4a3470;--aro-claro:#d6c3f0;--caixa:#ece4f1}
+.c-moldura{position:relative;height:100%;display:flex;flex-direction:column;gap:1.1mm;padding:1.6mm 1.6mm 1.2mm;border-radius:1.6mm;
+  background:linear-gradient(160deg,var(--aro-claro),var(--aro) 35%,var(--aro-esc) 100%)}
+.c-topo,.c-tipo{display:flex;align-items:center;justify-content:space-between;gap:1.5mm;padding:.7mm 2mm;border-radius:1.4mm/2.6mm;
+  background:linear-gradient(180deg,#fbf6ea,var(--caixa));border:.25mm solid var(--aro-esc);box-shadow:0 .3mm .5mm rgba(0,0,0,.45)}
+.c-nome{font-weight:700;font-size:3.35mm;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.c-preco{font-family:var(--sans);font-size:2.3mm;font-weight:700;white-space:nowrap;color:#5a4a26}
+.c-arte{position:relative;flex:0 0 33mm;margin:0 .9mm;border:.35mm solid var(--aro-esc);background:#1c1e1b;overflow:hidden;box-shadow:inset 0 0 1.5mm rgba(0,0,0,.6)}
+.c-arte img{display:block;width:100%;height:100%;object-fit:cover}
+.c-sem-arte{display:grid;place-items:center;height:100%;font-size:12mm;color:var(--aro)}
+.c-tipo span:first-child{font-size:2.45mm;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-gema{flex:none;width:2.6mm;height:2.6mm;transform:rotate(45deg);border:.25mm solid #000;background:linear-gradient(135deg,var(--aro-claro),var(--aro-esc))}
+.carta.r-comum .c-gema{background:linear-gradient(135deg,#f2f2ee,#55574f)}
+.c-texto{flex:1;min-height:0;margin:0 .9mm;padding:1.5mm 2mm 1.2mm;overflow:hidden;display:flex;flex-direction:column;gap:.9mm;
+  background:var(--caixa);border:.25mm solid var(--aro-esc);font-size:2.75mm;line-height:1.22;font-family:var(--serif)}
+.c-texto p{margin:0}
+.c-regras{display:flex;flex-direction:column;gap:.8mm}
+.c-dano{font-weight:700;font-size:1.12em}
+.c-props{font-style:normal}
+.c-efeito{font-family:var(--serif)}
+.c-flavor{margin-top:auto !important;padding-top:1mm;border-top:.2mm solid rgba(0,0,0,.25);font-style:italic;font-size:.92em;color:#3b372d}
+.c-pt{position:absolute;right:2.4mm;bottom:5.6mm;min-width:11mm;padding:.5mm 1.6mm;border-radius:1.2mm/2mm;text-align:center;line-height:1;
+  background:linear-gradient(180deg,#fbf6ea,var(--caixa));border:.3mm solid var(--aro-esc);box-shadow:0 .3mm .6mm rgba(0,0,0,.5)}
+.c-pt b{display:block;font-size:3.2mm;font-weight:700}
+.c-pt small{display:block;font-family:var(--sans);font-size:1.7mm;margin-top:.3mm}
+.carta:has(.c-pt) .c-flavor{padding-right:11mm}
+.c-rodape{display:flex;align-items:center;gap:1.4mm;height:5mm;padding:0 1mm;color:#f3ead6;font-family:var(--sans);font-size:1.85mm;line-height:1.15}
+.c-rodape .c-selo{flex:none;width:6.2mm;height:6.2mm;margin-top:-1.6mm;filter:drop-shadow(0 .3mm .4mm rgba(0,0,0,.6))}
+.c-autor{flex:1;min-width:0;text-shadow:0 .2mm .3mm rgba(0,0,0,.7)}
+.c-autor small{font-size:1.6mm;opacity:.85}
+.c-marca-app{font-family:var(--serif);font-style:italic;font-size:1.6mm;opacity:.8;text-shadow:0 .2mm .3mm rgba(0,0,0,.7)}
+
+/* diálogo */
+.carta-dlg{max-width:min(860px,96vw);width:auto;padding:0;border:1px solid var(--junta);border-radius:var(--raio-g);background:var(--chapa);color:var(--estanho)}
+.carta-dlg::backdrop{background:rgba(8,9,8,.75)}
+.cd-corpo{display:flex;gap:28px;padding:26px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.cd-previa{zoom:1.55}
+.cd-previa .carta{box-shadow:0 2mm 5mm rgba(0,0,0,.55)}
+.cd-ctl{display:flex;flex-direction:column;gap:14px;width:280px}
+.cd-ctl h2{margin:0;font-family:var(--serif);font-weight:500;font-size:28px}
+.cd-nota{margin:0;font-size:13.5px;color:var(--fuligem)}
+.cd-ctl label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--fuligem)}
+.cd-ctl select,.cd-ctl textarea,.cd-ctl input{background:var(--ferro);border:1px solid var(--junta);border-radius:var(--raio);padding:8px 10px;color:var(--estanho);font-size:15px;resize:vertical}
+.cd-ctl textarea{font-family:var(--serif);font-style:italic}
+.cd-ctl input{width:80px}
+.cd-selos{display:flex;gap:6px;flex-wrap:wrap}
+.cd-selos button{background:transparent;border:2px solid transparent;border-radius:50%;padding:2px;line-height:0}
+.cd-selos button[aria-pressed=true]{border-color:var(--latao)}
+.cd-selo{width:34px;height:34px}
+.cd-acoes{display:flex;gap:10px}
+#cartaPrint{display:none}
+@media (max-width:820px){ .cd-previa{zoom:1.2} .cd-corpo{padding:16px;gap:16px} .cd-ctl{width:100%} }
+@media print{
+  @page{margin:8mm}
+  body.imprime-carta .app, body.imprime-carta .toast, body.imprime-carta .carta-dlg{display:none !important}
+  body.imprime-carta #cartaPrint{display:flex;flex-wrap:wrap;gap:2mm}
+}

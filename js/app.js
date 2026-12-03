@@ -92,7 +92,7 @@ function limparReg(arr){
     let id = txt(r.id); if(!/^[\w-]{1,40}$/.test(id) || ids.has(id)) id = "r"+Date.now()+"-"+i; ids.add(id);
     const quando = num(r.quando);
     return { id, t: TIPOS_REG.includes(r.t)?r.t:"coleta", quando: quando!=null?quando:Date.now(),
-      titulo: txt(r.titulo), resumo: txt(r.resumo), detalhe: txt(r.detalhe),
+      titulo: txt(r.titulo), resumo: txt(r.resumo), detalhe: txt(r.detalhe), item: txt(r.item), var: txt(r.var), pj: txt(r.pj),
       mats: (Array.isArray(r.mats)?r.mats:[]).map(limparMat).filter(Boolean).map(m=>({nome:m.nome,cat:m.cat,nd:m.nd,qtd:m.qtd})) };
   });
 }
@@ -326,6 +326,7 @@ function detalheForja(){
       <div class="acoes">
         ${nivel>=2?`<button type="button" class="detailbtn pri" data-act="fabricar" ${bloqueia?"disabled":""}>Registrar fabricação</button>`
           :`<button type="button" class="detailbtn pri" data-act="fabricar" data-ok="1" ${bloqueia?"disabled":""}>Passou no teste</button><button type="button" class="detailbtn" data-act="fabricar" data-ok="0" ${bloqueia?"disabled":""}>Falhou no teste</button>`}
+        <button type="button" class="detailbtn" data-act="carta" title="Carta para entregar ao jogador (63 × 88 mm)">Imprimir carta</button>
         <button type="button" class="detailbtn sec" data-act="zerar-uso" ${usos.length||S.ajud?"":"disabled"}>Limpar seleção</button>
       </div>
     </section>
@@ -457,7 +458,19 @@ function detalheOficina(){
     <div class="eyebrow">${r.t==="fab"?"Fabricação":r.t==="venda"?"Venda a NPC":"Coleta"} · ${dataCurta(r.quando)}</div><h2>${esc(r.titulo)}</h2>
     <p class="info">${esc(r.detalhe||"")}</p>
     ${linhas?`<h3>Materiais</h3><table class="tabela"><thead><tr><th>Material</th><th>Tipo</th><th>Qtd.</th></tr></thead><tbody>${linhas}</tbody></table>`:""}
-    <div class="acoes"><button type="button" class="detailbtn perigo" data-act="excluir-reg">Excluir registro</button></div></article>`;
+    <div class="acoes">${cartaDoReg(r)?`<button type="button" class="detailbtn pri" data-act="carta-reg">Imprimir carta</button>`:""}<button type="button" class="detailbtn perigo" data-act="excluir-reg">Excluir registro</button></div></article>`;
+}
+
+/* ---------- carta impressa ----------
+   Registros novos guardam item, versão e personagem; os antigos são achados pelo nome do título. */
+function cartaDoReg(r){
+  if(!r||r.t!=="fab"||/^Falha: /.test(r.titulo)) return null;
+  let it = ITENS.find(i=>i.id===r.item), va = it&&r.var ? variantesDe(it).find(v=>v.id===r.var)||null : null;
+  if(!it){
+    it = ITENS.find(i=>i.nome===r.titulo);
+    if(!it) for(const v of VARIANTES){ const b = ITENS.find(i=>F.varianteServe(v,i)&&nomeVar(v,i)===r.titulo); if(b){ it=b; va=v; break; } }
+  }
+  return it ? { it, va, pj:r.pj||S.pj, quando:r.quando } : null;
 }
 
 /* ---------- render ---------- */
@@ -487,7 +500,7 @@ function fabricar(ok){
   if(passou){ usos.forEach(u=>invTirar(u.k,u.qtd)); rq.gasto.forEach(g=>invTirar(g.k,g.qtd)); }
   const base = `${FERR[it.ferramenta]} · matéria-prima ${F.formatarMoeda(r.custoFinal)}${r.abateBp?` (abate de ${pctTxt(r.abateBp)})`:""} · ${diasTxt(r.tempoFinal)} de trabalho${S.ajud?` com ${S.ajud} ajudante${S.ajud>1?"s":""}`:""}`;
   const efeito = va?` Efeito: ${va.efeito}`:(it.exige?` Efeito: ${it.info}`:"");
-  S.reg.unshift({ id:"r"+Date.now(), t:"fab", quando:Date.now(), titulo:(passou?"":"Falha: ")+nome,
+  S.reg.unshift({ id:"r"+Date.now(), t:"fab", quando:Date.now(), titulo:(passou?"":"Falha: ")+nome, item:it.id, var:va?va.id:"", pj:S.pj||"",
     resumo: diasTxt(r.tempoFinal),
     detalhe: passou ? base+(teste?` · teste de ${HAB_FERR[it.ferramenta]} com desvantagem (CD ${F.cdFabricacao(it.custo)}) passou.`:".")+efeito
       : base+` · teste de ${HAB_FERR[it.ferramenta]} com desvantagem (CD ${F.cdFabricacao(it.custo)}) falhou: tempo e matéria-prima em dinheiro perdidos; as partes e a Essência voltaram para a bolsa.`,
@@ -542,6 +555,8 @@ document.addEventListener("click",e=>{
   else if(act==="var"){ S.varSel=id||null; S.uso={}; renderDetalhe(); }
   else if(act==="receita"){ S.rec = S.rec.includes(id)?S.rec.filter(x=>x!==id):S.rec.concat(id); salvarRec(); renderDetalhe(); }
   else if(act==="voltar"){ fecharDetalhe(); }
+  else if(act==="carta"){ const it=itemSel(); if(it&&window.CARTA) window.CARTA.abrir({ it, va:varAtual(it), pj:S.pj }); }
+  else if(act==="carta-reg"){ const o=cartaDoReg(S.reg.find(x=>x.id===S.sel.oficina)); if(o&&window.CARTA) window.CARTA.abrir(o); }
   else if(act==="uso"){ const m=S.inv.find(x=>x.k===el.dataset.k); if(!m) return; S.uso[m.k]=Math.max(minUso(m),Math.min(m.qtd,qUso(m)+(+el.dataset.d))); renderDetalhe(); }
   else if(act==="ajud"){ S.ajud=Math.max(0,Math.min(3,S.ajud+(+el.dataset.d))); renderDetalhe(); }
   else if(act==="zerar-uso"){ S.uso={}; S.ajud=0; renderDetalhe(); }
