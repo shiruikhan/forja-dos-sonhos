@@ -1187,8 +1187,7 @@
    "exige": {
     "parte": "Espinhos da Cauda de Mantícora"
    },
-   "efeito": "+1 nas jogadas de ataque e de dano contra criaturas voadoras.",
-   "img": "img/itens/parte-espinho-manticora.png"
+   "efeito": "+1 nas jogadas de ataque e de dano contra criaturas voadoras."
   },
   {
    "id": "antitoxina-acida",
@@ -1223,8 +1222,7 @@
    "exige": {
     "parte": "Mandíbulas de Ankheg"
    },
-   "efeito": "Uma vez por Descanso Curto, ao acertar, causa 1d4 de dano ácido extra.",
-   "img": "img/itens/parte-mandibulas-ankheg.png"
+   "efeito": "Uma vez por Descanso Curto, ao acertar, causa 1d4 de dano ácido extra."
   },
   {
    "id": "cura-divisivel",
@@ -1258,8 +1256,7 @@
    "exige": {
     "parte": "Núcleo de Ar"
    },
-   "efeito": "Uma vez por Descanso Longo, ao cair, quem a veste pode usar a Reação para descer só 18 metros por rodada e não sofrer dano da queda.",
-   "img": "img/itens/parte-nucleo-ar.png"
+   "efeito": "Uma vez por Descanso Longo, ao cair, quem a veste pode usar a Reação para descer só 18 metros por rodada e não sofrer dano da queda."
   },
   {
    "id": "antitoxina-duradoura",
@@ -1282,8 +1279,7 @@
    "exige": {
     "parte": "Glândula de Veneno da Matriarca"
    },
-   "efeito": "Uma vez por Descanso Longo, ao acertar, o alvo faz uma salvaguarda de Constituição CD 13 ou fica Envenenado até o fim do próximo turno dele.",
-   "img": "img/itens/parte-glandula-matriarca.png"
+   "efeito": "Uma vez por Descanso Longo, ao acertar, o alvo faz uma salvaguarda de Constituição CD 13 ou fica Envenenado até o fim do próximo turno dele."
   },
   {
    "id": "arma-trovejante",
@@ -1387,8 +1383,7 @@
    "exige": {
     "parte": "Coração de Gelo"
    },
-   "efeito": "Quem a veste tem resistência a dano de frio.",
-   "img": "img/itens/parte-coracao-gelo.png"
+   "efeito": "Quem a veste tem resistência a dano de frio."
   },
   {
    "id": "garra-caranguejo",
@@ -1485,8 +1480,7 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Os ataques com ela contam como mágicos para vencer resistência e imunidade a dano de ataques não mágicos. Sem bônus de ataque ou dano.",
-   "img": "img/itens/parte-essencia-concentrada.png"
+   "efeito": "Os ataques com ela contam como mágicos para vencer resistência e imunidade a dano de ataques não mágicos. Sem bônus de ataque ou dano."
   },
   {
    "id": "armadura-ungida",
@@ -1497,8 +1491,7 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao sofrer dano de uma magia, quem a veste reduz esse dano em 1d6.",
-   "img": "img/itens/parte-essencia-concentrada.png"
+   "efeito": "Uma vez por Descanso Longo, ao sofrer dano de uma magia, quem a veste reduz esse dano em 1d6."
   },
   {
    "id": "acido-ankheg",
@@ -1580,8 +1573,7 @@
    "exige": {
     "parte": "Espinhos da Cauda de Mantícora"
    },
-   "efeito": "Disparadas contra uma criatura voadora, o alcance normal da arma dobra.",
-   "img": "img/itens/parte-espinho-manticora.png"
+   "efeito": "Disparadas contra uma criatura voadora, o alcance normal da arma dobra."
   },
   {
    "id": "tenda-asa-manticora",
@@ -1616,8 +1608,7 @@
    "exige": {
     "parte": "Presas Glaciais"
    },
-   "efeito": "Uma vez por Descanso Curto, ao acertar, causa 2d6 de dano gélido extra e o deslocamento do alvo cai 3 m até o fim do próximo turno dele.",
-   "img": "img/itens/parte-presas-glaciais.png"
+   "efeito": "Uma vez por Descanso Curto, ao acertar, causa 2d6 de dano gélido extra e o deslocamento do alvo cai 3 m até o fim do próximo turno dele."
   },
   {
    "id": "foco-olho-pico",
@@ -1633,8 +1624,7 @@
    "exige": {
     "parte": "Olho do Senhor do Pico"
    },
-   "efeito": "Uma vez por Descanso Longo, com uma Ação Bônus, você ganha Percepção às Cegas de 3 m por 1 minuto e enxerga normalmente através de neve e névoa.",
-   "img": "img/itens/parte-olho-pico.png"
+   "efeito": "Uma vez por Descanso Longo, com uma Ação Bônus, você ganha Percepção às Cegas de 3 m por 1 minuto e enxerga normalmente através de neve e névoa."
   },
   {
    "id": "foco-coracao-gelo",
@@ -1650,8 +1640,7 @@
    "exige": {
     "parte": "Coração de Gelo"
    },
-   "efeito": "Uma vez por Descanso Longo, ao causar dano gélido com uma magia, some 1d6 a uma das jogadas de dano. Quem o carrega ignora os efeitos de frio extremo.",
-   "img": "img/itens/parte-coracao-gelo.png"
+   "efeito": "Uma vez por Descanso Longo, ao causar dano gélido com uma magia, some 1d6 a uma das jogadas de dano. Quem o carrega ignora os efeitos de frio extremo."
   },
   {
    "id": "foco-vento-contido",
@@ -1670,8 +1659,7 @@
    "exige": {
     "parte": "Núcleo de Ar"
    },
-   "efeito": "Uma vez por Descanso Longo, quando você ou uma criatura que você veja a até 9 m começa a cair, você pode usar a Reação: ela desce só 18 metros por rodada e não sofre dano da queda.",
-   "img": "img/itens/parte-nucleo-ar.png"
+   "efeito": "Uma vez por Descanso Longo, quando você ou uma criatura que você veja a até 9 m começa a cair, você pode usar a Reação: ela desce só 18 metros por rodada e não sofre dano da queda."
   },
   {
    "id": "foco-espinho-manticora",
@@ -1687,8 +1675,7 @@
    "exige": {
     "parte": "Espinhos da Cauda de Mantícora"
    },
-   "efeito": "+1 nas jogadas de ataque de magia contra criaturas voadoras.",
-   "img": "img/itens/parte-espinho-manticora.png"
+   "efeito": "+1 nas jogadas de ataque de magia contra criaturas voadoras."
   },
   {
    "id": "foco-faiscante",
@@ -1705,8 +1692,7 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Curto, ao causar dano com um truque, some 1d4 a uma das jogadas de dano. Com uma Ação Bônus, emite meia-luz em 3 m até você apagá-lo.",
-   "img": "img/itens/parte-essencia.png"
+   "efeito": "Uma vez por Descanso Curto, ao causar dano com um truque, some 1d4 a uma das jogadas de dano. Com uma Ação Bônus, emite meia-luz em 3 m até você apagá-lo."
   },
   {
    "id": "foco-ungido",
@@ -1723,8 +1709,7 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao conjurar uma magia, você pode somar 1d4 a uma jogada de ataque dela ou subtrair 1d4 da salvaguarda de um alvo contra ela.",
-   "img": "img/itens/parte-essencia-concentrada.png"
+   "efeito": "Uma vez por Descanso Longo, ao conjurar uma magia, você pode somar 1d4 a uma jogada de ataque dela ou subtrair 1d4 da salvaguarda de um alvo contra ela."
   },
   {
    "id": "simbolo-ungido",
@@ -1739,8 +1724,7 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao conjurar uma magia que restaura pontos de vida, um alvo dela recupera pontos de vida extras iguais ao seu bônus de proficiência.",
-   "img": "img/itens/parte-essencia-concentrada.png"
+   "efeito": "Uma vez por Descanso Longo, ao conjurar uma magia que restaura pontos de vida, um alvo dela recupera pontos de vida extras iguais ao seu bônus de proficiência."
   },
   {
    "id": "cantil-essencia",
@@ -1795,8 +1779,7 @@
     "essencia": "essencia",
     "qtd": 2
    },
-   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda contra a condição Amedrontado, quem o carrega pode jogar de novo e usar o novo resultado.",
-   "img": "img/itens/parte-essencia.png"
+   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda contra a condição Amedrontado, quem o carrega pode jogar de novo e usar o novo resultado."
   },
   {
    "id": "tocha-eterna",
@@ -1881,8 +1864,7 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Com uma Ação Bônus, a joia emite Luz Plena em 3 m e Meia-luz por mais 3 m, ou se apaga. A luz não esquenta nem derrete neve.",
-   "img": "img/itens/parte-essencia.png"
+   "efeito": "Com uma Ação Bônus, a joia emite Luz Plena em 3 m e Meia-luz por mais 3 m, ou se apaga. A luz não esquenta nem derrete neve."
   },
   {
    "id": "brincos-sussurrantes",
@@ -1910,8 +1892,7 @@
     "essencia": "essencia",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao jogar Iniciativa, some 1d4 ao resultado. Quem o usa não fica Surpreso enquanto estiver acordado.",
-   "img": "img/itens/parte-essencia.png"
+   "efeito": "Uma vez por Descanso Longo, ao jogar Iniciativa, some 1d4 ao resultado. Quem o usa não fica Surpreso enquanto estiver acordado."
   },
   {
    "id": "joia-passo-firme",
@@ -1926,8 +1907,7 @@
     "essencia": "essencia",
     "qtd": 2
    },
-   "efeito": "Neve funda e gelo não contam como Terreno Difícil para quem a usa, e ele tem Vantagem nos testes e salvaguardas para não cair Derrubado em superfícies escorregadias.",
-   "img": "img/itens/parte-essencia.png"
+   "efeito": "Neve funda e gelo não contam como Terreno Difícil para quem a usa, e ele tem Vantagem nos testes e salvaguardas para não cair Derrubado em superfícies escorregadias."
   },
   {
    "id": "joia-ungida",
@@ -1943,8 +1923,7 @@
     "essencia": "concentrada",
     "qtd": 1
    },
-   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda, quem a usa some 1d4 ao resultado, podendo transformar a falha em sucesso.",
-   "img": "img/itens/parte-essencia-concentrada.png"
+   "efeito": "Uma vez por Descanso Longo, ao falhar numa salvaguarda, quem a usa some 1d4 ao resultado, podendo transformar a falha em sucesso."
   },
   {
    "id": "tiara-mente-clara",
@@ -1970,8 +1949,7 @@
    "exige": {
     "parte": "Espinhos da Cauda de Mantícora"
    },
-   "efeito": "Uma vez por Descanso Curto, quando uma criatura a até 1,5 m acerta quem a usa com um ataque corpo a corpo, ele pode usar a Reação para causar 1d6 de dano perfurante nela.",
-   "img": "img/itens/parte-espinho-manticora.png"
+   "efeito": "Uma vez por Descanso Curto, quando uma criatura a até 1,5 m acerta quem a usa com um ataque corpo a corpo, ele pode usar a Reação para causar 1d6 de dano perfurante nela."
   },
   {
    "id": "joia-vento-contido",
@@ -1986,8 +1964,7 @@
    "exige": {
     "parte": "Núcleo de Ar"
    },
-   "efeito": "Quem a usa conta como uma categoria de tamanho maior para empurrar, arrastar ou erguer, e o vento não lhe impõe Desvantagem. Uma vez por Descanso Longo, com uma Ação Bônus, ganha Deslocamento de 3 m extra e não provoca Ataques de Oportunidade até o fim do turno.",
-   "img": "img/itens/parte-nucleo-ar.png"
+   "efeito": "Quem a usa conta como uma categoria de tamanho maior para empurrar, arrastar ou erguer, e o vento não lhe impõe Desvantagem. Uma vez por Descanso Longo, com uma Ação Bônus, ganha Deslocamento de 3 m extra e não provoca Ataques de Oportunidade até o fim do turno."
   },
   {
    "id": "joia-coracao-gelo",
@@ -2002,8 +1979,7 @@
    "exige": {
     "parte": "Coração de Gelo"
    },
-   "efeito": "Quem a usa ignora os efeitos de frio extremo. Uma vez por Descanso Longo, ao sofrer dano gélido, pode usar a Reação para reduzir esse dano à metade.",
-   "img": "img/itens/parte-coracao-gelo.png"
+   "efeito": "Quem a usa ignora os efeitos de frio extremo. Uma vez por Descanso Longo, ao sofrer dano gélido, pode usar a Reação para reduzir esse dano à metade."
   },
   {
    "id": "tiara-olho-pico",
@@ -2016,8 +1992,7 @@
    "exige": {
     "parte": "Olho do Senhor do Pico"
    },
-   "efeito": "Quem a usa ganha Visão no Escuro de 18 m (ou soma 9 m à que já tem) e enxerga normalmente através de neve e névoa. Uma vez por Descanso Longo, pode conjurar Ver o Invisível sem componentes.",
-   "img": "img/itens/parte-olho-pico.png"
+   "efeito": "Quem a usa ganha Visão no Escuro de 18 m (ou soma 9 m à que já tem) e enxerga normalmente através de neve e névoa. Uma vez por Descanso Longo, pode conjurar Ver o Invisível sem componentes."
   },
   {
    "id": "colar-presas-glaciais",
@@ -2031,8 +2006,7 @@
    "exige": {
     "parte": "Presas Glaciais"
    },
-   "efeito": "Vantagem em testes de Carisma (Intimidação). Uma vez por Descanso Longo, com uma Ação Bônus, por 1 minuto os ataques com arma de quem a usa causam 1d4 de dano gélido extra.",
-   "img": "img/itens/parte-presas-glaciais.png"
+   "efeito": "Vantagem em testes de Carisma (Intimidação). Uma vez por Descanso Longo, com uma Ação Bônus, por 1 minuto os ataques com arma de quem a usa causam 1d4 de dano gélido extra."
   }
  ],
  "ferramentasInfo": {

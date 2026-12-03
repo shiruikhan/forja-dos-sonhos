@@ -43,7 +43,7 @@ const variantesApp = (itensSrc.variantes||[]).filter(v=>!(v.exige&&v.exige.parte
   .map(v=>{
     /* variação por item: img/itens/var/<versão>--<item>.png (ex.: espinho-manticora--adaga.png) -> v.imgs[<item>] */
     const dv = path.join(raiz,"img/itens/var"), pre = v.id+"--";
-    const imgs = {}; try{ fs.readdirSync(dv).filter(f=>f.startsWith(pre)&&/\.png$/i.test(f)).forEach(f=>{ imgs[f.slice(pre.length,-4)] = "img/itens/var/"+f; }); }catch(e){}
+    const imgs = {}; try{ fs.readdirSync(dv).filter(f=>f.startsWith(pre)&&/\.(png|webp)$/i.test(f)).forEach(f=>{ imgs[f.replace(/\.(png|webp)$/i,"").slice(pre.length)] = "img/itens/var/"+f; }); }catch(e){}
     if(Object.keys(imgs).length) v = {...v, imgs};
     if(v.img) return v;
     return fs.existsSync(path.join(raiz,"img/itens",v.id+".png")) ? {...v, img:`img/itens/${v.id}.png`} : v;

@@ -1,0 +1,9 @@
+# Rejeitadas na curadoria de 2026-12-03 (nada foi apagado). Ids separados por vírgula, por motivo.
+# Não condizem com o item:
+po-de-pederneira-alquimista,balas-arma-de-fogo,foice,picareta-de-guerra,machado-de-batalha,funda-coureiro,kit-de-afiacao,estacas-de-ferro,corda-tecelao,arpeu,anel-de-ouro-joalheiro,brincos-joalheiro,aljava-coureiro,apito-de-osso-entalhador,agulhas-50-entalhador,balas-funda,pe-de-cabra,roupas-de-clima-frio-tecelao,besta-de-mao-entalhador,estrepes,cota-de-aneis,machadinha
+# Fogem do padrão (um objeto isolado, fundo escuro): vários exemplares, cena, mão/pessoa, texto na imagem:
+armadura-de-talas,casaco-de-peles-coureiro,roupas-finas-tecelao,clava-carpinteiro,clava-grande-entalhador,tenda-tecelao,escada-carpinteiro,foco-arcano-orbe-joalheiro,foco-arcano-cristal-joalheiro,simbolo-sagrado-emblema-joalheiro,treno-leve-carpinteiro
+# Variantes (arquivos em img/itens/var):
+espinho-manticora--azagaia,arma-trovejante--maca,espinho-manticora--lanca-de-montaria,espinho-manticora--tridente,arma-ungida--adaga
+# Estilo de ícone de jogo (PNG), diferente do padrão dos itens base. Arquivos em img/itens e img/itens/var:
+acido-ankheg,antitoxina-acida,antitoxina-duradoura,antitoxina-glacial,antitoxina-potente,armadura-asa-manticora,arpeu-mimico,brincos-sussurrantes,cantil-essencia,corda-essencia,cura-divisivel,cura-draconica,cura-fortificada,cura-sanguinea,estacas-essencia,estrepes-mimico,fogo-persistente,kit-stirge,municao-essencia,oleo-gosma,parte-coracao-gelo,parte-espinho-manticora,parte-essencia-concentrada,parte-essencia,parte-glandula-matriarca,parte-mandibulas-ankheg,parte-nucleo-ar,parte-olho-pico,parte-presas-glaciais,racoes-revigorantes,roupas-vento-contido,tenda-asa-manticora,tiara-mente-clara,tocha-eterna,arma-matriarca--adaga,arma-ungida--adaga,espinho-manticora--adaga,vela-essencia,veneno-entorpecente,veneno-espectral,veneno-matriarca
